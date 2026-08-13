@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+body{background:#F5F3EC;color:#16211C;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0F6B66;text-decoration:none}
+a:hover{color:#0B4F4B;text-decoration:underline}
+input,button,select{font-family:inherit}
+@keyframes roundelPulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
+@keyframes ledgerOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+::placeholder{color:#9AA39D}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#F5F3EC">
+
+  <aside style="width:232px;flex:none;background:#16211C;color:#F5F3EC;display:flex;flex-direction:column;padding:22px 0 18px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 20px 24px">
+      <img src="uploads/favicon.ico" alt="Noor-Ul-Quran" style="width:32px;height:32px;flex:none;border-radius:50%;object-fit:contain"/>
+      <div>
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:14px;letter-spacing:.2px;line-height:1.15">Noor-Ul-Quran</div>
+        <div style="font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,243,236,.45);margin-top:2px">Academy portal</div>
+      </div>
+    </div>
+
+    <div style="font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(245,243,236,.35);padding:0 20px 8px">Manage</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;padding:0 10px">
+      <a href="Overview.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Overview
+      </a>
+      <a href="Students.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="6" cy="5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 13.6c.4-2.4 2.2-3.7 4.4-3.7s4 1.3 4.4 3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="4.4" r="1.9" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+        Students
+      </a>
+      <a href="Teachers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="5" r="2.8" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 14c.6-3 2.8-4.6 5.5-4.6S13 11 13.6 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Teachers
+      </a>
+      <a href="Managers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="4.4" width="12" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 4.2V3.1c0-.6.5-1.1 1.1-1.1h2.2c.6 0 1.1.5 1.1 1.1v1.1" stroke="currentColor" stroke-width="1.3"/></svg>
+        Managers
+      </a>
+      <a href="Live sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 4.2a5.4 5.4 0 000 7.6M11.8 4.2a5.4 5.4 0 010 7.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Sessions
+      </a>
+      <a href="Previous sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M8 4.2v4l2.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2.2 8a5.8 5.8 0 105.8-5.8c-2 0-3.7 1-4.8 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 2.2v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Previous sessions
+      </a>
+      <a href="Schedule.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="2.6" width="12.8" height="11.8" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 6.4h12.8M5.4 1.6v2.4M10.6 1.6v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Schedule
+      </a>
+      <a href="Authenticator.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="5.4" cy="6.4" r="3.2" stroke="currentColor" stroke-width="1.3"/><path d="M7.9 8.6L13.4 14M11.6 12.2l1.2-1.2M10 10.6l1.2-1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Authenticator
+      </a>
+      <a href="Fees.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 8h4.8M8 5.6v4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Fees
+      </a>
+      <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;background:rgba(15,107,102,.28);color:#F5F3EC;font-size:13px;font-weight:600;cursor:pointer;position:relative">
+        <div style="position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:#C6982F"></div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><rect x="1.6" y="3.6" width="12.8" height="9.2" rx="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.2" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Payroll
+      </div>
+      <a href="Messages.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2 4.4C2 3.6 2.7 3 3.5 3h9c.8 0 1.5.6 1.5 1.4v5.2c0 .8-.7 1.4-1.5 1.4H6.4L3.2 13.4V11h-.7C2 11 2 10.4 2 9.6V4.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Messages
+      </a>
+      <a href="Insights.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2.4 13.6V9.2M6.8 13.6V4M11.2 13.6V6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Insights
+      </a>
+    </nav>
+
+    <div style="margin-top:auto;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid rgba(245,243,236,.1)">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(198,152,47,.18);color:#C6982F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none">ZN</div>
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zakariya N.</div>
+          <div style="font-size:10px;color:rgba(245,243,236,.45)">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:26px 30px 48px">
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px">
+      <div>
+        <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8C9490;margin-bottom:7px">Academy · Finance</div>
+        <h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.2px;color:#16211C">Payroll ledger</h1>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 14px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:10px">
+          <button onClick="{{ prevMonth }}" style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:#5C6661;cursor:pointer;border-radius:6px" style-hover="background:#F5F3EC">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 2L3.5 6l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div style="min-width:178px;text-align:center">
+            <div style="font-size:13px;font-weight:600;color:#16211C">{{ periodLabel }}</div>
+            <div style="display:flex;justify-content:center;margin-top:3px">
+              <sc-if value="{{ pillAccruing }}" hint-placeholder-val="{{ true }}">
+                <span style="padding:2px 9px;border-radius:99px;background:#E4EFEC;color:#0B4F4B;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.7px;text-transform:uppercase;font-weight:600;white-space:nowrap">{{ periodStatus }}</span>
+              </sc-if>
+              <sc-if value="{{ pillClosed }}" hint-placeholder-val="{{ false }}">
+                <span style="padding:2px 9px;border-radius:99px;background:#F6EEDA;color:#8A6A1E;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.7px;text-transform:uppercase;font-weight:600;white-space:nowrap">{{ periodStatus }}</span>
+              </sc-if>
+              <sc-if value="{{ pillPaid }}" hint-placeholder-val="{{ false }}">
+                <span style="padding:2px 9px;border-radius:99px;background:#F0EDE2;color:#8C9490;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.7px;text-transform:uppercase;font-weight:600;white-space:nowrap">{{ periodStatus }}</span>
+              </sc-if>
+            </div>
+          </div>
+          <button onClick="{{ nextMonth }}" style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:#5C6661;cursor:pointer;border-radius:6px" style-hover="background:#F5F3EC">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div style="font-size:11px;color:#8C9490;padding-left:2px">{{ cycleSubtext }}</div>
+        </div>
+        <sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ openRelease }}" style="display:flex;align-items:center;gap:8px;padding:11px 17px;background:#0F6B66;color:#FFFFFF;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#0B4F4B">
+            Release payroll
+          </button>
+        </sc-if>
+        <sc-if value="{{ isPaid }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;padding:11px 17px;background:#F0EDE2;color:#8C9490;border-radius:10px;font-size:13px;font-weight:600">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.3l3 3 6-6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Released {{ payDateLabel }}
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px">
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:17px 18px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px">
+          <span style="position:relative;width:9px;height:9px;flex:none;display:inline-flex">
+            <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66;animation:roundelPulse 2.4s ease-out infinite"></span>
+            <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66"></span>
+          </span>
+          <span style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;font-weight:600">Total payroll pool</span>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:27px;font-weight:600;letter-spacing:-.5px;color:#16211C">{{ poolTotal }}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:10px;border-top:1px solid #F0EDE2">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:#0F6B66">{{ poolDelta }}</span>
+          <span style="font-size:11.5px;color:#8C9490">vs. {{ prevLabel }} · {{ headcount }} teachers</span>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:17px 18px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px">
+          <span style="width:9px;height:9px;flex:none;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+          <span style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;font-weight:600">Advances disbursed</span>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:27px;font-weight:600;letter-spacing:-.5px;color:#16211C">{{ advTotal }}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:10px;border-top:1px solid #F0EDE2">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:#B8791A">{{ advOutstanding }}</span>
+          <span style="font-size:11.5px;color:#8C9490">outstanding across {{ advCount }} teachers</span>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:17px 18px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px">
+          <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#8C9490;display:inline-block"></span>
+          <span style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;font-weight:600">Security deposits held</span>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:27px;font-weight:600;letter-spacing:-.5px;color:#16211C">{{ depTotal }}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:10px;border-top:1px solid #F0EDE2">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:#3D4742">{{ depAccruing }}</span>
+          <span style="font-size:11.5px;color:#8C9490">still accruing · {{ depComplete }} at full</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow-x:auto;overflow-y:hidden">
+
+      <div style="padding:14px 18px;border-bottom:1px solid #E4E0D3;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:9px;flex:1;min-width:240px;max-width:360px;padding:9px 12px;background:#F5F3EC;border:1px solid #E4E0D3;border-radius:9px">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex:none;color:#8C9490"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search teacher or payroll ID…" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:13px;color:#16211C"/>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="5">
+            <sc-if value="{{ chip.on }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600;cursor:pointer">{{ chip.label }}</button>
+            </sc-if>
+            <sc-if value="{{ chip.off }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ chip.label }}</button>
+            </sc-if>
+          </sc-for>
+          <span style="width:1px;height:18px;background:#E4E0D3;margin:0 3px"></span>
+          <sc-if value="{{ advOn }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ toggleAdv }}" style="padding:6px 12px;border-radius:99px;border:1px solid #C6982F;background:#F6EEDA;color:#8A6A1E;font-size:12px;font-weight:600;cursor:pointer">With advances</button>
+          </sc-if>
+          <sc-if value="{{ advOff }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ toggleAdv }}" style="padding:6px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#C6982F;color:#8A6A1E">With advances</button>
+          </sc-if>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+          <div style="font-size:11.5px;color:#8C9490">{{ statusSummary }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">{{ shownCount }} / {{ totalCount }} rows</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(150px,1fr) 104px 118px 138px 80px 122px 122px 126px 124px 92px;gap:10px;padding:11px 18px;background:#F5F3EC;border-bottom:1px solid #E4E0D3;font-size:9.5px;letter-spacing:1.05px;text-transform:uppercase;color:#8C9490;font-weight:600">
+        <div>Teacher</div>
+        <div>Status</div>
+        <div style="text-align:right">Salary / rate</div>
+        <div style="text-align:right">Classes attended</div>
+        <div style="text-align:right">Violations</div>
+        <div style="text-align:right">Deductions</div>
+        <div style="text-align:right">Advances</div>
+        <div style="text-align:right">Net payable</div>
+        <div style="text-align:right">Security deposit (total)</div>
+        <div style="text-align:right">Action</div>
+      </div>
+
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+        <div style="border-bottom:1px solid #F0EDE2;background:#FFFFFF">
+          <div style="display:grid;grid-template-columns:minmax(150px,1fr) 104px 118px 138px 80px 122px 122px 126px 124px 92px;gap:10px;align-items:center;padding:12px 18px" style-hover="background:#FAF9F4">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <div style="width:28px;height:28px;flex:none;border-radius:50%;background:#E4EFEC;color:#0B4F4B;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700">{{ r.initials }}</div>
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:7px">
+                  <span style="font-size:13px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span>
+                </div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:1px">{{ r.payId }} · {{ r.basis }}</div>
+              </div>
+            </div>
+            <div>
+              <sc-if value="{{ r.stGenerated }}" hint-placeholder-val="{{ true }}">
+                <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;background:#F0EDE2;color:#6E7873;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">Generated</span>
+              </sc-if>
+              <sc-if value="{{ r.stUnpaid }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;background:#E4EFEC;color:#0B4F4B;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">Unpaid</span>
+              </sc-if>
+              <sc-if value="{{ r.stHeld }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;background:#F6EEDA;color:#8A6A1E;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">Held</span>
+              </sc-if>
+              <sc-if value="{{ r.stPaid }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;background:#F0EDE2;color:#8C9490;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">
+                  <svg width="9" height="9" viewBox="0 0 14 14" fill="none" style="flex:none"><path d="M2.5 7.3l3 3 6-6.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Paid
+                </span>
+              </sc-if>
+            </div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#16211C;font-variant-numeric:tabular-nums">{{ r.base }}</div>
+            <div style="text-align:right">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;color:{{ r.classesColor }};font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.classes }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:1px;white-space:nowrap">{{ r.classesNote }}</div>
+            </div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:{{ r.violColor }};font-variant-numeric:tabular-nums">{{ r.viol }}</div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;color:{{ r.dedColor }}">
+              <sc-if value="{{ r.hasDed }}" hint-placeholder-val="{{ false }}">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex:none"><path d="M6 2v7.2M3.2 6.6L6 9.4l2.8-2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </sc-if>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.deductions }}</span>
+            </div>
+            <div style="text-align:right">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:{{ r.advColor }};font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.advances }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:1px;white-space:nowrap">{{ r.advTakenLabel }}</div>
+            </div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:{{ r.netColor }};font-variant-numeric:tabular-nums">{{ r.net }}</div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#3D4742;font-variant-numeric:tabular-nums">{{ r.deposit }}</div>
+            <div style="display:flex;justify-content:flex-end">
+              <sc-if value="{{ r.actionReview }}" hint-placeholder-val="{{ true }}">
+                <a href="{{ r.detailHref }}" style="display:inline-flex;align-items:center;padding:6px 14px;border-radius:8px;border:1px solid #0F6B66;background:transparent;color:#0F6B66;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer" style-hover="background:#E4EFEC;text-decoration:none">Review</a>
+              </sc-if>
+              <sc-if value="{{ r.actionView }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ r.detailHref }}" style="display:inline-flex;align-items:center;padding:6px 4px;color:#5C6661;font-size:12px;font-weight:500;text-decoration:none;cursor:pointer" style-hover="color:#0F6B66;text-decoration:underline">View</a>
+              </sc-if>
+            </div>
+          </div>
+
+        </div>
+      </sc-for>
+
+      <div style="display:grid;grid-template-columns:minmax(150px,1fr) 104px 118px 138px 80px 122px 122px 126px 124px 92px;gap:10px;align-items:center;padding:14px 18px;background:#F5F3EC">
+        <div>
+          <div style="font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:#5C6661;font-weight:700">Totals · {{ shownCount }} rows</div>
+        </div>
+        <div></div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#16211C;font-variant-numeric:tabular-nums">{{ tBase }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#3D4742;font-variant-numeric:tabular-nums;white-space:nowrap">{{ tClasses }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#B23A34;font-variant-numeric:tabular-nums">{{ tViol }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#B23A34;font-variant-numeric:tabular-nums">{{ tDed }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#B8791A;font-variant-numeric:tabular-nums">{{ tAdv }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:#16211C;font-variant-numeric:tabular-nums">{{ tNet }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#3D4742;font-variant-numeric:tabular-nums">{{ tDep }}</div>
+        <div></div>
+      </div>
+    </div>
+
+    <sc-if value="{{ releaseOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;background:rgba(22,33,28,.42);display:flex;align-items:center;justify-content:center;z-index:40;padding:24px">
+        <div style="width:430px;max-width:100%;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:14px;padding:22px;box-shadow:0 24px 60px rgba(22,33,28,.22);animation:ledgerOpen .18s ease-out">
+          <div style="font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#8C9490;margin-bottom:6px">Confirm release</div>
+          <h2 style="margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:21px;color:#16211C">Release {{ releaseTitle }} payroll</h2>
+          <p style="margin:0 0 16px;font-size:12.5px;line-height:1.55;color:#5C6661">Once released, this cycle locks as paid history. Rows can no longer be approved or adjusted.</p>
+          <label style="display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:#8C9490;font-weight:600;margin-bottom:6px">Pay date</label>
+          <input type="date" value="{{ payDateDraft }}" onChange="{{ onPayDate }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#F5F3EC;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#16211C;outline:none"/>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px;padding:12px 14px;background:#F5F3EC;border-radius:10px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:#16211C">{{ releaseTotal }}</span>
+            <span style="font-size:12px;color:#5C6661">across {{ releaseCount }} teachers.</span>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px">
+            <button onClick="{{ closeRelease }}" style="padding:10px 16px;border-radius:9px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12.5px;font-weight:600;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Cancel</button>
+            <button onClick="{{ confirmRelease }}" style="padding:10px 18px;border-radius:9px;border:none;background:#0F6B66;color:#FFFFFF;font-size:12.5px;font-weight:600;cursor:pointer" style-hover="background:#0B4F4B">Confirm release</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11.5px;color:#8C9490">
+      <span style="width:9px;height:9px;flex:none;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+      Security deposit is held in the academy account until the contract ends. It is not deducted from net payable — the figure shown is the cumulative balance.
+    </div>
+  </main>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:980},&quot;augustState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;accruing&quot;,&quot;closed&quot;],&quot;default&quot;:&quot;accruing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cycle&quot;},&quot;defaultPayDay&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:5,&quot;min&quot;:1,&quot;max&quot;:28,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Cycle&quot;}}">
+const MONTHS = ["March 2026","April 2026","May 2026","June 2026","July 2026","August 2026","September 2026"];
+
+const WORK_DAYS = {"March 2026":22,"April 2026":21,"May 2026":22,"June 2026":21,"July 2026":22,"August 2026":21,"September 2026":22};
+const CAL_DAYS = {"March 2026":31,"April 2026":30,"May 2026":31,"June 2026":30,"July 2026":31,"August 2026":31,"September 2026":30};
+const SHORT = {"March 2026":"Mar","April 2026":"Apr","May 2026":"May","June 2026":"Jun","July 2026":"Jul","August 2026":"Aug","September 2026":"Sep"};
+const NEXT_MONTH = {"March 2026":"April","April 2026":"May","May 2026":"June","June 2026":"July","July 2026":"August","August 2026":"September","September 2026":"October"};
+const PAID_DATES = {"March 2026":"5 Apr 2026","April 2026":"6 May 2026","May 2026":"5 Jun 2026","June 2026":"5 Jul 2026","July 2026":"5 Aug 2026"};
+const CURRENT = 5;
+
+const DATA = [
+  {id:"PR-1041", stat:"unpaid", name:"Hafiz Bilal Anwar", mode:"Monthly", basis:"Monthly · full time", base:78000, rate:0, students:24, missedDays:0, missedClasses:0, late:2, viol:0, adv:15000, advTotal:45000, advTaken:"12 Aug", advNote:"PKR 45,000 taken 12 Jun for family medical. Recovering PKR 15,000 × 3 months, final instalment next cycle.", dep:26000, depTarget:26000, held:false},
+  {id:"PR-1042", stat:"unpaid", name:"Qari Usman Shafiq", mode:"Monthly", basis:"Monthly · full time", base:72000, rate:0, students:21, missedDays:2, missedClasses:0, late:1, viol:2, adv:0, advTotal:0, advNote:"No active advance. Last settled Feb 2026.", dep:19200, depTarget:24000, held:false, exit:{month:"August 2026", label:"Left 17 Aug", dayLabel:"17 Aug", attendedDays:12, scheduledDays:17, calDays:17}},
+  {id:"PR-1043", stat:"generated", name:"Ustadha Ayesha Noor", mode:"Per session", basis:"Per session · sisters wing", base:0, rate:520, students:19, missedDays:0, missedClasses:11, late:0, viol:0, adv:8000, advTotal:24000, advTaken:"4 Aug", advNote:"PKR 24,000 taken 03 Jul for relocation. Two instalments remaining.", dep:21300, depTarget:21300, held:false},
+  {id:"PR-1044", stat:"unpaid", name:"Hafiz Zain ul Abideen", mode:"Monthly", basis:"Monthly · part time", base:41000, rate:0, students:12, missedDays:4, missedClasses:0, late:4, viol:3, adv:0, advTotal:0, advNote:"No active advance.", dep:8200, depTarget:13600, held:true},
+  {id:"PR-1045", stat:"unpaid", name:"Qari Abdul Rahman", mode:"Monthly", basis:"Monthly · full time", base:75000, rate:0, students:23, missedDays:1, missedClasses:0, late:0, viol:1, adv:12500, advTotal:25000, advTaken:"21 Aug", advNote:"PKR 25,000 taken 28 Jul for Eid expenses. Recovering over 2 months.", dep:25000, depTarget:25000, held:false},
+  {id:"PR-1046", stat:"generated", name:"Ustadha Maryam Iqbal", mode:"Per session", basis:"Per session · sisters wing", base:0, rate:560, students:17, missedDays:0, missedClasses:4, late:1, viol:0, adv:0, advTotal:0, advNote:"No active advance.", dep:14500, depTarget:19300, held:false},
+  {id:"PR-1047", stat:"unpaid", name:"Hafiz Talha Mehmood", mode:"Monthly", basis:"Monthly · evening shift", base:52000, rate:0, students:15, missedDays:3, missedClasses:0, late:3, viol:4, adv:6000, advTotal:18000, advTaken:"8 Aug", advNote:"PKR 18,000 taken 15 May. One instalment remaining after this cycle.", dep:11400, depTarget:17300, held:true},
+  {id:"PR-1048", stat:"unpaid", name:"Qari Saad Hussain", mode:"Monthly", basis:"Monthly · full time", base:69000, rate:0, students:20, missedDays:0, missedClasses:0, late:0, viol:0, adv:0, advTotal:0, advNote:"No active advance. Eligible for up to PKR 60,000.", dep:23000, depTarget:23000, held:false}
+];
+
+const CHIPS = [
+  {key:"all", label:"All"},
+  {key:"generated", label:"Generated"},
+  {key:"unpaid", label:"Unpaid"},
+  {key:"held", label:"Held"},
+  {key:"paid", label:"Paid"}
+];
+
+class Component extends DCLogic {
+  state = {monthIdx: 5, query: "", filter: "all", advOnly: false, releaseOpen: false, payDateDraft: "", payDates: {}, dedOverride: {}};
+
+  fmtDate(iso){
+    const p = String(iso).split("-"); if (p.length !== 3) return iso;
+    const mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(p[1])-1] || p[1];
+    return Number(p[2]) + " " + mo + " " + p[0];
+  }
+
+  defaultPayISO(monthIdx){
+    const day = String(this.props.defaultPayDay ?? 5).padStart(2,"0");
+    const m = String(Math.min(monthIdx + 4, 12)).padStart(2,"0");
+    return "2026-" + m + "-" + day;
+  }
+
+  money(n){ return "PKR " + n.toLocaleString("en-US"); }
+
+  workDays(){ return WORK_DAYS[MONTHS[this.state.monthIdx]] || 21; }
+
+  compute(t){
+    const W = this.workDays();
+    const monthly = t.mode === "Monthly";
+    const ex = t.exit && t.exit.month === MONTHS[this.state.monthIdx] ? t.exit : null;
+    if (ex){
+      const cal = CAL_DAYS[ex.month];
+      const gross = Math.round(t.base * ex.calDays / cal);
+      const perSession = Math.round(gross / ex.scheduledDays);
+      const missedDays = ex.scheduledDays - ex.attendedDays;
+      const ded = missedDays * perSession;
+      return {W, monthly, ex, cal, missedDays, expected: ex.scheduledDays * t.students,
+        missedClasses: missedDays * t.students, attended: ex.attendedDays * t.students,
+        perSession, gross, ded, net: gross - ded - t.adv};
+    }
+    const expected = W * t.students;
+    const missedClasses = monthly ? t.missedDays * t.students : t.missedClasses;
+    const attended = expected - missedClasses;
+    const perSession = monthly ? Math.round(t.base / W) : t.rate;
+    const gross = monthly ? t.base : attended * t.rate;
+    const ov = this.state.dedOverride[t.id];
+    const ded = ov !== undefined ? ov : (monthly ? Math.round(t.missedDays * (t.base / W)) : 0);
+    const net = gross - ded - t.adv;
+    return {W, monthly, ex:null, missedDays:t.missedDays, expected, missedClasses, attended, perSession, gross, ded, net};
+  }
+
+  renderVals(){
+    const s = this.state, q = s.query.trim().toLowerCase();
+    const monthIdx = s.monthIdx;
+
+    const ROSTER = DATA.filter(t => !(t.exit && MONTHS.indexOf(t.exit.month) < monthIdx));
+
+    const monthNow = MONTHS[monthIdx];
+    const cyclePaid = !!(s.payDates[monthNow] || PAID_DATES[monthNow]);
+    const statusOf = t => cyclePaid ? "paid" : (t.held ? "held" : t.stat);
+
+    const visible = ROSTER.filter(t => {
+      if (q && !(t.name.toLowerCase().includes(q) || t.id.toLowerCase().includes(q))) return false;
+      if (s.advOnly && !(t.adv > 0)) return false;
+      if (s.filter !== "all" && statusOf(t) !== s.filter) return false;
+      return true;
+    });
+
+    let tBase=0,tAttended=0,tExpected=0,tViol=0,tDed=0,tAdv=0,tDep=0,tNet=0;
+    const rows = visible.map(t => {
+      const c = this.compute(t);
+      tBase+=c.gross; tAttended+=c.attended; tExpected+=c.expected; tViol+=t.viol; tDed+=c.ded; tAdv+=t.adv; tDep+=t.dep; tNet+=c.net;
+      const st = statusOf(t);
+      return {
+        payId:t.id, name:t.name, basis:t.basis,
+        initials: t.name.split(" ").slice(-2).map(w=>w[0]).join("").toUpperCase(),
+        stGenerated: st === "generated", stUnpaid: st === "unpaid", stHeld: st === "held", stPaid: st === "paid",
+        actionReview: st !== "paid", actionView: st === "paid",
+        detailHref: "Teacher payroll.dc.html?teacher=" + encodeURIComponent(t.id) + "&period=" + encodeURIComponent(MONTHS[monthIdx]),
+        base: c.monthly ? this.money(t.base) : this.money(t.rate) + " /cl",
+        classes: c.ex ? c.ex.attendedDays + " / " + c.ex.scheduledDays + " days" : c.attended + " / " + c.expected,
+        classesNote: c.ex ? c.ex.label : (c.missedClasses>0 ? c.missedClasses + " missed" : c.W + " × " + t.students),
+        classesColor: c.missedClasses>0 ? "#B23A34" : "#3D4742",
+        hasDed: c.ded>0, viol: t.viol>0 ? String(t.viol) : "—", violColor: t.viol>0 ? "#B23A34" : "#8C9490",
+        deductions: c.ded>0 ? "− " + this.money(c.ded) : "—",
+        advances: t.adv>0 ? "− " + this.money(t.adv) : "—",
+        advTakenLabel: t.adv>0 && t.advTaken && t.advTaken.endsWith(SHORT[MONTHS[monthIdx]]) ? "Taken " + t.advTaken : "",
+        deposit: t.dep>0 ? this.money(t.dep) : "—",
+        net:this.money(c.net),
+        dedColor: c.ded>0 ? "#B23A34" : "#8C9490",
+        advColor: t.adv>0 ? "#B8791A" : "#8C9490",
+        netColor: st === "held" ? "#8C9490" : "#16211C"
+      };
+    });
+
+    const advOutstanding = ROSTER.reduce((a,t)=>a + Math.max(t.advTotal - t.adv*2, 0), 0);
+    const depAll = ROSTER.reduce((a,t)=>a+t.dep,0);
+    const poolAll = ROSTER.reduce((a,t)=>a + this.compute(t).net, 0);
+    const holdCount = ROSTER.filter(t=>t.held).length;
+
+    const month = MONTHS[monthIdx];
+    const paidDate = s.payDates[month] || PAID_DATES[month];
+    const isPaid = !!paidDate;
+    const augClosed = (this.props.augustState ?? "accruing") === "closed";
+    const closedAwaiting = !isPaid && (monthIdx < CURRENT || (monthIdx === CURRENT && augClosed));
+    const accruing = !isPaid && !closedAwaiting;
+    const augPaid = !!s.payDates["August 2026"];
+    const maxIdx = augPaid ? MONTHS.length-1 : CURRENT;
+
+    return {
+      periodLabel: month,
+      prevLabel: MONTHS[Math.max(monthIdx-1,0)].split(" ")[0],
+      periodStatus: isPaid ? "Paid · " + paidDate : (closedAwaiting ? "Closed · awaiting payout" : "Accruing · closes " + CAL_DAYS[month] + " " + SHORT[month]),
+      pillAccruing: accruing, pillClosed: closedAwaiting, pillPaid: isPaid,
+      isPaid, notPaid: !isPaid, payDateLabel: paidDate || "",
+      cycleSubtext: "For work completed 1–" + CAL_DAYS[month] + " " + SHORT[month] + " · Paid in " + NEXT_MONTH[month] + ".",
+      prevMonth: () => this.setState({monthIdx: Math.max(monthIdx-1, 0)}),
+      nextMonth: () => this.setState({monthIdx: Math.min(monthIdx+1, maxIdx)}),
+
+      releaseOpen: s.releaseOpen,
+      releaseTitle: month.split(" ")[0],
+      releaseTotal: this.money(poolAll),
+      releaseCount: String(ROSTER.length),
+      payDateDraft: s.payDateDraft || this.defaultPayISO(monthIdx),
+      onPayDate: e => this.setState({payDateDraft: e.target.value}),
+      openRelease: () => this.setState({releaseOpen:true, payDateDraft:this.defaultPayISO(monthIdx)}),
+      closeRelease: () => this.setState({releaseOpen:false}),
+      confirmRelease: () => {
+        const iso = s.payDateDraft || this.defaultPayISO(monthIdx);
+        this.setState({releaseOpen:false, payDates:{...s.payDates, [month]: this.fmtDate(iso)}});
+      },
+
+      poolTotal: this.money(poolAll),
+      poolDelta: "+4.2%",
+      headcount: String(ROSTER.length),
+      advTotal: this.money(ROSTER.reduce((a,t)=>a+t.advTotal,0)),
+      advOutstanding: this.money(advOutstanding),
+      advCount: String(ROSTER.filter(t=>t.advTotal>0).length),
+      depTotal: this.money(depAll),
+      depAccruing: String(ROSTER.filter(t=>t.dep<t.depTarget).length),
+      depComplete: String(ROSTER.filter(t=>t.dep>=t.depTarget).length),
+
+      hasHold: holdCount > 0,
+      holdCount: String(holdCount),
+      showHeldOnly: () => this.setState({filter:"held"}),
+
+      query: s.query,
+      onQuery: e => this.setState({query: e.target.value}),
+      chips: CHIPS.map(c => ({label:c.label, on:s.filter===c.key, off:s.filter!==c.key, toggle:()=>this.setState({filter:c.key})})),
+      advOn: s.advOnly, advOff: !s.advOnly,
+      toggleAdv: () => this.setState({advOnly: !s.advOnly}),
+      statusSummary: ["generated","unpaid","held","paid"]
+        .map(k => [visible.filter(t=>statusOf(t)===k).length, k])
+        .filter(p => p[0] > 0).map(p => p[0] + " " + p[1]).join(" · "),
+      shownCount: String(rows.length), totalCount: String(ROSTER.length),
+      rows,
+
+      tBase:this.money(tBase), tClasses: tAttended + " / " + tExpected, tViol:String(tViol),
+      tDed: tDed>0 ? "− " + this.money(tDed) : "—",
+      tAdv: tAdv>0 ? "− " + this.money(tAdv) : "—",
+      tDep:this.money(tDep), tNet:this.money(tNet)
+    };
+  }
+}
+
+</script>
+</body>
+</html>

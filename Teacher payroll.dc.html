@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+body{background:#F5F3EC;color:#16211C;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0F6B66;text-decoration:none}
+a:hover{color:#0B4F4B;text-decoration:underline}
+input,button,select{font-family:inherit}
+@keyframes ledgerOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+::placeholder{color:#9AA39D}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#F5F3EC">
+
+  <aside style="width:232px;flex:none;background:#16211C;color:#F5F3EC;display:flex;flex-direction:column;padding:22px 0 18px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 20px 24px">
+      <img src="uploads/favicon.ico" alt="Noor-Ul-Quran" style="width:32px;height:32px;flex:none;border-radius:50%;object-fit:contain"/>
+      <div>
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:14px;letter-spacing:.2px;line-height:1.15">Noor-Ul-Quran</div>
+        <div style="font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,243,236,.45);margin-top:2px">Academy portal</div>
+      </div>
+    </div>
+
+    <div style="font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(245,243,236,.35);padding:0 20px 8px">Manage</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;padding:0 10px">
+      <a href="Overview.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Overview
+      </a>
+      <a href="Students.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="6" cy="5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 13.6c.4-2.4 2.2-3.7 4.4-3.7s4 1.3 4.4 3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="4.4" r="1.9" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+        Students
+      </a>
+      <a href="Teachers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="5" r="2.8" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 14c.6-3 2.8-4.6 5.5-4.6S13 11 13.6 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Teachers
+      </a>
+      <a href="Managers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="4.4" width="12" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 4.2V3.1c0-.6.5-1.1 1.1-1.1h2.2c.6 0 1.1.5 1.1 1.1v1.1" stroke="currentColor" stroke-width="1.3"/></svg>
+        Managers
+      </a>
+      <a href="Live sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 4.2a5.4 5.4 0 000 7.6M11.8 4.2a5.4 5.4 0 010 7.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Sessions
+      </a>
+      <a href="Previous sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M8 4.2v4l2.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2.2 8a5.8 5.8 0 105.8-5.8c-2 0-3.7 1-4.8 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 2.2v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Previous sessions
+      </a>
+      <a href="Schedule.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="2.6" width="12.8" height="11.8" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 6.4h12.8M5.4 1.6v2.4M10.6 1.6v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Schedule
+      </a>
+      <a href="Authenticator.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="5.4" cy="6.4" r="3.2" stroke="currentColor" stroke-width="1.3"/><path d="M7.9 8.6L13.4 14M11.6 12.2l1.2-1.2M10 10.6l1.2-1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Authenticator
+      </a>
+      <a href="Fees.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 8h4.8M8 5.6v4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Fees
+      </a>
+      <a href="Payroll.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;background:rgba(15,107,102,.28);color:#F5F3EC;font-size:13px;font-weight:600;text-decoration:none;position:relative" style-hover="text-decoration:none;color:#F5F3EC">
+        <span style="position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:#C6982F"></span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><rect x="1.6" y="3.6" width="12.8" height="9.2" rx="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.2" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Payroll
+      </a>
+      <a href="Messages.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2 4.4C2 3.6 2.7 3 3.5 3h9c.8 0 1.5.6 1.5 1.4v5.2c0 .8-.7 1.4-1.5 1.4H6.4L3.2 13.4V11h-.7C2 11 2 10.4 2 9.6V4.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Messages
+      </a>
+      <a href="Insights.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2.4 13.6V9.2M6.8 13.6V4M11.2 13.6V6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Insights
+      </a>
+    </nav>
+
+    <div style="margin-top:auto;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid rgba(245,243,236,.1)">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(198,152,47,.18);color:#C6982F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none">ZN</div>
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zakariya N.</div>
+          <div style="font-size:10px;color:rgba(245,243,236,.45)">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:22px 30px 48px">
+
+    <a href="Payroll.dc.html" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5C6661;text-decoration:none;margin-bottom:16px" style-hover="color:#0F6B66;text-decoration:none">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 2L3.5 6l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Payroll
+    </a>
+
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.2px;color:#16211C">{{ name }}</h1>
+          <sc-if value="{{ stGenerated }}" hint-placeholder-val="{{ true }}">
+            <span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:99px;background:#F0EDE2;color:#6E7873;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">Generated</span>
+          </sc-if>
+          <sc-if value="{{ stUnpaid }}" hint-placeholder-val="{{ false }}">
+            <span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:99px;background:#E4EFEC;color:#0B4F4B;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">Unpaid</span>
+          </sc-if>
+          <sc-if value="{{ stHeld }}" hint-placeholder-val="{{ false }}">
+            <span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:99px;background:#F6EEDA;color:#8A6A1E;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">Held</span>
+          </sc-if>
+          <sc-if value="{{ stPaid }}" hint-placeholder-val="{{ false }}">
+            <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;background:#F0EDE2;color:#8C9490;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600">
+              <svg width="9" height="9" viewBox="0 0 14 14" fill="none" style="flex:none"><path d="M2.5 7.3l3 3 6-6.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Paid
+            </span>
+          </sc-if>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490;margin-top:7px">{{ subtitle }}</div>
+      </div>
+
+    </div>
+
+
+    <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;margin-bottom:18px">
+      <div style="padding:14px 18px;border-bottom:1px solid #E4E0D3;display:flex;align-items:baseline;gap:10px">
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16px;color:#16211C">Students this month</div>
+        <div style="font-size:11.5px;color:#8C9490">{{ studentSubhead }}</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(170px,1fr) 112px 96px 92px 92px 124px 150px 40px;gap:10px;padding:11px 18px;background:#F5F3EC;border-bottom:1px solid #E4E0D3;font-size:9.5px;letter-spacing:1.05px;text-transform:uppercase;color:#8C9490;font-weight:600">
+        <div>Student</div>
+        <div style="text-align:right">Classes joined</div>
+        <div style="text-align:right">Days attended</div>
+        <div style="text-align:right">Trial classes</div>
+        <div style="text-align:right">Violations</div>
+        <div style="text-align:right">Absence deduction</div>
+        <div style="text-align:right">{{ earnedHeader }}</div>
+        <div></div>
+      </div>
+
+      <sc-for list="{{ students }}" as="s" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid #F0EDE2">
+          <div style="display:grid;grid-template-columns:minmax(170px,1fr) 112px 96px 92px 92px 124px 150px 40px;gap:10px;align-items:center;padding:11px 18px;opacity:{{ s.dim }}" style-hover="background:#FAF9F4">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0">
+              <span style="font-size:13px;font-weight:500;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.name }}</span>
+              <sc-if value="{{ s.trial }}" hint-placeholder-val="{{ false }}">
+                <span style="flex:none;padding:2px 7px;border-radius:99px;background:#F6EEDA;color:#8A6A1E;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.6px;text-transform:uppercase;font-weight:600">Trial</span>
+              </sc-if>
+              <sc-if value="{{ s.excluded }}" hint-placeholder-val="{{ false }}">
+                <span style="flex:none;padding:2px 7px;border-radius:99px;background:#EDEBE2;color:#7A837E;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.6px;text-transform:uppercase;font-weight:600">Excluded</span>
+              </sc-if>
+            </div>
+            <div style="text-align:right">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;color:{{ s.joinedColor }};font-variant-numeric:tabular-nums;white-space:nowrap">{{ s.classes }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:1px;white-space:nowrap">{{ s.classesNote }}</div>
+            </div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3D4742;font-variant-numeric:tabular-nums;white-space:nowrap">{{ s.days }}</div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:{{ s.trialColor }};font-variant-numeric:tabular-nums">{{ s.trialClasses }}</div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;color:{{ s.violColor }};font-variant-numeric:tabular-nums">{{ s.violations }}</div>
+            <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;color:{{ s.dedColor }};font-variant-numeric:tabular-nums;white-space:nowrap">{{ s.absDeduction }}</div>
+            <div style="text-align:right;white-space:nowrap">
+              <sc-if value="{{ s.counted }}" hint-placeholder-val="{{ true }}">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#16211C;font-variant-numeric:tabular-nums">{{ s.earned }}</span>
+              </sc-if>
+              <sc-if value="{{ s.excluded }}" hint-placeholder-val="{{ false }}">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#9AA39D;text-decoration:line-through;font-variant-numeric:tabular-nums">{{ s.earned }}</span>
+                <span style="font-size:11px;color:#9AA39D;margin-left:6px">— excluded</span>
+              </sc-if>
+            </div>
+            <div style="display:flex;justify-content:flex-end;position:relative">
+              <button onClick="{{ s.toggleMenu }}" title="More" style="width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid {{ s.menuBorder }};background:{{ s.menuBg }};border-radius:7px;color:#5C6661;font-size:16px;line-height:1;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">⋮</button>
+              <sc-if value="{{ s.menuOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;top:32px;right:0;z-index:40;min-width:196px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:10px;box-shadow:0 14px 32px rgba(22,33,28,.16);padding:6px;text-align:left;animation:ledgerOpen .14s ease-out">
+                  <a href="{{ s.sessionsHref }}" style="display:block;padding:9px 10px;border-radius:7px;font-size:13px;font-weight:500;color:#3D4742;text-decoration:none" style-hover="background:#F5F3EC;color:#0F6B66;text-decoration:none">View sessions</a>
+                  <button onClick="{{ s.onExcludeClick }}" style="display:block;width:100%;text-align:left;padding:9px 10px;border:none;border-radius:7px;background:transparent;font-size:13px;font-weight:500;color:{{ s.excludeColor }};cursor:pointer" style-hover="background:#F5F3EC">{{ s.excludeLabel }}</button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+
+          <sc-if value="{{ s.hasExReason }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 18px 10px;font-size:11.5px;color:#9AA39D">{{ s.exReasonShown }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <div style="display:grid;grid-template-columns:minmax(170px,1fr) 112px 96px 92px 92px 124px 150px 40px;gap:10px;align-items:center;padding:13px 18px;background:#F5F3EC">
+        <div style="font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:#5C6661;font-weight:700">Totals · {{ countedLabel }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#3D4742;font-variant-numeric:tabular-nums;white-space:nowrap">{{ tClasses }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#3D4742;font-variant-numeric:tabular-nums">{{ tDays }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#8A6A1E;font-variant-numeric:tabular-nums">{{ tTrial }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#B23A34;font-variant-numeric:tabular-nums">{{ tViolations }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#B23A34;font-variant-numeric:tabular-nums;white-space:nowrap">{{ tAbsDeduction }}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:#16211C;font-variant-numeric:tabular-nums">{{ sEarned }}</div>
+        <div></div>
+      </div>
+    </div>
+
+    <sc-if value="{{ exOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(22,33,28,.42);display:flex;align-items:center;justify-content:center;padding:24px">
+        <div style="width:100%;max-width:450px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:14px;padding:22px;box-shadow:0 26px 64px rgba(22,33,28,.3)">
+          <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:18px;color:#16211C">Exclude {{ exName }}</div>
+          <div style="font-size:12.5px;color:#8C9490;margin-top:7px;line-height:1.5">This student's earnings stop counting toward this cycle. You can restore them any time before the cycle is paid.</div>
+          <div style="font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#8C9490;font-weight:600;margin:16px 0 6px">Reason (optional)</div>
+          <input value="{{ exReason }}" onChange="{{ onExReason }}" placeholder="e.g. Trial only, did not convert" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #E4E0D3;border-radius:8px;background:#F5F3EC;font-size:13px;color:#16211C;outline:none"/>
+          <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px">
+            <button onClick="{{ cancelExclude }}" style="padding:9px 15px;border-radius:8px;border:1px solid #E4E0D3;background:#FFFFFF;color:#3D4742;font-size:13px;font-weight:600;cursor:pointer" style-hover="border-color:#B4BAB6">Cancel</button>
+            <button onClick="{{ confirmExclude }}" style="padding:9px 17px;border-radius:8px;border:none;background:#B23A34;color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#96302B">Exclude student</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:20px 22px 22px;margin-bottom:16px">
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16px;color:#16211C">Payout for {{ periodLabel }}</div>
+        <div style="font-size:11.5px;color:#8C9490">Edits update Net payable immediately. Nothing is stored until you save.</div>
+      </div>
+
+      <div style="display:flex;align-items:baseline;gap:14px;padding:7px 0">
+        <div style="font-size:13.5px;color:#3D4742;white-space:nowrap">Student earnings</div>
+        <div style="font-size:11.5px;color:#8C9490;white-space:nowrap">{{ sEarnedNote }}</div>
+        <div style="flex:1;min-width:20px;border-bottom:1px dotted #DEDACD;transform:translateY(-4px)"></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:500;color:#16211C;font-variant-numeric:tabular-nums;white-space:nowrap">{{ sEarned }}</div>
+      </div>
+
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:12px;padding:7px 0">
+          <span style="flex:none;width:70px;text-align:center;padding:3px 0;border-radius:99px;background:{{ it.tagBg }};color:{{ it.tagColor }};font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.6px;text-transform:uppercase;font-weight:600">{{ it.tag }}</span>
+          <div style="font-size:13.5px;color:#3D4742;white-space:nowrap">{{ it.reason }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8C9490;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.meta }}</div>
+          <div style="flex:1;min-width:16px;border-bottom:1px dotted #DEDACD;transform:translateY(-2px)"></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:500;color:{{ it.color }};font-variant-numeric:tabular-nums;white-space:nowrap">{{ it.amount }}</div>
+          <sc-if value="{{ editable }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ it.remove }}" title="Remove" style="width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #E4E0D3;background:#FFFFFF;border-radius:6px;color:#8C9490;font-size:12px;line-height:1;cursor:pointer" style-hover="border-color:#B23A34;color:#B23A34">×</button>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:baseline;gap:14px;padding:7px 0">
+          <div style="font-size:13.5px;color:#3D4742;white-space:nowrap">Deductions and advances</div>
+          <div style="font-size:11.5px;color:#8C9490;white-space:nowrap">none this cycle</div>
+          <div style="flex:1;min-width:20px;border-bottom:1px dotted #DEDACD;transform:translateY(-4px)"></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:#9AA39D;font-variant-numeric:tabular-nums;white-space:nowrap">—</div>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;align-items:center;gap:14px;padding:7px 0">
+        <div style="font-size:13.5px;color:#3D4742;white-space:nowrap">Security deposit withheld</div>
+        <div style="display:flex;align-items:baseline;gap:5px;white-space:nowrap"><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#16211C;font-variant-numeric:tabular-nums">{{ depPrev }}</span><span style="font-size:11px;color:#8C9490">held to date</span></div>
+        <div style="flex:1;min-width:16px;border-bottom:1px dotted #DEDACD;transform:translateY(-2px)"></div>
+        <input value="{{ depAmt }}" onChange="{{ onDepAmt }}" disabled="{{ depDisabled }}" placeholder="Amount" style="width:104px;padding:5px 8px;border:1px solid #E4E0D3;border-radius:7px;background:{{ depFieldBg }};font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;text-align:right;outline:none"/>
+      </div>
+
+      <sc-if value="{{ canAddItem }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:10px 0 2px">
+          <button onClick="{{ openItem }}" style="padding:8px 14px;border-radius:8px;border:1px solid #B9D6D3;background:transparent;color:#0F6B66;font-size:12.5px;font-weight:600;cursor:pointer" style-hover="background:#E4EFEC;border-color:#0F6B66">+ Add adjustment</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 10px;animation:ledgerOpen .16s ease-out">
+          <select value="{{ nType }}" onChange="{{ onNType }}" style="padding:7px 9px;border:1px solid #E4E0D3;border-radius:7px;background:#F5F3EC;font-size:12.5px;color:#16211C;outline:none">
+            <option value="Deduction">Deduction</option>
+            <option value="Advance">Advance</option>
+          </select>
+          <input value="{{ nAmt }}" onChange="{{ onNAmt }}" placeholder="{{ nAmtHint }}" style="width:118px;padding:7px 9px;border:1px solid #E4E0D3;border-radius:7px;background:#F5F3EC;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none"/>
+          <input value="{{ nReason }}" onChange="{{ onNReason }}" placeholder="Reason" style="flex:1;min-width:150px;padding:7px 9px;border:1px solid #E4E0D3;border-radius:7px;background:#F5F3EC;font-size:12.5px;color:#16211C;outline:none"/>
+          <sc-if value="{{ nShowDate }}" hint-placeholder-val="{{ false }}">
+            <input type="date" value="{{ nDate }}" onChange="{{ onNDate }}" style="padding:7px 9px;border:1px solid #E4E0D3;border-radius:7px;background:#F5F3EC;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none"/>
+          </sc-if>
+          <button onClick="{{ addItem }}" style="padding:7px 14px;border-radius:7px;border:none;background:#0F6B66;color:#FFFFFF;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:#0B4F4B">Add</button>
+          <button onClick="{{ cancelItem }}" style="padding:7px 8px;border:none;background:transparent;color:#8C9490;font-size:12px;font-weight:600;cursor:pointer" style-hover="color:#16211C">Cancel</button>
+        </div>
+      </sc-if>
+
+      <div style="height:1px;background:#D6D1C1;margin:12px 0 4px"></div>
+      <div style="display:flex;align-items:baseline;gap:14px;padding:6px 0">
+        <div style="font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;color:#16211C;white-space:nowrap">Net payable</div>
+        <div style="flex:1"></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:700;letter-spacing:-.5px;color:#16211C;font-variant-numeric:tabular-nums;white-space:nowrap">{{ sNet }}</div>
+      </div>
+
+      <div style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid #F0EDE2">
+        <div style="flex:1;min-width:240px;max-width:460px;font-size:11.5px;color:#9AA39D;line-height:1.5">{{ sDepLine }}</div>
+        <div style="display:flex;align-items:center;gap:10px">
+        <sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ save }}" style="padding:11px 18px;border-radius:10px;border:none;background:#0F6B66;color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#0B4F4B">Save changes</button>
+        </sc-if>
+        <sc-if value="{{ clean }}" hint-placeholder-val="{{ true }}">
+          <button disabled="{{ true }}" style="padding:11px 18px;border-radius:10px;border:1px solid #E4E0D3;background:#F5F3EC;color:#B4BAB6;font-size:13px;font-weight:600;cursor:not-allowed">Save changes</button>
+        </sc-if>
+        <sc-if value="{{ stHeld }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ advance }}" style="padding:11px 18px;border-radius:10px;border:none;background:#C6982F;color:#16211C;font-size:13px;font-weight:700;cursor:pointer" style-hover="background:#B0851F">Release hold</button>
+        </sc-if>
+        <sc-if value="{{ canAdvanceTeal }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ advance }}" style="padding:11px 18px;border-radius:10px;border:none;background:#0F6B66;color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#0B4F4B">{{ actionLabel }}</button>
+        </sc-if>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1100}}">
+const TEACHERS = {
+  "PR-1041": {name:"Hafiz Bilal Anwar", type:"Monthly · full time", mode:"monthly", perStudent:2800, rate:0, stat:"unpaid", students:8, dep:6400,
+    deductions:[], advances:[{amount:4000, date:"2026-08-12", reason:"Advance instalment", note:"3 of 3 against PKR 12,000"}]},
+  "PR-1042": {name:"Qari Usman Shafiq", type:"Monthly · full time", mode:"monthly", perStudent:2500, rate:0, stat:"unpaid", students:7, dep:5250,
+    deductions:[{amount:218, reason:"Missed sessions", note:"2 sessions × PKR 109"}], advances:[]},
+  "PR-1043": {name:"Ustadha Ayesha Noor", type:"Per session · sisters wing", mode:"session", perStudent:0, rate:120, stat:"generated", students:7, dep:4800,
+    deductions:[], advances:[{amount:3000, date:"2026-08-04", reason:"Advance instalment", note:"2 of 3 against PKR 9,000"}]},
+  "PR-1044": {name:"Hafiz Zain ul Abideen", type:"Monthly · part time", mode:"monthly", perStudent:1800, rate:0, stat:"held", students:6, dep:3600,
+    deductions:[{amount:312, reason:"Missed sessions", note:"4 sessions × PKR 78"}], advances:[]},
+  "PR-1045": {name:"Qari Abdul Rahman", type:"Monthly · full time", mode:"monthly", perStudent:3000, rate:0, stat:"unpaid", students:8, dep:7200,
+    deductions:[{amount:130, reason:"Missed session", note:"1 session × PKR 130"}], advances:[{amount:5000, date:"2026-08-21", reason:"Advance instalment", note:"1 of 2 against PKR 10,000"}]},
+  "PR-1046": {name:"Ustadha Maryam Iqbal", type:"Per session · sisters wing", mode:"session", perStudent:0, rate:130, stat:"generated", students:6, dep:4200,
+    deductions:[], advances:[]},
+  "PR-1047": {name:"Hafiz Talha Mehmood", type:"Monthly · evening shift", mode:"monthly", perStudent:2000, rate:0, stat:"held", students:6, dep:3000,
+    deductions:[{amount:261, reason:"Missed sessions", note:"3 sessions × PKR 87"}], advances:[{amount:2400, date:"2026-08-08", reason:"Advance instalment", note:"2 of 3 against PKR 7,200"}]},
+  "PR-1048": {name:"Qari Saad Hussain", type:"Monthly · full time", mode:"monthly", perStudent:2600, rate:0, stat:"unpaid", students:7, dep:5200,
+    deductions:[], advances:[]}
+};
+
+const NAMES = ["Ibrahim Yousaf","Ayesha Siddiqui","Musa Rehman","Hafsa Malik","Zayd Farooq","Maryam Tariq","Yusuf Latif","Khadija Aslam","Bilal Mahmood","Sumayya Raza"];
+const SCHED = [24,23,22,24,22,23,22,24,23,22];
+const MISSED = [0,2,1,0,3,0,0,1,4,0];
+const TRIAL = [false,false,false,false,true,false,true,false,false,true];
+const DAYS = [24,21,21,24,19,23,22,23,19,22];
+const DAYS_IN = [24,23,22,24,22,23,22,24,23,22];
+const TRIALC = [0,0,0,0,2,0,3,0,0,2];
+const VIOL = [0,1,0,0,2,0,0,1,3,0];
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const params = new URLSearchParams(location.search);
+    const id = TEACHERS[params.get("teacher")] ? params.get("teacher") : "PR-1041";
+    const t = TEACHERS[id];
+    const items = [
+      ...t.deductions.map(d => ({kind:"ded", amount:d.amount, reason:d.reason, note:d.note || ""})),
+      ...t.advances.map(a => ({kind:"adv", amount:a.amount, reason:a.reason, date:a.date, note:a.note || ""}))
+    ];
+    this.state = {
+      id, period: params.get("period") || "August 2026", status: t.stat,
+      items,
+      excluded: {}, menu: -1, excluding: -1, exReason: "",
+      depInst: "",
+      dirty: false, saved: false,
+      adding: false, nType: "Deduction", nAmt: "", nReason: "", nDate: "2026-08-20"
+    };
+  }
+
+  money(n){ const s = Math.abs(Math.round(n)).toLocaleString("en-US"); return (n < 0 ? "− PKR " : "PKR ") + s; }
+  num(v){ return Math.round(Number(String(v).replace(/[^0-9.\-]/g, "")) || 0); }
+  fmtDate(iso){
+    const p = String(iso).split("-"); if (p.length !== 3) return iso;
+    const mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(p[1])-1] || p[1];
+    return Number(p[2]) + " " + mo + " " + p[0];
+  }
+  touch(patch){ this.setState({...patch, dirty: true, saved: false}); }
+
+  renderVals(){
+    const s = this.state, t = TEACHERS[s.id];
+    const monthly = t.mode === "monthly";
+    const editable = s.status !== "paid";
+
+    const ex = s.excluded;
+    const roster = NAMES.slice(0, t.students).map((n, i) => {
+      const scheduled = SCHED[i], absences = MISSED[i], joined = scheduled - absences;
+      const perClass = monthly ? Math.round(t.perStudent / scheduled) : t.rate;
+      const gross = monthly ? t.perStudent : joined * t.rate;
+      const absDed = absences * perClass;
+      const isEx = Object.prototype.hasOwnProperty.call(ex, n);
+      return {
+        name: n, trial: TRIAL[i],
+        excluded: isEx, counted: !isEx,
+        dim: isEx ? 0.55 : 1,
+        hasExReason: isEx && !!ex[n], exReasonShown: isEx ? ex[n] : "",
+        classes: joined + " / " + scheduled,
+        classesNote: absences > 0 ? absences + " missed" : "full",
+        joinedColor: absences > 0 ? "#B23A34" : "#3D4742",
+        days: DAYS[i] + " / " + DAYS_IN[i],
+        trialClasses: TRIALC[i] > 0 ? String(TRIALC[i]) : "—",
+        trialColor: TRIALC[i] > 0 ? "#8A6A1E" : "#8C9490",
+        violations: VIOL[i] > 0 ? String(VIOL[i]) : "—",
+        violColor: VIOL[i] > 0 ? "#B23A34" : "#8C9490",
+        absDeduction: absDed > 0 ? "− " + this.money(absDed) : "—",
+        dedColor: absDed > 0 ? "#B23A34" : "#8C9490",
+        absDedN: absDed, joinedN: joined, scheduledN: scheduled,
+        earned: this.money(gross), earnedN: isEx ? 0 : gross,
+        menuOpen: s.menu === i,
+        menuBg: s.menu === i ? "#E4EFEC" : "#FFFFFF",
+        menuBorder: s.menu === i ? "#0F6B66" : "#E4E0D3",
+        toggleMenu: () => this.setState({menu: s.menu === i ? -1 : i, excluding: -1}),
+        excludeLabel: isEx ? "Restore to payroll" : "Exclude from payroll",
+        excludeColor: isEx ? "#0F6B66" : "#B23A34",
+        onExcludeClick: () => {
+          if (!editable) return;
+          if (isEx) { const next = {...ex}; delete next[n]; this.touch({excluded: next, menu: -1}); }
+          else this.setState({menu: -1, excluding: i, exReason: ""});
+        },
+        sessionsHref: "Previous sessions.dc.html?teacher=" + encodeURIComponent(s.id) + "&student=" + encodeURIComponent(n)
+      };
+    });
+
+    const counted = roster.filter(r => r.counted);
+    const earnedTotal = counted.reduce((a, r) => a + r.earnedN, 0);
+    const dedTotal = s.items.filter(x => x.kind === "ded").reduce((a, d) => a + d.amount, 0);
+    const advTotal = s.items.filter(x => x.kind === "adv").reduce((a, d) => a + d.amount, 0);
+    const manTotal = s.items.filter(x => x.kind === "man").reduce((a, d) => a + d.amount, 0);
+    const dedCount = s.items.filter(x => x.kind === "ded").length;
+    const advCount = s.items.filter(x => x.kind === "adv").length;
+    const manCount = s.items.filter(x => x.kind === "man").length;
+    const depInst = this.num(s.depInst);
+    const perStudent = monthly ? t.perStudent : 0;
+    const net = earnedTotal - dedTotal - advTotal + manTotal - depInst;
+
+    const labels = {generated: "Mark as reviewed", unpaid: "Mark as paid", held: "Release hold", paid: ""};
+    const nextOf = {generated: "unpaid", unpaid: "paid", held: "unpaid"};
+
+    return {
+      name: t.name,
+      subtitle: s.id + "  ·  " + (t.mode === "monthly" ? "Paid monthly per student" : "Paid per session") + "  ·  " + t.type + "  ·  " + s.period,
+      stGenerated: s.status === "generated", stUnpaid: s.status === "unpaid",
+      stHeld: s.status === "held", stPaid: s.status === "paid",
+      editable,
+      canAdvanceTeal: s.status === "generated" || s.status === "unpaid",
+      actionLabel: labels[s.status],
+      advance: () => this.setState({status: nextOf[s.status] || s.status}),
+
+      periodLabel: s.period,
+      earnedHeader: monthly ? "Rate / month" : "Gross",
+      sEarned: this.money(earnedTotal),
+      sEarnedNote: monthly
+        ? (counted.length === roster.length ? counted.length + " students" : counted.length + " of " + roster.length + " students counted") + " × " + this.money(perStudent) + " / month"
+        : (counted.length === roster.length ? counted.length + " students" : counted.length + " of " + roster.length + " students counted") + " · " + counted.reduce((a,r)=>a+r.joinedN,0) + " classes × " + this.money(t.rate),
+      sDed: dedTotal > 0 ? "− " + this.money(dedTotal) : "—",
+      sDedColor: dedTotal > 0 ? "#B23A34" : "#9AA39D",
+      sDedNote: dedCount === 0 ? "none this cycle" : dedCount + (dedCount === 1 ? " line item" : " line items"),
+      sAdv: advTotal > 0 ? "− " + this.money(advTotal) : "—",
+      sAdvColor: advTotal > 0 ? "#B8791A" : "#9AA39D",
+      sAdvNote: advCount === 0 ? "no active advance" : "recovered this cycle",
+      hasDepTake: depInst > 0,
+      sDepTake: "− " + this.money(depInst),
+      sNet: this.money(net),
+      sDepLine: "Security deposit held separately — " + this.money(t.dep + depInst) + " collected to date (not included in net payable).",
+
+      studentSubhead: s.period + " · " + (monthly ? this.money(t.perStudent) + " per student per month · " + SCHED[0] + " classes" : this.money(t.rate) + " per class taught"),
+      students: roster,
+      countedLabel: counted.length === roster.length ? roster.length + " students" : counted.length + " of " + roster.length + " counted",
+      tClasses: roster.reduce((a,r)=>a+r.joinedN,0) + " / " + roster.reduce((a,r)=>a+r.scheduledN,0),
+      tDays: DAYS.slice(0, t.students).reduce((a,b)=>a+b,0) + " / " + DAYS_IN.slice(0, t.students).reduce((a,b)=>a+b,0),
+      tTrial: String(TRIALC.slice(0, t.students).reduce((a,b)=>a+b,0)),
+      tViolations: String(VIOL.slice(0, t.students).reduce((a,b)=>a+b,0)),
+      tAbsDeduction: roster.reduce((a,r)=>a+r.absDedN,0) > 0 ? "− " + this.money(roster.reduce((a,r)=>a+r.absDedN,0)) : "—",
+
+      items: s.items.map((it, i) => ({it, i})).reverse().map(({it, i}) => ({
+        tag: it.kind === "ded" ? "Deduction" : it.kind === "adv" ? "Advance" : "Manual",
+        tagBg: it.kind === "ded" ? "#FBEBE9" : it.kind === "adv" ? "#F6EEDA" : "#F0EDE2",
+        tagColor: it.kind === "ded" ? "#B23A34" : it.kind === "adv" ? "#8A6A1E" : "#5C6661",
+        reason: it.reason,
+        meta: [it.note, it.date ? this.fmtDate(it.date) : ""].filter(Boolean).join(" · ") || "Manual entry",
+        amount: it.kind === "man"
+          ? (it.amount >= 0 ? "+ " : "− ") + this.money(Math.abs(it.amount))
+          : "− " + this.money(it.amount),
+        color: it.kind === "ded" ? "#B23A34" : it.kind === "adv" ? "#B8791A" : (it.amount >= 0 ? "#0F6B66" : "#B23A34"),
+        remove: () => this.touch({items: s.items.filter((_, j) => j !== i)})
+      })),
+      noItems: s.items.length === 0 && !s.adding,
+      adding: s.adding, canAddItem: editable && !s.adding,
+      nType: s.nType, nAmt: s.nAmt, nReason: s.nReason, nDate: s.nDate,
+      nShowDate: s.nType === "Advance",
+      nAmtHint: s.nType === "Manual" ? "+ or − amount" : "Amount",
+      onNType: e => this.setState({nType: e.target.value}),
+      onNAmt: e => this.setState({nAmt: e.target.value}),
+      onNReason: e => this.setState({nReason: e.target.value}),
+      onNDate: e => this.setState({nDate: e.target.value}),
+      openItem: () => this.setState({adding: true, nAmt: "", nReason: ""}),
+      cancelItem: () => this.setState({adding: false}),
+      addItem: () => {
+        const raw = this.num(s.nAmt);
+        if (!raw) return this.setState({adding: false});
+        const kind = s.nType === "Deduction" ? "ded" : s.nType === "Advance" ? "adv" : "man";
+        const item = {
+          kind,
+          amount: kind === "man" ? raw : Math.abs(raw),
+          reason: s.nReason || s.nType,
+          note: "Added by Zakariya N."
+        };
+        if (kind === "adv") item.date = s.nDate;
+        this.touch({items: [...s.items, item], adding: false});
+      },
+
+      exOpen: s.excluding >= 0,
+      exName: s.excluding >= 0 ? NAMES[s.excluding] : "",
+      exReason: s.exReason,
+      onExReason: e => this.setState({exReason: e.target.value}),
+      cancelExclude: () => this.setState({excluding: -1, exReason: ""}),
+      confirmExclude: () => {
+        if (s.excluding < 0) return;
+        this.touch({excluded: {...ex, [NAMES[s.excluding]]: s.exReason.trim()}, excluding: -1, exReason: ""});
+      },
+
+      depPrev: this.money(t.dep),
+      depDisabled: !editable,
+      depFieldBg: editable ? "#FFFFFF" : "#F0EDE2",
+      depAmt: s.depInst,
+      onDepAmt: e => this.touch({depInst: e.target.value}),
+
+      dirty: s.dirty && editable, clean: !(s.dirty && editable),
+      save: () => this.setState({dirty: false, saved: true}),
+      footerNote: s.status === "paid" ? "Cycle released · this sheet is read-only."
+        : (s.dirty ? "Unsaved changes to this payroll sheet." : (s.saved ? "All changes saved." : "No changes yet."))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

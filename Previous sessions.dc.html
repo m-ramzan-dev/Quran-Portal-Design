@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+body{background:#F5F3EC;color:#16211C;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0F6B66;text-decoration:none}
+a:hover{color:#0B4F4B;text-decoration:underline}
+input,button,select{font-family:inherit}
+@keyframes drawerIn{from{transform:translateX(24px);opacity:.4}to{transform:translateX(0);opacity:1}}
+::placeholder{color:#9AA39D}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#F5F3EC">
+
+  <aside style="width:232px;flex:none;background:#16211C;color:#F5F3EC;display:flex;flex-direction:column;padding:22px 0 18px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 20px 24px">
+      <img src="uploads/favicon.ico" alt="Noor-Ul-Quran" style="width:32px;height:32px;flex:none;border-radius:50%;object-fit:contain"/>
+      <div>
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:14px;letter-spacing:.2px;line-height:1.15">Noor-Ul-Quran</div>
+        <div style="font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,243,236,.45);margin-top:2px">Academy portal</div>
+      </div>
+    </div>
+
+    <div style="font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(245,243,236,.35);padding:0 20px 8px">Manage</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;padding:0 10px">
+      <a href="Overview.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Overview
+      </a>
+      <a href="Students.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="6" cy="5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 13.6c.4-2.4 2.2-3.7 4.4-3.7s4 1.3 4.4 3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="4.4" r="1.9" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+        Students
+      </a>
+      <a href="Teachers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="5" r="2.8" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 14c.6-3 2.8-4.6 5.5-4.6S13 11 13.6 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Teachers
+      </a>
+      <a href="Managers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="4.4" width="12" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 4.2V3.1c0-.6.5-1.1 1.1-1.1h2.2c.6 0 1.1.5 1.1 1.1v1.1" stroke="currentColor" stroke-width="1.3"/></svg>
+        Managers
+      </a>
+      <a href="Live sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 4.2a5.4 5.4 0 000 7.6M11.8 4.2a5.4 5.4 0 010 7.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Sessions
+      </a>
+      <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;background:rgba(15,107,102,.28);color:#F5F3EC;font-size:13px;font-weight:600;cursor:pointer;position:relative">
+        <div style="position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:#C6982F"></div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><path d="M8 4.2v4l2.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2.2 8a5.8 5.8 0 105.8-5.8c-2 0-3.7 1-4.8 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 2.2v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Previous sessions
+      </div>
+      <a href="Schedule.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="2.6" width="12.8" height="11.8" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 6.4h12.8M5.4 1.6v2.4M10.6 1.6v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Schedule
+      </a>
+      <a href="Authenticator.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="5.4" cy="6.4" r="3.2" stroke="currentColor" stroke-width="1.3"/><path d="M7.9 8.6L13.4 14M11.6 12.2l1.2-1.2M10 10.6l1.2-1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Authenticator
+      </a>
+      <a href="Fees.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 8h4.8M8 5.6v4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Fees
+      </a>
+      <a href="Payroll.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="3.6" width="12.8" height="9.2" rx="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.2" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Payroll
+      </a>
+      <a href="Messages.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2 4.4C2 3.6 2.7 3 3.5 3h9c.8 0 1.5.6 1.5 1.4v5.2c0 .8-.7 1.4-1.5 1.4H6.4L3.2 13.4V11h-.7C2 11 2 10.4 2 9.6V4.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Messages
+      </a>
+      <a href="Insights.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2.4 13.6V9.2M6.8 13.6V4M11.2 13.6V6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Insights
+      </a>
+    </nav>
+
+    <div style="margin-top:auto;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid rgba(245,243,236,.1)">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(198,152,47,.18);color:#C6982F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none">ZN</div>
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zakariya N.</div>
+          <div style="font-size:10px;color:rgba(245,243,236,.45)">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:26px 30px 40px">
+
+    <div style="margin-bottom:18px">
+      <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8C9490;margin-bottom:7px">Academy · History</div>
+      <h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.2px;color:#16211C">Previous sessions</h1>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+
+      <div style="padding:14px 16px;border-bottom:1px solid #E4E0D3;display:flex;flex-direction:column;gap:12px">
+
+        <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Status</span>
+            <div style="display:flex;gap:6px">
+              <sc-for list="{{ statusChips }}" as="chip" hint-placeholder-count="2">
+                <sc-if value="{{ chip.on }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600;cursor:pointer">{{ chip.label }}</button>
+                </sc-if>
+                <sc-if value="{{ chip.off }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ chip.label }}</button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Manager</span>
+            <div style="display:flex;gap:6px">
+              <sc-for list="{{ managerChips }}" as="chip" hint-placeholder-count="3">
+                <sc-if value="{{ chip.on }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600;cursor:pointer">{{ chip.label }}</button>
+                </sc-if>
+                <sc-if value="{{ chip.off }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ chip.label }}</button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+            <div style="display:flex;align-items:center;gap:9px">
+              <sc-if value="{{ flaggedOn }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ toggleFlagged }}" style="width:34px;height:20px;flex:none;border-radius:99px;border:none;background:#C6982F;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:flex-end">
+                  <span style="width:16px;height:16px;border-radius:50%;background:#FFFFFF;margin-right:2px;display:block"></span>
+                </button>
+              </sc-if>
+              <sc-if value="{{ flaggedOff }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ toggleFlagged }}" style="width:34px;height:20px;flex:none;border-radius:99px;border:none;background:#E4E0D3;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:flex-start">
+                  <span style="width:16px;height:16px;border-radius:50%;background:#FFFFFF;margin-left:2px;display:block"></span>
+                </button>
+              </sc-if>
+              <span style="font-size:12px;font-weight:500;color:#3D4742">Flagged only</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">{{ flaggedCount }} flagged</span>
+            </div>
+            <button style="padding:7px 12px;background:transparent;border:1px solid #E4E0D3;border-radius:8px;font-size:12px;font-weight:500;color:#5C6661;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Export</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Student</span>
+            <sc-if value="{{ studentPicked }}" hint-placeholder-val="{{ false }}">
+              <span style="display:inline-flex;align-items:center;gap:7px;padding:4px 8px 4px 5px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600">
+                <span style="width:20px;height:20px;flex:none;border-radius:50%;background:#FFFFFF;color:#0B4F4B;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700">{{ studentInitials }}</span>
+                {{ studentSel }}
+                <button onClick="{{ clearStudent }}" style="width:15px;height:15px;flex:none;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:#0B4F4B;cursor:pointer;padding:0" title="Remove">
+                  <svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
+              </span>
+            </sc-if>
+            <sc-if value="{{ studentEmpty }}" hint-placeholder-val="{{ true }}">
+              <div style="position:relative">
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 11px;background:#F5F3EC;border:1px solid #E4E0D3;border-radius:8px;width:180px;box-sizing:border-box">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex:none;color:#8C9490"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  <input value="{{ studentQuery }}" onChange="{{ onStudentQuery }}" onFocus="{{ openStudent }}" placeholder="Search student…" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:12.5px;color:#16211C"/>
+                </div>
+                <sc-if value="{{ studentOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;left:0;top:40px;z-index:8;width:220px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:9px;box-shadow:0 12px 26px rgba(22,33,28,.14);overflow:hidden;max-height:200px;overflow-y:auto">
+                    <sc-for list="{{ studentOptions }}" as="o" hint-placeholder-count="4">
+                      <div onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid #F0EDE2;cursor:pointer;background:#FFFFFF" style-hover="background:#FAF9F4">
+                        <div style="width:22px;height:22px;flex:none;border-radius:50%;background:#E4EFEC;color:#0B4F4B;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700">{{ o.initials }}</div>
+                        <span style="flex:1;min-width:0;font-size:12.5px;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.name }}</span>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ studentNoResults }}" hint-placeholder-val="{{ false }}">
+                      <div style="padding:11px 12px;font-size:12px;color:#8C9490">No students match that search.</div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Teacher</span>
+            <sc-if value="{{ teacherPicked }}" hint-placeholder-val="{{ false }}">
+              <span style="display:inline-flex;align-items:center;gap:7px;padding:4px 8px 4px 5px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600">
+                <span style="width:20px;height:20px;flex:none;border-radius:50%;background:#FFFFFF;color:#0B4F4B;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700">{{ teacherInitials }}</span>
+                {{ teacherSel }}
+                <button onClick="{{ clearTeacher }}" style="width:15px;height:15px;flex:none;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:#0B4F4B;cursor:pointer;padding:0" title="Remove">
+                  <svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
+              </span>
+            </sc-if>
+            <sc-if value="{{ teacherEmpty }}" hint-placeholder-val="{{ true }}">
+              <div style="position:relative">
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 11px;background:#F5F3EC;border:1px solid #E4E0D3;border-radius:8px;width:180px;box-sizing:border-box">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex:none;color:#8C9490"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  <input value="{{ teacherQuery }}" onChange="{{ onTeacherQuery }}" onFocus="{{ openTeacher }}" placeholder="Search teacher…" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:12.5px;color:#16211C"/>
+                </div>
+                <sc-if value="{{ teacherOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;left:0;top:40px;z-index:8;width:240px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:9px;box-shadow:0 12px 26px rgba(22,33,28,.14);overflow:hidden;max-height:200px;overflow-y:auto">
+                    <sc-for list="{{ teacherOptions }}" as="o" hint-placeholder-count="4">
+                      <div onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid #F0EDE2;cursor:pointer;background:#FFFFFF" style-hover="background:#FAF9F4">
+                        <div style="width:22px;height:22px;flex:none;border-radius:50%;background:#E4EFEC;color:#0B4F4B;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700">{{ o.initials }}</div>
+                        <span style="flex:1;min-width:0;font-size:12.5px;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.name }}</span>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ teacherNoResults }}" hint-placeholder-val="{{ false }}">
+                      <div style="padding:11px 12px;font-size:12px;color:#8C9490">No teachers match that search.</div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">From</span>
+            <input type="date" value="{{ fromDate }}" onChange="{{ onFrom }}" style="padding:6px 9px;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3D4742;outline:none" style-focus="border-color:#0F6B66"/>
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">To</span>
+            <input type="date" value="{{ toDate }}" onChange="{{ onTo }}" style="padding:6px 9px;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3D4742;outline:none" style-focus="border-color:#0F6B66"/>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">{{ shownCount }} sessions shown</span>
+            <button onClick="{{ resetFilters }}" style="padding:7px 12px;background:transparent;border:1px solid #E4E0D3;border-radius:8px;font-size:12px;font-weight:500;color:#5C6661;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <div style="display:grid;grid-template-columns:1.7fr 1.15fr 1.05fr 1.35fr 90px 100px 46px 118px;gap:14px;min-width:1010px;padding:11px 18px;background:#F5F3EC;border-bottom:1px solid #E4E0D3;font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;font-weight:600">
+          <div>Session</div>
+          <div>Date &amp; time</div>
+          <div>Manager</div>
+          <div>Lesson covered</div>
+          <div>Duration</div>
+          <div>Status</div>
+          <div>Flag</div>
+          <div style="text-align:right">Summary</div>
+        </div>
+
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+          <div onClick="{{ r.open }}" style="display:grid;grid-template-columns:1.7fr 1.15fr 1.05fr 1.35fr 90px 100px 46px 118px;gap:14px;min-width:1010px;align-items:center;padding:12px 18px;border-bottom:1px solid #F0EDE2;cursor:pointer;background:#FFFFFF" style-hover="background:#FAF9F4">
+            <div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:7px;min-width:0">
+                <span style="font-size:13px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.teacher }}</span>
+                <sc-if value="{{ r.trial }}" hint-placeholder-val="{{ false }}">
+                  <span style="flex:none;padding:2px 6px;border-radius:5px;background:#C6982F;color:#FFFFFF;font-size:8.5px;font-weight:700;letter-spacing:.5px">TRIAL</span>
+                </sc-if>
+              </div>
+              <div style="font-size:11.5px;color:#8C9490;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">with {{ r.student }}</div>
+            </div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3D4742;white-space:nowrap">{{ r.dateTime }}</div>
+            <div style="font-size:12.5px;color:#3D4742;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.manager }}</div>
+            <div style="font-size:12.5px;color:#3D4742;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.covered }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3D4742">{{ r.durText }}</div>
+            <div>
+              <sc-if value="{{ r.completed }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:12px;font-weight:500;color:#8C9490">Completed</span>
+              </sc-if>
+              <sc-if value="{{ r.canceled }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:12px;font-weight:600;color:#B23A34">Canceled</span>
+              </sc-if>
+              <sc-if value="{{ r.canceledAuto }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#F0EDE2;color:#5C6661;font-size:11px;font-weight:600;white-space:nowrap">Student unavailable</span>
+              </sc-if>
+            </div>
+            <div>
+              <sc-if value="{{ r.flagged }}" hint-placeholder-val="{{ false }}">
+                <span style="width:9px;height:9px;border-radius:50%;background:#C6982F;display:inline-block"></span>
+              </sc-if>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <button onClick="{{ r.open }}" style="padding:6px 11px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:8px;font-size:11.5px;font-weight:600;color:#0F6B66;cursor:pointer;white-space:nowrap" style-hover="border-color:#0F6B66;background:#E4EFEC">View summary</button>
+            </div>
+          </div>
+        </sc-for>
+
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:46px 18px;text-align:center">
+            <div style="font-family:Fraunces,Georgia,serif;font-size:16px;color:#16211C;margin-bottom:6px">No sessions match those filters</div>
+            <div style="font-size:12.5px;color:#8C9490">Try widening the date range or clearing a chip.</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </main>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(22,33,28,.28);z-index:40" onClick="{{ closeDrawer }}"></div>
+  </sc-if>
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;right:0;bottom:0;width:472px;max-width:92vw;background:#FFFFFF;border-left:1px solid #E4E0D3;box-shadow:-18px 0 44px rgba(22,33,28,.13);z-index:41;display:flex;flex-direction:column;animation:drawerIn .18s ease-out">
+
+      <div style="padding:20px 22px 18px;border-bottom:1px solid #E4E0D3;flex:none">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px">
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <sc-if value="{{ sel.completed }}" hint-placeholder-val="{{ true }}">
+                <span style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:99px;background:#F0EDE2;color:#5C6661;font-size:11.5px;font-weight:600">
+                  <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+                  Completed
+                </span>
+              </sc-if>
+              <sc-if value="{{ sel.canceled }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:99px;background:rgba(178,58,52,.1);color:#B23A34;font-size:11.5px;font-weight:600">
+                  <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#B23A34;display:inline-block"></span>
+                  Canceled
+                </span>
+              </sc-if>
+              <sc-if value="{{ sel.canceledAuto }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:99px;background:#F0EDE2;color:#5C6661;font-size:11.5px;font-weight:600">
+                  <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+                  Canceled · student unavailable
+                </span>
+              </sc-if>
+              <sc-if value="{{ sel.flagged }}" hint-placeholder-val="{{ false }}">
+                <span style="flex:none;padding:3px 7px;border-radius:5px;background:#C6982F;color:#FFFFFF;font-size:9px;font-weight:700;letter-spacing:.5px">POLICY FLAG</span>
+              </sc-if>
+              <sc-if value="{{ sel.trial }}" hint-placeholder-val="{{ false }}">
+                <span style="flex:none;padding:3px 7px;border-radius:5px;background:#C6982F;color:#FFFFFF;font-size:9px;font-weight:700;letter-spacing:.5px">TRIAL</span>
+              </sc-if>
+            </div>
+            <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;color:#16211C;line-height:1.25;margin-top:10px">{{ sel.teacher }}</div>
+            <div style="font-size:13px;color:#5C6661;margin-top:2px">with {{ sel.student }}</div>
+            <div style="display:flex;align-items:center;gap:9px;margin-top:8px;flex-wrap:wrap">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">{{ sel.dateTime }}</span>
+              <span style="width:1px;height:11px;background:#E4E0D3"></span>
+              <span style="font-size:11.5px;color:#8C9490">Manager: {{ sel.manager }}</span>
+            </div>
+          </div>
+          <button onClick="{{ closeDrawer }}" style="flex:none;width:30px;height:30px;border-radius:8px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F3EC">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:18px 22px 28px;display:flex;flex-direction:column;gap:14px">
+
+        <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+          <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;margin-bottom:10px">Summary</div>
+          <p style="margin:0;font-size:12.5px;line-height:1.65;color:#3D4742;text-wrap:pretty">{{ sel.summary }}</p>
+        </div>
+
+        <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+          <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;margin-bottom:12px">Lesson</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:12.5px;color:#5C6661">Covered</span>
+              <span style="font-size:13px;font-weight:600;color:#16211C">{{ sel.covered }}</span>
+            </div>
+            <div style="height:1px;background:#F0EDE2"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:12.5px;color:#5C6661">Previous</span>
+              <span style="font-size:12.5px;color:#3D4742">{{ sel.prev }}</span>
+            </div>
+            <div style="height:1px;background:#F0EDE2"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:12.5px;color:#5C6661">Duration</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C">{{ sel.durText }}</span>
+            </div>
+          </div>
+        </div>
+
+        <sc-if value="{{ sel.completed }}" hint-placeholder-val="{{ true }}">
+          <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+            <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;margin-bottom:12px">Attendance</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ sel.timeline }}" as="t" hint-placeholder-count="2">
+                <div style="display:flex;align-items:baseline;gap:10px">
+                  <span style="width:7px;height:7px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+                  <span style="flex:1;min-width:0;font-size:12.5px;color:#16211C">{{ t.name }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490;flex:none">joined {{ t.joined }}, left {{ t.left }}</span>
+                </div>
+              </sc-for>
+              <div style="font-size:11.5px;color:#8C9490;margin-top:2px">{{ sel.attendance }}</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sel.cancelSection }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+            <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;margin-bottom:12px">Cancellation</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <span style="font-size:12.5px;color:#5C6661">Canceled by</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;flex:none">
+                  <span style="font-size:13px;font-weight:600;color:#16211C">{{ sel.canceledByName }}</span>
+                  <sc-if value="{{ sel.hasCancelRole }}" hint-placeholder-val="{{ true }}">
+                    <span style="padding:3px 8px;border-radius:99px;background:#F5F3EC;border:1px solid #E4E0D3;color:#5C6661;font-size:10.5px;font-weight:600;letter-spacing:.2px">{{ sel.canceledByRole }}</span>
+                  </sc-if>
+                </span>
+              </div>
+              <div style="height:1px;background:#F0EDE2"></div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+                <span style="font-size:12.5px;color:#5C6661;flex:none">Reason</span>
+                <span style="font-size:12.5px;color:#3D4742;text-align:right">{{ sel.reason }}</span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sel.flagged }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+              <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">Policy violations · <span style="font-family:'IBM Plex Mono',monospace">{{ sel.flagCount }}</span></div>
+              <sc-if value="{{ sel.needsReview }}" hint-placeholder-val="{{ true }}">
+                <a href="#" onClick="{{ sel.markReviewed }}" style="font-size:12px;font-weight:600">Mark as reviewed</a>
+              </sc-if>
+              <sc-if value="{{ sel.isReviewed }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:11.5px;color:#8C9490">{{ sel.reviewedLabel }}</span>
+              </sc-if>
+            </div>
+
+            <sc-for list="{{ sel.flagEntries }}" as="e" hint-placeholder-count="2">
+              <div style="border:1px solid #E4E0D3;border-left:3px solid #C6982F;border-radius:0 12px 12px 0;padding:15px 17px;background:#FAF9F4;display:flex;flex-direction:column;gap:11px">
+                <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+                  <span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:99px;background:#FFFFFF;border:1px solid #E4E0D3;font-size:11px;font-weight:600;color:#3D4742">{{ e.sourceLabel }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#16211C">{{ e.at }}</span>
+                  <span style="width:1px;height:11px;background:#E4E0D3"></span>
+                  <sc-if value="{{ e.high }}" hint-placeholder-val="{{ true }}">
+                    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#8F2E29">
+                      <span style="width:9px;height:9px;border-radius:50%;background:#B23A34;box-shadow:0 0 0 2.5px rgba(178,58,52,.16);display:inline-block"></span>High severity
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{ e.medium }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#7A5C12">
+                      <span style="width:9px;height:9px;border-radius:50%;border:1.5px solid #C6982F;box-sizing:border-box;display:inline-block"></span>Medium severity
+                    </span>
+                  </sc-if>
+                  <span style="margin-left:auto;font-size:11px;color:#8C9490">Detected by {{ e.by }}</span>
+                </div>
+
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:#16211C">{{ e.title }}</div>
+                  <div style="font-size:12.5px;color:#3D4742;line-height:1.55;margin-top:5px;text-wrap:pretty">{{ e.detail }}</div>
+                </div>
+
+                <sc-if value="{{ e.hasExcerpt }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:11px 13px;border-left:2px solid #C6982F;background:#FFFFFF;border-radius:0 8px 8px 0;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.55;color:#3D4742">“{{ e.excerpt }}”</div>
+                </sc-if>
+
+                <sc-if value="{{ e.hasImages }}" hint-placeholder-val="{{ true }}">
+                  <div>
+                    <div style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;margin-bottom:8px">Captures · <span style="font-family:'IBM Plex Mono',monospace">{{ e.imageCount }}</span></div>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+                      <sc-for list="{{ e.images }}" as="img" hint-placeholder-count="2">
+                        <div>
+                          <div style="height:88px;border-radius:9px;border:1px solid #E4E0D3;background-color:#F5F3EC;background-image:repeating-linear-gradient(135deg,rgba(22,33,28,.055) 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center">
+                            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#8C9490">capture</span>
+                          </div>
+                          <div style="font-size:10.5px;color:#5C6661;margin-top:6px">{{ img.label }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const HISTORY = [
+  {id:"H-9001",teacher:"Ustadha Maryam Zubair",student:"Zainab Malik",manager:"Hamza Iqbal",date:"2026-08-12",time:"16:00",covered:"An-Naba 9–14",prev:"An-Naba 1–8",durText:"25:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Ustadha Maryam Zubair",joined:"16:00",left:"16:25"},{name:"Zainab Malik",joined:"16:01",left:"16:25"}],flag:null},
+  {id:"H-9002",teacher:"Qari Tahir Mehmood",student:"Sana Ejaz",manager:"Nida Sheikh",date:"2026-08-12",time:"15:45",covered:"Qira'at drill · Hafs",prev:"Qira'at drill · Warsh",durText:"38:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Qari Tahir Mehmood",joined:"15:45",left:"16:23"},{name:"Sana Ejaz",joined:"15:45",left:"16:23"}],
+   flag:{cat:"Contact info shared",at:"32:14",excerpt:"you can message me directly on 0300-4•• ••••",
+     entries:[
+       {source:"audio",at:"32:14",title:"Contact info shared",detail:"Teacher offered to continue lessons over a personal number.",excerpt:"…you can message me directly on 0300-4•• ••••…",by:"Speech monitor",sev:"high",images:[]},
+       {source:"screen",at:"34:50",title:"Payment details shown",detail:"A bank account slip was briefly visible during screen share.",by:"Screen capture",sev:"medium",images:["Screen share · 34:50"]}
+     ]}},
+  {id:"H-9003",trial:true,teacher:"Qari Usman Ghani",student:"Yusuf Karim",manager:"Nida Sheikh",date:"2026-08-12",time:"15:30",covered:"Al-Fatihah 1–7",prev:"Trial lesson 1",durText:"30:30",attendance:"Teacher late 6m",status:"completed",
+   timeline:[{name:"Qari Usman Ghani",joined:"15:36",left:"16:00"},{name:"Yusuf Karim",joined:"15:30",left:"16:00"}],flag:null},
+  {id:"H-9004",teacher:"Ustadha Sumaya Iqbal",student:"Ali Hamza",manager:"Sara Ahmed",date:"2026-08-12",time:"15:00",covered:"Nazira: joining letters",prev:"Nazira: short vowels",durText:"24:00",attendance:"Student late 4m",status:"completed",
+   timeline:[{name:"Ustadha Sumaya Iqbal",joined:"15:00",left:"15:24"},{name:"Ali Hamza",joined:"15:04",left:"15:24"}],flag:null},
+  {id:"H-9005",teacher:"Ustadha Khadija Bashir",student:"Fatima Noor",manager:"Sara Ahmed",date:"2026-08-11",time:"18:00",covered:"Al-Mulk 5–11",prev:"Al-Mulk 1–4",durText:"45:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Ustadha Khadija Bashir",joined:"18:00",left:"18:45"},{name:"Fatima Noor",joined:"18:00",left:"18:45"}],flag:null},
+  {id:"H-9006",teacher:"Qari Abdullah Yousaf",student:"Ibrahim Shah",manager:"Hamza Iqbal",date:"2026-08-11",time:"16:58",covered:"An-Nisa 86–91",prev:"An-Nisa 80–85",durText:"28:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Qari Abdullah Yousaf",joined:"16:58",left:"17:26"},{name:"Ibrahim Shah",joined:"16:59",left:"17:26"}],flag:null},
+  {id:"H-9007",teacher:"Ustadha Ammara Javed",student:"Sana Ejaz",manager:"Nida Sheikh",date:"2026-08-11",time:"16:30",covered:"—",prev:"Nazira: letter forms",durText:"—",attendance:"",status:"canceled",
+   canceledBy:"Nida Sheikh (Manager)",reason:"Teacher unavailable — rescheduled to 13 Aug.",timeline:[],flag:null},
+  {id:"H-9008",teacher:"Qari Usman Ghani",student:"Bilal Rehman",manager:"Hamza Iqbal",date:"2026-08-10",time:"17:00",covered:"Al-Baqarah 176–182",prev:"Al-Baqarah 170–175",durText:"26:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Qari Usman Ghani",joined:"17:00",left:"17:26"},{name:"Bilal Rehman",joined:"17:00",left:"17:26"}],flag:null},
+  {id:"H-9009",teacher:"Ustadha Maryam Zubair",student:"Ayesha Siddiqui",manager:"Sara Ahmed",date:"2026-08-10",time:"17:02",covered:"Al-Kahf 38–45",prev:"Al-Kahf 30–37",durText:"24:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Ustadha Maryam Zubair",joined:"17:02",left:"17:26"},{name:"Ayesha Siddiqui",joined:"17:02",left:"17:26"}],flag:null},
+  {id:"H-9010",teacher:"Ustadha Sumaya Iqbal",student:"Eman Waqas",manager:"Sara Ahmed",date:"2026-08-10",time:"14:30",covered:"Tajweed: sifaat",prev:"Tajweed: makharij",durText:"30:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Ustadha Sumaya Iqbal",joined:"14:30",left:"15:00"},{name:"Eman Waqas",joined:"14:30",left:"15:00"}],
+   flag:{cat:"Off-platform contact suggested",at:"18:40",excerpt:"add me on @sum•••_quran and I'll send the notes",
+     entries:[
+       {source:"audio",at:"18:40",title:"Off-platform contact suggested",detail:"Teacher asked the student to connect on a social handle for notes.",excerpt:"…add me on @sum•••_quran and I'll send the notes…",by:"Speech monitor",sev:"high",images:[]}
+     ]}},
+  {id:"H-9011",teacher:"Qari Abdullah Yousaf",student:"Hafsa Anwar",manager:"Nida Sheikh",date:"2026-08-09",time:"18:15",covered:"Ar-Rahman 26–32",prev:"Ar-Rahman 19–25",durText:"30:00",attendance:"Student late 3m",status:"completed",
+   timeline:[{name:"Qari Abdullah Yousaf",joined:"18:15",left:"18:45"},{name:"Hafsa Anwar",joined:"18:18",left:"18:45"}],flag:null},
+  {id:"H-9012",teacher:"Ustadha Khadija Bashir",student:"Maryam Tariq",manager:"Sara Ahmed",date:"2026-08-09",time:"11:00",covered:"—",prev:"Maryam 34–40",durText:"—",attendance:"",status:"canceled",
+   canceledBy:"Sara Ahmed (Admin)",reason:"",timeline:[],flag:null},
+  {id:"H-9015",teacher:"Ustadha Khadija Bashir",student:"Maryam Tariq",manager:"Sara Ahmed",date:"2026-08-12",time:"11:00",covered:"—",prev:"Maryam 34–40",durText:"—",attendance:"",status:"canceled",kind:"auto",
+   canceledBy:"System (student pause)",reason:"Student unavailable — 20 Aug to 3 Sep pause.",timeline:[],flag:null},
+  {id:"H-9013",teacher:"Qari Tahir Mehmood",student:"Talha Nadeem",manager:"Nida Sheikh",date:"2026-08-08",time:"19:00",covered:"Qira'at drill · Warsh",prev:"Qira'at intro",durText:"42:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Qari Tahir Mehmood",joined:"19:00",left:"19:42"},{name:"Talha Nadeem",joined:"19:00",left:"19:42"}],
+   flag:{cat:"Contact info shared",at:"26:05",excerpt:"my WhatsApp is +92 3•• ••• 4419 if you need help",
+     entries:[
+       {source:"audio",at:"26:05",title:"Contact info shared",detail:"Teacher dictated a personal WhatsApp number to the student.",excerpt:"…my WhatsApp is +92 3•• ••• 4419 if you need help…",by:"Speech monitor",sev:"high",images:[]},
+       {source:"video",at:"31:22",title:"Third person in frame",detail:"An unregistered adult appeared in the teacher's camera frame for 25 seconds.",by:"Video frame check",sev:"medium",images:["Camera frame · 31:22","Camera frame · 31:39"]},
+       {source:"screen",at:"39:10",title:"Off-syllabus content on screen",detail:"A non-curriculum video was visible while screen sharing.",by:"Screen capture",sev:"medium",images:["Screen share · 39:10"]}
+     ]}},
+  {id:"H-9014",trial:true,teacher:"Ustadha Ammara Javed",student:"Aiman Zafar",manager:"Sara Ahmed",date:"2026-08-08",time:"10:00",covered:"Trial lesson 1",prev:"—",durText:"20:00",attendance:"On time",status:"completed",
+   timeline:[{name:"Ustadha Ammara Javed",joined:"10:00",left:"10:20"},{name:"Aiman Zafar",joined:"10:00",left:"10:20"}],flag:null}
+];
+
+const SUMMARIES = {
+  "H-9001":"Revision of An-Naba 1–8 was fluent. Covered 9–14 with attention to the qalqalah on ‘qaaf’. Student read the new lines twice unaided by the end of the lesson.",
+  "H-9002":"Hafs drill across the assigned page. Pronunciation of madd munfasil is steady; the ghunnah still shortens when the student reads at speed. Teacher set a slower tempo as homework.",
+  "H-9003":"First lesson after the trial. Al-Fatihah read line by line with corrections on ‘siraat’. Teacher joined six minutes late and extended the session to compensate.",
+  "H-9004":"Nazira: joining letters. Student can now identify initial and medial forms of the first ten letters. Worksheet sent to the guardian over WhatsApp.",
+  "H-9005":"Al-Mulk 5–11 recited from memory with two prompts. New portion 12–18 introduced and read together three times. Weekly revision remains on Saturdays.",
+  "H-9006":"An-Nisa 86–91 covered with translation notes. Student asked about the ruling in ayah 90; teacher gave a short explanation and referred the question to the manager for follow-up material.",
+  "H-9007":"Session did not take place.",
+  "H-9008":"Al-Baqarah 176–182 read with tajweed correction on the heavy letters. Student's pace has improved noticeably over the last three lessons.",
+  "H-9009":"Al-Kahf 38–45 recited with good flow. Teacher noted that the student is ready to move to eight lines per lesson from next week.",
+  "H-9010":"Tajweed: sifaat introduced after revising makharij. Student grasped hams and shiddah quickly. Teacher shared supplementary notes at the end of the lesson.",
+  "H-9011":"Ar-Rahman 26–32 covered. Student joined three minutes late; lesson still finished the full portion. Recitation is accurate but quiet — teacher asked for louder practice.",
+  "H-9012":"Session did not take place.",
+  "H-9013":"Warsh qira'at drill following the intro lesson. Differences in madd length practised side by side with Hafs. Student found the distinction difficult and will repeat the drill next lesson.",
+  "H-9014":"Trial lesson. Assessed reading level as early Nazira with confident letter recognition. Recommended two lessons per week with a female teacher as requested."
+};
+
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  return d+" "+MONTHS[m-1]+" "+y;
+}
+function initials(n){ return n.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase(); }
+
+class Component extends DCLogic {
+  state = { status:["Completed"], manager:[], studentQuery:"", studentSel:"", studentOpen:false,
+            teacherQuery:"", teacherSel:"", teacherOpen:false, from:"", to:"",
+            flagged:false, selId:null, reviewed:{} };
+
+  toggle(key,val){
+    this.setState(s=>({[key]: s[key].includes(val) ? s[key].filter(x=>x!==val) : s[key].concat([val])}));
+  }
+  chip(key,label){
+    const on = this.state[key].includes(label);
+    return {label,on,off:!on,toggle:()=>this.toggle(key,label)};
+  }
+
+  renderVals(){
+    const st = this.state;
+    const labels = {completed:"Completed",canceled:"Canceled"};
+    const list = HISTORY.filter(h=>{
+      if(st.status.length && !st.status.includes(labels[h.status])) return false;
+      if(st.manager.length && !st.manager.includes(h.manager)) return false;
+      if(st.studentSel && h.student!==st.studentSel) return false;
+      if(st.teacherSel && h.teacher!==st.teacherSel) return false;
+      if(st.from && h.date < st.from) return false;
+      if(st.to && h.date > st.to) return false;
+      if(st.flagged && !h.flag) return false;
+      return true;
+    }).slice().sort((a,b)=> (b.date+b.time).localeCompare(a.date+a.time));
+
+    const rows = list.map(h=>({
+      ...h,
+      dateTime: fmtDate(h.date)+" · "+h.time,
+      completed: h.status==="completed",
+      canceled: h.status==="canceled" && h.kind!=="auto",
+      canceledAuto: h.status==="canceled" && h.kind==="auto",
+      hasAttendance: !!h.attendance, flagged: !!h.flag,
+      open:()=>this.setState({selId:h.id})
+    }));
+
+    const base = HISTORY.find(h=>h.id===st.selId);
+    const reviewedOn = base ? st.reviewed[base.id] : null;
+    const sel = base ? {
+      ...base,
+      dateTime: fmtDate(base.date)+" · "+base.time,
+      completed: base.status==="completed",
+      canceled: base.status==="canceled" && base.kind!=="auto",
+      canceledAuto: base.status==="canceled" && base.kind==="auto",
+      cancelSection: base.status==="canceled",
+      flagged: !!base.flag,
+      flagCount: base.flag ? String(((base.flag.entries)||[]).length) : "0",
+      flagEntries: base.flag ? ((base.flag.entries)||[]).map(e=>({
+        ...e,
+        sourceLabel: e.source==="audio" ? "Spoken audio" : e.source==="video" ? "Video frame" : "Screen share",
+        high:e.sev==="high", medium:e.sev!=="high",
+        hasExcerpt:!!e.excerpt,
+        hasImages:(e.images||[]).length>0,
+        imageCount:String((e.images||[]).length),
+        images:(e.images||[]).map(label=>({label}))
+      })) : [],
+      flagCat: base.flag ? base.flag.cat : "",
+      flagAt: base.flag ? base.flag.at : "",
+      flagExcerpt: base.flag ? base.flag.excerpt : "",
+      reason: base.reason || "No reason given",
+      canceledByName: base.canceledBy ? base.canceledBy.replace(/\s*\(.*\)$/,"") : "Not recorded",
+      canceledByRole: base.canceledBy && /\((.*)\)$/.test(base.canceledBy) ? base.canceledBy.match(/\((.*)\)$/)[1] : "",
+      hasCancelRole: !!(base.canceledBy && /\((.*)\)$/.test(base.canceledBy)),
+      summary: SUMMARIES[base.id] || "No summary was recorded for this session.",
+      needsReview: !!base.flag && !reviewedOn,
+      isReviewed: !!base.flag && !!reviewedOn,
+      reviewedLabel: reviewedOn ? "Reviewed by Admin · "+reviewedOn : "",
+      markReviewed:e=>{ e.preventDefault(); this.setState(p=>({reviewed:{...p.reviewed,[base.id]:"Aug 12"}})); }
+    } : {timeline:[]};
+
+    const students = Array.from(new Set(HISTORY.map(h=>h.student))).sort();
+    const teachers = Array.from(new Set(HISTORY.map(h=>h.teacher))).sort();
+    const sq = st.studentQuery.trim().toLowerCase();
+    const tq = st.teacherQuery.trim().toLowerCase();
+    const sMatches = students.filter(n=>!sq || n.toLowerCase().includes(sq));
+    const tMatches = teachers.filter(n=>!tq || n.toLowerCase().includes(tq));
+
+    return {
+      rows, isEmpty: rows.length===0, shownCount: rows.length,
+      statusChips:["Completed","Canceled"].map(l=>this.chip("status",l)),
+      managerChips:["Sara Ahmed","Hamza Iqbal","Nida Sheikh"].map(l=>this.chip("manager",l)),
+      flaggedOn: st.flagged, flaggedOff: !st.flagged,
+      toggleFlagged:()=>this.setState({flagged:!st.flagged}),
+      flaggedCount: String(HISTORY.filter(h=>h.flag).length),
+      studentQuery:st.studentQuery, studentSel:st.studentSel,
+      studentInitials: st.studentSel ? initials(st.studentSel) : "",
+      studentPicked: !!st.studentSel, studentEmpty: !st.studentSel,
+      studentOpen: st.studentOpen && !st.studentSel,
+      openStudent:()=>this.setState({studentOpen:true}),
+      onStudentQuery:e=>this.setState({studentQuery:e.target.value,studentOpen:true}),
+      studentOptions: sMatches.map(name=>({name, initials:initials(name), pick:()=>this.setState({studentSel:name,studentQuery:"",studentOpen:false})})),
+      studentNoResults: sMatches.length===0,
+      clearStudent:()=>this.setState({studentSel:"",studentQuery:"",studentOpen:false}),
+      teacherQuery:st.teacherQuery, teacherSel:st.teacherSel,
+      teacherInitials: st.teacherSel ? initials(st.teacherSel) : "",
+      teacherPicked: !!st.teacherSel, teacherEmpty: !st.teacherSel,
+      teacherOpen: st.teacherOpen && !st.teacherSel,
+      openTeacher:()=>this.setState({teacherOpen:true}),
+      onTeacherQuery:e=>this.setState({teacherQuery:e.target.value,teacherOpen:true}),
+      teacherOptions: tMatches.map(name=>({name, initials:initials(name), pick:()=>this.setState({teacherSel:name,teacherQuery:"",teacherOpen:false})})),
+      teacherNoResults: tMatches.length===0,
+      clearTeacher:()=>this.setState({teacherSel:"",teacherQuery:"",teacherOpen:false}),
+      fromDate:st.from, toDate:st.to,
+      onFrom:e=>this.setState({from:e.target.value}),
+      onTo:e=>this.setState({to:e.target.value}),
+      resetFilters:()=>this.setState({status:["Completed"],manager:[],studentSel:"",studentQuery:"",teacherSel:"",teacherQuery:"",from:"",to:"",flagged:false}),
+      drawerOpen: !!base, sel,
+      closeDrawer:()=>this.setState({selId:null})
+    };
+  }
+}
+</script>
+</body>
+</html>

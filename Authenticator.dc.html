@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+body{background:#F5F3EC;color:#16211C;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0F6B66;text-decoration:none}
+a:hover{color:#0B4F4B;text-decoration:underline}
+input,button,select{font-family:inherit}
+@keyframes roundelPulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
+::placeholder{color:#9AA39D}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#F5F3EC">
+
+  <aside style="width:232px;flex:none;background:#16211C;color:#F5F3EC;display:flex;flex-direction:column;padding:22px 0 18px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 20px 24px">
+      <img src="uploads/favicon.ico" alt="Noor-Ul-Quran" style="width:32px;height:32px;flex:none;border-radius:50%;object-fit:contain"/>
+      <div>
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:14px;letter-spacing:.2px;line-height:1.15">Noor-Ul-Quran</div>
+        <div style="font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,243,236,.45);margin-top:2px">Academy portal</div>
+      </div>
+    </div>
+
+    <div style="font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(245,243,236,.35);padding:0 20px 8px">Manage</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;padding:0 10px">
+      <a href="Overview.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Overview
+      </a>
+      <a href="Students.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="6" cy="5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 13.6c.4-2.4 2.2-3.7 4.4-3.7s4 1.3 4.4 3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="4.4" r="1.9" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+        Students
+      </a>
+      <a href="Teachers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="5" r="2.8" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 14c.6-3 2.8-4.6 5.5-4.6S13 11 13.6 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Teachers
+      </a>
+      <a href="Managers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="4.4" width="12" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 4.2V3.1c0-.6.5-1.1 1.1-1.1h2.2c.6 0 1.1.5 1.1 1.1v1.1" stroke="currentColor" stroke-width="1.3"/></svg>
+        Managers
+      </a>
+      <a href="Live sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 4.2a5.4 5.4 0 000 7.6M11.8 4.2a5.4 5.4 0 010 7.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Sessions
+      </a>
+      <a href="Previous sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M8 4.2v4l2.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2.2 8a5.8 5.8 0 105.8-5.8c-2 0-3.7 1-4.8 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 2.2v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Previous sessions
+      </a>
+      <a href="Schedule.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="2.6" width="12.8" height="11.8" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 6.4h12.8M5.4 1.6v2.4M10.6 1.6v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Schedule
+      </a>
+      <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;background:rgba(15,107,102,.28);color:#F5F3EC;font-size:13px;font-weight:600;cursor:pointer;position:relative">
+        <div style="position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:#C6982F"></div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><circle cx="5.4" cy="6.4" r="3.2" stroke="currentColor" stroke-width="1.3"/><path d="M7.9 8.6L13.4 14M11.6 12.2l1.2-1.2M10 10.6l1.2-1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Authenticator
+      </div>
+      <a href="Fees.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 8h4.8M8 5.6v4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Fees
+      </a>
+      <a href="Payroll.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="3.6" width="12.8" height="9.2" rx="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.2" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Payroll
+      </a>
+      <a href="Messages.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2 4.4C2 3.6 2.7 3 3.5 3h9c.8 0 1.5.6 1.5 1.4v5.2c0 .8-.7 1.4-1.5 1.4H6.4L3.2 13.4V11h-.7C2 11 2 10.4 2 9.6V4.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Messages
+      </a>
+      <a href="Insights.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2.4 13.6V9.2M6.8 13.6V4M11.2 13.6V6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Insights
+      </a>
+    </nav>
+
+    <div style="margin-top:auto;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid rgba(245,243,236,.1)">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(198,152,47,.18);color:#C6982F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none">ZN</div>
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zakariya N.</div>
+          <div style="font-size:10px;color:rgba(245,243,236,.45)">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:26px 30px 40px;max-width:1120px">
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px">
+      <div>
+        <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8C9490;margin-bottom:7px">Academy · Access</div>
+        <h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.2px;color:#16211C">Authenticator</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 15px;background:#16211C;border-radius:99px">
+            <span style="position:relative;width:10px;height:10px;flex:none;display:inline-flex">
+              <span style="position:absolute;inset:0;border-radius:50%;background:#C6982F;animation:roundelPulse 2.4s ease-out infinite"></span>
+              <span style="position:absolute;inset:0;border-radius:50%;background:#C6982F"></span>
+            </span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#F5F3EC">{{ pendingCount }}</span>
+            <span style="font-size:11.5px;color:rgba(245,243,236,.6)">waiting</span>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:8px;padding:9px 14px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:99px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">updated</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#16211C">{{ clock }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:12.5px;color:#5C6661;line-height:1.55;margin-bottom:18px;max-width:660px">Staff sign-in requests appear here as one-time codes. Read the code out on a call or send it over WhatsApp; it clears itself once they are in.</div>
+
+    <sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:11px">
+        <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Pending requests</span>
+        <span style="flex:1;height:1px;background:#E4E0D3"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:30px">
+        <sc-for list="{{ pending }}" as="r" hint-placeholder-count="2">
+          <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <span style="position:relative;width:11px;height:11px;flex:none;display:inline-flex">
+              <span style="position:absolute;inset:0;border-radius:50%;border:1.5px solid #C6982F;animation:roundelPulse 2.4s ease-out infinite"></span>
+              <span style="position:absolute;inset:0;border-radius:50%;border:1.5px solid #C6982F"></span>
+            </span>
+
+            <div style="min-width:172px;flex:1">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:14px;font-weight:700;color:#16211C">{{ r.name }}</span>
+                <span style="padding:2px 8px;border-radius:99px;background:{{ r.pillBg }};color:{{ r.pillFg }};font-size:10px;font-weight:600;letter-spacing:.3px">{{ r.role }}</span>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490;margin-top:4px">{{ r.username }}</div>
+            </div>
+
+            <div style="display:flex;align-items:baseline;gap:14px;flex:none">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600;letter-spacing:2px;color:#16211C;font-variant-numeric:tabular-nums">{{ r.code }}</div>
+              <sc-if value="{{ r.urgent }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#B8791A">Expires in {{ r.timeLeft }}</div>
+              </sc-if>
+              <sc-if value="{{ r.calm }}" hint-placeholder-val="{{ true }}">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8C9490">Expires in {{ r.timeLeft }}</div>
+              </sc-if>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:9px;margin-left:auto;flex:none">
+              <button onClick="{{ r.copy }}" style="padding:9px 15px;border-radius:9px;border:1px solid #E4E0D3;background:#FFFFFF;color:#16211C;font-size:12.5px;font-weight:600;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ r.copyLabel }}</button>
+              <button onClick="{{ r.whatsapp }}" style="display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;border:1px solid #0F6B66;background:#0F6B66;color:#F5F3EC;font-size:12.5px;font-weight:600;cursor:pointer" style-hover="background:#0B4F4B;border-color:#0B4F4B">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex:none"><path d="M8 2.4a5.6 5.6 0 00-4.8 8.5L2.4 13.6l2.8-.7A5.6 5.6 0 108 2.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.2 6c.2-.5.4-.5.6-.5h.4c.2 0 .3.3.4.5l.3.7c0 .2 0 .3-.1.4l-.3.3c0 .3.6 1.1 1.5 1.5l.3-.3c.1-.1.3-.2.4-.1l.8.3c.2.1.4.2.4.4v.4c0 .3-.2.6-.6.7-1.3.3-3.9-1.6-4.1-3.4-.1-.4 0-.7 0-.9z" fill="currentColor"/></svg>
+                Share via WhatsApp
+              </button>
+            </div>
+
+            <div style="width:100%;display:flex;justify-content:flex-end;margin-top:-4px">
+              <button onClick="{{ r.regenerate }}" style="padding:0;background:transparent;border:none;color:#0F6B66;font-size:12px;font-weight:600;cursor:pointer" style-hover="color:#0B4F4B;text-decoration:underline">Regenerate code</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:52px 20px;text-align:center;margin-bottom:30px">
+        <div style="font-size:13.5px;color:#8C9490">No one is waiting to sign in.</div>
+      </div>
+    </sc-if>
+
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:11px">
+      <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Recent activity</span>
+      <div style="display:flex;gap:6px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+          <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ t.pick }}" style="padding:5px 12px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600;cursor:pointer">{{ t.label }}</button>
+          </sc-if>
+          <sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ t.pick }}" style="padding:5px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ t.label }}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+      <span style="flex:1;height:1px;background:#E4E0D3"></span>
+      <a href="Insights.dc.html" style="font-size:12px;font-weight:600">Open audit log →</a>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:1.6fr 1.2fr .8fr 1.3fr;gap:14px;padding:11px 18px;border-bottom:1px solid #F0EDE2;font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">
+        <div>Staff</div>
+        <div>Username</div>
+        <div>Requested</div>
+        <div>Outcome</div>
+      </div>
+      <sc-for list="{{ recent }}" as="a" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:1.6fr 1.2fr .8fr 1.3fr;gap:14px;align-items:center;padding:13px 18px;border-bottom:1px solid #F5F3EC">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0">
+            <span style="font-size:13px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.name }}</span>
+            <span style="padding:2px 8px;border-radius:99px;background:{{ a.pillBg }};color:{{ a.pillFg }};font-size:10px;font-weight:600;letter-spacing:.3px;flex:none">{{ a.role }}</span>
+          </div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.username }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6661">{{ a.at }}</div>
+          <div style="display:flex;align-items:center;gap:9px">
+            <sc-if value="{{ a.ok }}" hint-placeholder-val="{{ true }}">
+              <span style="font-size:12.5px;font-weight:600;color:#0F6B66">Signed in</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">{{ a.elapsed }}</span>
+            </sc-if>
+            <sc-if value="{{ a.expired }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:12.5px;color:#8C9490">Expired — not used</span>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ recentEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:34px 20px;text-align:center;font-size:13px;color:#8C9490">Nothing in this range.</div>
+      </sc-if>
+    </div>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:980}}">
+const ROLE_STYLE = {
+  Manager: {bg:"#F7EDD6", fg:"#7A5C12"},
+  Teacher: {bg:"#E4EFEC", fg:"#0B4F4B"}
+};
+
+const STAFF = {
+  "Hafiz Bilal Anwar": {role:"Teacher", username:"bilal.anwar", phone:"923004128890"},
+  "Fatima Siddiqui": {role:"Manager", username:"f.siddiqui", phone:"923217761204"},
+  "Ustadha Ayesha Noor": {role:"Teacher", username:"ayesha.noor", phone:"923332095567"},
+  "Qari Saad Hussain": {role:"Teacher", username:"saad.hussain", phone:"923459023318"},
+  "Imran Qureshi": {role:"Manager", username:"i.qureshi", phone:"923026554419"},
+  "Ustadha Maryam Iqbal": {role:"Teacher", username:"maryam.iqbal", phone:"923451189034"}
+};
+
+const HISTORY = [
+  {name:"Qari Usman Shafiq", role:"Teacher", username:"usman.shafiq", at:"08:26", ok:true, elapsed:"0:41", week:false},
+  {name:"Imran Qureshi", role:"Manager", username:"i.qureshi", at:"08:04", ok:true, elapsed:"1:12", week:false},
+  {name:"Ustadha Maryam Iqbal", role:"Teacher", username:"maryam.iqbal", at:"07:52", ok:false, week:false},
+  {name:"Hafiz Talha Mehmood", role:"Teacher", username:"talha.mehmood", at:"07:31", ok:true, elapsed:"2:48", week:false},
+  {name:"Fatima Siddiqui", role:"Manager", username:"f.siddiqui", at:"Tue 19:14", ok:true, elapsed:"0:33", week:true},
+  {name:"Qari Abdul Rahman", role:"Teacher", username:"abdul.rahman", at:"Tue 16:02", ok:false, week:true},
+  {name:"Ustadha Ayesha Noor", role:"Teacher", username:"ayesha.noor", at:"Mon 09:47", ok:true, elapsed:"1:05", week:true},
+  {name:"Hafiz Zain ul Abideen", role:"Teacher", username:"zain.abideen", at:"Mon 08:15", ok:true, elapsed:"3:20", week:true}
+];
+
+const code6 = () => String(Math.floor(100 + Math.random()*900)) + " " + String(Math.floor(100 + Math.random()*900));
+
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = {
+      range: "Today",
+      copied: null,
+      signedIn: [],
+      clock: this.now(),
+      requests: [
+        {id:"AR-2", name:"Fatima Siddiqui", code:code6(), left:274, age:46, signAt:24},
+        {id:"AR-1", name:"Hafiz Bilal Anwar", code:code6(), left:52, age:248, signAt:null}
+      ]
+    };
+  }
+
+  now(){
+    const d = new Date();
+    return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0") + ":" + String(d.getSeconds()).padStart(2,"0");
+  }
+
+  mmss(s){ return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+
+  componentDidMount(){
+    this.timer = setInterval(() => this.tick(), 1000);
+  }
+  componentWillUnmount(){ clearInterval(this.timer); }
+
+  tick(){
+    this.setState(s => {
+      const keep = [], done = [];
+      s.requests.forEach(r => {
+        const left = r.left - 1, age = r.age + 1;
+        if(r.signAt !== null && age >= r.signAt){
+          done.push({name:r.name, role:STAFF[r.name].role, username:STAFF[r.name].username, at:this.now().slice(0,5), ok:true, elapsed:this.mmss(age), week:false});
+        } else if(left <= 0){
+          done.push({name:r.name, role:STAFF[r.name].role, username:STAFF[r.name].username, at:this.now().slice(0,5), ok:false, week:false});
+        } else {
+          keep.push({...r, left, age});
+        }
+      });
+      return {clock:this.now(), requests:keep, signedIn: done.length ? done.concat(s.signedIn) : s.signedIn};
+    });
+  }
+
+  regenerate(id){
+    this.setState(s => ({requests: s.requests.map(r => r.id===id ? {...r, code:code6(), left:300, age:0, signAt: r.signAt===null ? null : r.signAt + r.age} : r)}));
+  }
+
+  copy(r){
+    const plain = r.code.replace(" ","");
+    if(navigator.clipboard) navigator.clipboard.writeText(plain).catch(()=>{});
+    this.setState({copied:r.id});
+    setTimeout(() => this.setState(s => s.copied===r.id ? {copied:null} : null), 1800);
+  }
+
+  whatsapp(r){
+    const st = STAFF[r.name];
+    const msg = "Assalamu alaikum " + r.name.split(" ").slice(-1)[0] + ", your Noor-Ul-Quran sign-in code is " + r.code.replace(" ","") + ". It expires in " + this.mmss(r.left) + ". Do not share it with anyone.";
+    window.open("https://wa.me/" + st.phone + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  renderVals(){
+    const s = this.state;
+    const pending = s.requests.map(r => {
+      const st = STAFF[r.name];
+      return {
+        id:r.id, name:r.name, role:st.role, username:st.username,
+        pillBg:ROLE_STYLE[st.role].bg, pillFg:ROLE_STYLE[st.role].fg,
+        code:r.code, timeLeft:this.mmss(r.left),
+        urgent: r.left < 60, calm: r.left >= 60,
+        copyLabel: s.copied===r.id ? "Copied" : "Copy code",
+        copy: () => this.copy(r),
+        whatsapp: () => this.whatsapp(r),
+        regenerate: () => this.regenerate(r.id)
+      };
+    });
+
+    const all = s.signedIn.concat(HISTORY);
+    const recent = (s.range==="Today" ? all.filter(a => !a.week) : all).map(a => ({
+      ...a, ok:!!a.ok, expired:!a.ok, elapsed:a.elapsed || "",
+      pillBg:(ROLE_STYLE[a.role]||ROLE_STYLE.Teacher).bg, pillFg:(ROLE_STYLE[a.role]||ROLE_STYLE.Teacher).fg
+    }));
+
+    return {
+      clock:s.clock,
+      pending, pendingCount:String(pending.length),
+      hasPending: pending.length > 0, noPending: pending.length === 0,
+      tabs: ["Today","This week"].map(label => ({
+        label, on: s.range===label, off: s.range!==label,
+        pick: () => this.setState({range:label})
+      })),
+      recent, recentEmpty: recent.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

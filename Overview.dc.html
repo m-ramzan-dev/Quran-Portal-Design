@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+body{background:#F5F3EC;color:#16211C;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0F6B66;text-decoration:none}
+a:hover{color:#0B4F4B;text-decoration:underline}
+input,button,select{font-family:inherit}
+@keyframes roundelPulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
+@keyframes drawerIn{from{transform:translateX(24px);opacity:.4}to{transform:translateX(0);opacity:1}}
+::placeholder{color:#9AA39D}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#F5F3EC">
+
+  <aside style="width:232px;flex:none;background:#16211C;color:#F5F3EC;display:flex;flex-direction:column;padding:22px 0 18px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 20px 24px">
+      <img src="uploads/favicon.ico" alt="Noor-Ul-Quran" style="width:32px;height:32px;flex:none;border-radius:50%;object-fit:contain"/>
+      <div>
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:14px;letter-spacing:.2px;line-height:1.15">Noor-Ul-Quran</div>
+        <div style="font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,243,236,.45);margin-top:2px">Academy portal</div>
+      </div>
+    </div>
+
+    <div style="font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(245,243,236,.35);padding:0 20px 8px">Manage</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;background:rgba(15,107,102,.28);color:#F5F3EC;font-size:13px;font-weight:600;cursor:pointer;position:relative">
+        <div style="position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:#C6982F"></div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Overview
+      </div>
+      <a href="Students.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="6" cy="5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 13.6c.4-2.4 2.2-3.7 4.4-3.7s4 1.3 4.4 3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="4.4" r="1.9" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+        Students
+      </a>
+      <a href="Teachers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="5" r="2.8" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 14c.6-3 2.8-4.6 5.5-4.6S13 11 13.6 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Teachers
+      </a>
+      <a href="Managers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="4.4" width="12" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 4.2V3.1c0-.6.5-1.1 1.1-1.1h2.2c.6 0 1.1.5 1.1 1.1v1.1" stroke="currentColor" stroke-width="1.3"/></svg>
+        Managers
+      </a>
+      <a href="Live sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 4.2a5.4 5.4 0 000 7.6M11.8 4.2a5.4 5.4 0 010 7.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Sessions
+      </a>
+      <a href="Previous sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M8 4.2v4l2.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2.2 8a5.8 5.8 0 105.8-5.8c-2 0-3.7 1-4.8 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 2.2v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Previous sessions
+      </a>
+      <a href="Schedule.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="2.6" width="12.8" height="11.8" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 6.4h12.8M5.4 1.6v2.4M10.6 1.6v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Schedule
+      </a>
+      <a href="Authenticator.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="5.4" cy="6.4" r="3.2" stroke="currentColor" stroke-width="1.3"/><path d="M7.9 8.6L13.4 14M11.6 12.2l1.2-1.2M10 10.6l1.2-1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Authenticator
+      </a>
+      <a href="Fees.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 8h4.8M8 5.6v4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Fees
+      </a>
+      <a href="Payroll.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="3.6" width="12.8" height="9.2" rx="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.2" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Payroll
+      </a>
+      <a href="Messages.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2 4.4C2 3.6 2.7 3 3.5 3h9c.8 0 1.5.6 1.5 1.4v5.2c0 .8-.7 1.4-1.5 1.4H6.4L3.2 13.4V11h-.7C2 11 2 10.4 2 9.6V4.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Messages
+      </a>
+      <a href="Insights.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2.4 13.6V9.2M6.8 13.6V4M11.2 13.6V6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Insights
+      </a>
+    </nav>
+
+    <div style="margin-top:auto;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid rgba(245,243,236,.1)">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(198,152,47,.18);color:#C6982F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none">ZN</div>
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zakariya N.</div>
+          <div style="font-size:10px;color:rgba(245,243,236,.45)">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:26px 30px 40px">
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px">
+      <div>
+        <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8C9490;margin-bottom:7px">Academy · Today</div>
+        <h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.2px;color:#16211C">Admin overview</h1>
+        <div style="font-size:12.5px;color:#8C9490;margin-top:6px">Wednesday, 12 August 2026</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 15px;background:#16211C;border-radius:99px">
+        <span style="position:relative;width:10px;height:10px;flex:none;display:inline-flex">
+          <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66;animation:roundelPulse 2.4s ease-out infinite"></span>
+          <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66"></span>
+        </span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#F5F3EC">{{ liveCount }}</span>
+        <span style="font-size:11.5px;color:rgba(245,243,236,.6)">live now</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px">
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:15px 17px">
+        <div style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;margin-bottom:9px">Total active students</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:#16211C;letter-spacing:-.5px;line-height:1">148</div>
+        <div style="font-size:11.5px;color:#8C9490;margin-top:7px">6 on trial this week</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:15px 17px">
+        <div style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;margin-bottom:9px">Active classes</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:#16211C;letter-spacing:-.5px;line-height:1">6</div>
+        <div style="font-size:11.5px;color:#8C9490;margin-top:7px">4 more start within the hour</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:15px 17px">
+        <div style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;margin-bottom:9px">Students not joined</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:#B23A34;letter-spacing:-.5px;line-height:1">3</div>
+        <div style="font-size:11.5px;color:#B23A34;margin-top:7px">In sessions already started</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:15px 17px">
+        <div style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;margin-bottom:9px">Teachers not joined</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:#B23A34;letter-spacing:-.5px;line-height:1">2</div>
+        <div style="font-size:11.5px;color:#B23A34;margin-top:7px">In sessions already started</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:15px 17px">
+        <div style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;margin-bottom:9px">No teacher assigned</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:#16211C;letter-spacing:-.5px;line-height:1">4</div>
+        <div style="font-size:11.5px;color:#8C9490;margin-top:7px">Students awaiting a match</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px;align-items:start">
+
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+
+        <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #F0EDE2">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;color:#16211C">Today's trials</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#F7EDD6;color:#7A5C12">{{ trialCount }}</span>
+            </div>
+            <a href="Live sessions.dc.html" style="font-size:12px;font-weight:600">View all in Sessions →</a>
+          </div>
+          <sc-if value="{{ trialLiveNote }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:10px 18px 0;font-size:11.5px;color:#8C9490">{{ trialLiveText }}</div>
+          </sc-if>
+          <sc-for list="{{ trialRows }}" as="t" hint-placeholder-count="4">
+            <a href="{{ t.href }}" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #F0EDE2;text-decoration:none;background:#FFFFFF" style-hover="background:#FAF9F4;text-decoration:none">
+              <sc-if value="{{ t.upcoming }}" hint-placeholder-val="{{ true }}">
+                <span style="width:11px;height:11px;flex:none;border-radius:50%;border:2px solid #C6982F;box-sizing:border-box;display:inline-block"></span>
+              </sc-if>
+              <sc-if value="{{ t.ended }}" hint-placeholder-val="{{ false }}">
+                <span style="width:11px;height:11px;flex:none;border-radius:50%;background:#DCD8CB;display:inline-block"></span>
+              </sc-if>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:baseline;gap:7px;min-width:0">
+                  <span style="font-size:13px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.student }}</span>
+                  <sc-if value="{{ t.repeat }}" hint-placeholder-val="{{ false }}">
+                    <span style="flex:none;font-size:10.5px;color:#8C9490">{{ t.repeatLabel }}</span>
+                  </sc-if>
+                </div>
+                <div style="font-size:11.5px;color:#8C9490;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.meta }}</div>
+              </div>
+              <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#5C6661;white-space:nowrap">{{ t.timeLabel }}</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex:none;color:#B4BAB6"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </sc-for>
+          <sc-if value="{{ trialsEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:30px 0;text-align:center;font-size:12.5px;color:#8C9490">No trials scheduled today.</div>
+          </sc-if>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-left:3px solid #C6982F;border-radius:0 12px 12px 0;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #F0EDE2">
+            <span style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;color:#16211C">Policy alerts</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#F7EDD6;color:#7A5C12">{{ alertCount }}</span>
+          </div>
+          <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="5">
+            <div onClick="{{ a.open }}" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #F0EDE2;cursor:pointer;background:#FFFFFF" style-hover="background:#FAF9F4">
+              <sc-if value="{{ a.needsReview }}" hint-placeholder-val="{{ true }}">
+                <span style="width:11px;height:11px;flex:none;border-radius:50%;border:2px solid #C6982F;box-sizing:border-box;display:inline-block"></span>
+              </sc-if>
+              <sc-if value="{{ a.isReviewed }}" hint-placeholder-val="{{ false }}">
+                <span style="width:11px;height:11px;flex:none;border-radius:50%;background:#DCD8CB;display:inline-block"></span>
+              </sc-if>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.names }}</div>
+                <div style="font-size:11.5px;color:#8C9490;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.meta }}</div>
+              </div>
+              <sc-if value="{{ a.isReviewed }}" hint-placeholder-val="{{ false }}">
+                <span style="flex:none;font-size:11px;color:#A7ADA9">Reviewed</span>
+              </sc-if>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex:none;color:#B4BAB6"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </sc-for>
+          <sc-if value="{{ hasMoreAlerts }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:12px 18px;text-align:center">
+              <a href="Previous sessions.dc.html" style="font-size:12.5px;font-weight:600">View all flagged →</a>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #F0EDE2">
+            <span style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;color:#16211C">Needs attention</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#F0EDE2;color:#5C6661">{{ attentionCount }}</span>
+          </div>
+          <sc-for list="{{ attention }}" as="n" hint-placeholder-count="5">
+            <a href="{{ n.href }}" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #F0EDE2;text-decoration:none;background:#FFFFFF" style-hover="background:#FAF9F4;text-decoration:none">
+              <sc-if value="{{ n.danger }}" hint-placeholder-val="{{ true }}">
+                <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#B23A34;display:inline-block"></span>
+              </sc-if>
+              <sc-if value="{{ n.warn }}" hint-placeholder-val="{{ false }}">
+                <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#C69A4A;display:inline-block"></span>
+              </sc-if>
+              <sc-if value="{{ n.neutral }}" hint-placeholder-val="{{ false }}">
+                <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+              </sc-if>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:500;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.text }}</div>
+                <div style="font-size:11.5px;color:#8C9490;margin-top:2px">{{ n.context }}</div>
+              </div>
+              <span style="flex:none;font-size:11px;color:#A7ADA9">{{ n.dest }}</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="flex:none;color:#B4BAB6"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+
+        <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid #F0EDE2">
+            <span style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;color:#16211C">Live now</span>
+            <a href="Live sessions.dc.html" style="font-size:12px;font-weight:600">View all →</a>
+          </div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ liveCards }}" as="s" hint-placeholder-count="3">
+              <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;padding:15px 17px;display:flex;flex-direction:column;gap:13px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                  <span style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:99px;background:#E4EFEC;color:#0B4F4B;font-size:11.5px;font-weight:600">
+                    <span style="position:relative;width:9px;height:9px;flex:none;display:inline-flex">
+                      <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66;animation:roundelPulse 2.4s ease-out infinite"></span>
+                      <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66"></span>
+                    </span>
+                    Live
+                  </span>
+                  <span style="font-size:11px;color:#8C9490">{{ s.joinedLabel }}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <div onMouseEnter="{{ s.teacherP.enter }}" onMouseLeave="{{ s.teacherP.leave }}" style="position:relative;min-width:0;max-width:100%;width:fit-content;cursor:default">
+                    <span style="display:flex;align-items:center;gap:7px;min-width:0">
+                      <span style="font-size:13.5px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.teacher }}</span>
+                      <sc-if value="{{ s.trial }}" hint-placeholder-val="{{ false }}">
+                        <span style="flex:none;padding:2px 6px;border-radius:5px;background:#C6982F;color:#FFFFFF;font-size:8.5px;font-weight:700;letter-spacing:.5px">TRIAL</span>
+                      </sc-if>
+                    </span>
+                    <sc-if value="{{ s.teacherP.tip }}" hint-placeholder-val="{{ false }}">
+                      <span style="position:absolute;left:0;bottom:calc(100% + 7px);z-index:6;white-space:nowrap;padding:5px 9px;border-radius:7px;background:#16211C;color:#F5F3EC;font-size:10.5px;font-weight:500;box-shadow:0 8px 18px rgba(22,33,28,.22)">{{ s.teacherP.micro }}</span>
+                    </sc-if>
+                  </div>
+                  <div onMouseEnter="{{ s.studentP.enter }}" onMouseLeave="{{ s.studentP.leave }}" style="position:relative;min-width:0;max-width:100%;width:fit-content;cursor:default">
+                    <span style="display:block;font-size:12.5px;font-weight:500;color:#5C6661;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">with {{ s.student }}</span>
+                    <sc-if value="{{ s.studentP.tip }}" hint-placeholder-val="{{ false }}">
+                      <span style="position:absolute;left:0;bottom:calc(100% + 7px);z-index:6;white-space:nowrap;padding:5px 9px;border-radius:7px;background:#16211C;color:#F5F3EC;font-size:10.5px;font-weight:500;box-shadow:0 8px 18px rgba(22,33,28,.22)">{{ s.studentP.micro }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+                <div style="height:1px;background:#F0EDE2"></div>
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+                    <span style="font-size:11.5px;color:#8C9490">Manager: <span style="color:#3D4742;font-weight:500">{{ s.manager }}</span></span>
+                    <span style="display:inline-flex;align-items:baseline;gap:6px;flex:none">
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:#16211C;letter-spacing:-.2px">{{ s.duration }}</span>
+                      <span style="font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;color:#8C9490">{{ s.durLabel }}</span>
+                    </span>
+                  </div>
+                  <div style="font-size:11.5px;color:#8C9490">Scheduled: <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3D4742">{{ s.scheduleLabel }}</span></div>
+                </div>
+                <button style="width:100%;padding:10px;background:#0F6B66;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#0B4F4B">Join meeting</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+          <div style="padding:14px 16px;border-bottom:1px solid #F0EDE2">
+            <span style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;color:#16211C">Money</span>
+          </div>
+          <div style="padding:6px 16px 4px;display:flex;flex-direction:column">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F0EDE2">
+              <span style="font-size:12.5px;color:#5C6661">Collected this month</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:#16211C;text-align:right">PKR 1,468,000</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F0EDE2">
+              <span style="font-size:12.5px;color:#5C6661">Outstanding dues</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:#B23A34;text-align:right">PKR 348,500</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0">
+              <span style="font-size:12.5px;color:#5C6661">Payroll pool this month</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:#16211C;text-align:right">PKR 892,000</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid #F0EDE2">
+            <a href="Fees.dc.html" style="font-size:12px;font-weight:600">View fees →</a>
+            <span style="width:1px;height:11px;background:#E4E0D3"></span>
+            <a href="Payroll.dc.html" style="font-size:12px;font-weight:600">View payroll →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(22,33,28,.28);z-index:40" onClick="{{ closeDrawer }}"></div>
+  </sc-if>
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;right:0;bottom:0;width:472px;max-width:92vw;background:#FFFFFF;border-left:1px solid #E4E0D3;box-shadow:-18px 0 44px rgba(22,33,28,.13);z-index:41;display:flex;flex-direction:column;animation:drawerIn .18s ease-out">
+
+      <div style="padding:20px 22px 18px;border-bottom:1px solid #E4E0D3;flex:none">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px">
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:99px;background:#F0EDE2;color:#5C6661;font-size:11.5px;font-weight:600">
+                <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+                Completed
+              </span>
+              <span style="flex:none;padding:3px 7px;border-radius:5px;background:#C6982F;color:#FFFFFF;font-size:9px;font-weight:700;letter-spacing:.5px">POLICY FLAG</span>
+            </div>
+            <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;color:#16211C;line-height:1.25;margin-top:10px">{{ sel.teacher }}</div>
+            <div style="font-size:13px;color:#5C6661;margin-top:2px">with {{ sel.student }}</div>
+            <div style="display:flex;align-items:center;gap:9px;margin-top:8px;flex-wrap:wrap">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">{{ sel.dateTime }}</span>
+              <span style="width:1px;height:11px;background:#E4E0D3"></span>
+              <span style="font-size:11.5px;color:#8C9490">Manager: {{ sel.manager }}</span>
+            </div>
+          </div>
+          <button onClick="{{ closeDrawer }}" style="flex:none;width:30px;height:30px;border-radius:8px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F3EC">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:18px 22px 28px;display:flex;flex-direction:column;gap:14px">
+
+        <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+          <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;margin-bottom:12px">Lesson</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:12.5px;color:#5C6661">Covered</span>
+              <span style="font-size:13px;font-weight:600;color:#16211C">{{ sel.covered }}</span>
+            </div>
+            <div style="height:1px;background:#F0EDE2"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:12.5px;color:#5C6661">Previous</span>
+              <span style="font-size:12.5px;color:#3D4742">{{ sel.prev }}</span>
+            </div>
+            <div style="height:1px;background:#F0EDE2"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:12.5px;color:#5C6661">Duration</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C">{{ sel.durText }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+          <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490;margin-bottom:12px">Attendance</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ sel.timeline }}" as="t" hint-placeholder-count="2">
+              <div style="display:flex;align-items:baseline;gap:10px">
+                <span style="width:7px;height:7px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+                <span style="flex:1;min-width:0;font-size:12.5px;color:#16211C">{{ t.name }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490;flex:none">joined {{ t.joined }}, left {{ t.left }}</span>
+              </div>
+            </sc-for>
+            <div style="font-size:11.5px;color:#8C9490;margin-top:2px">{{ sel.attendance }}</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid #E4E0D3;border-left:3px solid #C6982F;border-radius:0 12px 12px 0;padding:16px 18px;background:#FAF9F4">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px">
+            <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">Policy flag</div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8C9490">{{ sel.flagAt }} into session</span>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:#7A5C12;margin-bottom:10px">{{ sel.flagCat }}</div>
+          <div style="padding:11px 13px;border-left:2px solid #C6982F;background:#FFFFFF;border-radius:0 8px 8px 0;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.55;color:#3D4742">“{{ sel.flagExcerpt }}”</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;flex-wrap:wrap">
+            <sc-if value="{{ sel.needsReview }}" hint-placeholder-val="{{ true }}">
+              <span style="padding:4px 10px;border-radius:99px;background:#F7EDD6;color:#7A5C12;font-size:11.5px;font-weight:600">Needs review</span>
+              <a href="#" onClick="{{ sel.markReviewed }}" style="font-size:12px;font-weight:600">Mark as reviewed</a>
+            </sc-if>
+            <sc-if value="{{ sel.isReviewed }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:11.5px;color:#8C9490">{{ sel.reviewedLabel }}</span>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const FLAGGED = [
+  {id:"H-9002",teacher:"Qari Tahir Mehmood",student:"Sana Ejaz",manager:"Nida Sheikh",dateTime:"12 Aug 2026 · 15:45",covered:"Qira'at drill · Hafs",prev:"Qira'at drill · Warsh",durText:"38:00",attendance:"On time",mins:12,
+   timeline:[{name:"Qari Tahir Mehmood",joined:"15:45",left:"16:23"},{name:"Sana Ejaz",joined:"15:45",left:"16:23"}],
+   flag:{cat:"Contact info shared",at:"32:14",excerpt:"you can message me directly on 0300-4•• ••••"}},
+  {id:"H-9016",teacher:"Ustadha Ammara Javed",student:"Talha Nadeem",manager:"Nida Sheikh",dateTime:"12 Aug 2026 · 14:10",covered:"Nazira: letter forms",prev:"Nazira: alphabet",durText:"30:00",attendance:"On time",mins:48,
+   timeline:[{name:"Ustadha Ammara Javed",joined:"14:10",left:"14:40"},{name:"Talha Nadeem",joined:"14:12",left:"14:40"}],
+   flag:{cat:"Off-platform contact suggested",at:"09:22",excerpt:"send it to my personal email instead, it's faster"}},
+  {id:"H-9017",teacher:"Qari Usman Ghani",student:"Bilal Rehman",manager:"Hamza Iqbal",dateTime:"12 Aug 2026 · 13:00",covered:"Al-Baqarah 176–182",prev:"Al-Baqarah 170–175",durText:"26:00",attendance:"On time",mins:132,
+   timeline:[{name:"Qari Usman Ghani",joined:"13:00",left:"13:26"},{name:"Bilal Rehman",joined:"13:00",left:"13:26"}],
+   flag:{cat:"Payment discussed off-platform",at:"21:40",excerpt:"you can pay me the fee directly next month"}},
+  {id:"H-9010",teacher:"Ustadha Sumaya Iqbal",student:"Eman Waqas",manager:"Sara Ahmed",dateTime:"12 Aug 2026 · 11:30",covered:"Tajweed: sifaat",prev:"Tajweed: makharij",durText:"30:00",attendance:"On time",mins:266,
+   timeline:[{name:"Ustadha Sumaya Iqbal",joined:"11:30",left:"12:00"},{name:"Eman Waqas",joined:"11:30",left:"12:00"}],
+   flag:{cat:"Off-platform contact suggested",at:"18:40",excerpt:"add me on @sum•••_quran and I'll send the notes"}},
+  {id:"H-9018",teacher:"Ustadha Khadija Bashir",student:"Maryam Tariq",manager:"Sara Ahmed",dateTime:"12 Aug 2026 · 10:00",covered:"Maryam 34–40",prev:"Maryam 28–33",durText:"45:00",attendance:"Student late 3m",mins:355,
+   timeline:[{name:"Ustadha Khadija Bashir",joined:"10:00",left:"10:45"},{name:"Maryam Tariq",joined:"10:03",left:"10:45"}],
+   flag:{cat:"Contact info shared",at:"40:02",excerpt:"here's my number in case the app breaks 0321-•• ••••"}},
+  {id:"H-9013",teacher:"Qari Tahir Mehmood",student:"Talha Nadeem",manager:"Nida Sheikh",dateTime:"11 Aug 2026 · 19:00",covered:"Qira'at drill · Warsh",prev:"Qira'at intro",durText:"42:00",attendance:"On time",mins:1140,preReviewed:"Aug 11",
+   timeline:[{name:"Qari Tahir Mehmood",joined:"19:00",left:"19:42"},{name:"Talha Nadeem",joined:"19:00",left:"19:42"}],
+   flag:{cat:"Contact info shared",at:"26:05",excerpt:"my WhatsApp is +92 3•• ••• 4419 if you need help"}}
+];
+
+const LIVE = [
+  {id:"S-8801",teacher:"Ustadha Maryam Zubair",student:"Ayesha Siddiqui",manager:"Sara Ahmed",secs:1462,started:"17:02",durMin:30},
+  {id:"S-8802",teacher:"Qari Usman Ghani",student:"Bilal Rehman",manager:"Hamza Iqbal",secs:1588,started:"17:00",durMin:30},
+  {id:"S-8804",teacher:"Ustadha Sumaya Iqbal",student:"Eman Waqas",manager:"Sara Ahmed",secs:1280,started:"17:05",durMin:45},
+  {id:"S-8805",teacher:"Qari Tahir Mahmood",student:"Yusuf Karim",manager:"Hamza Iqbal",secs:1104,started:"17:15",durMin:30,trial:true}
+];
+
+function fmt12(hhmm, addMins){
+  const [h,m] = hhmm.split(":").map(Number);
+  let t = h*60+m+(addMins||0);
+  t = ((t%1440)+1440)%1440;
+  const hh = Math.floor(t/60), mm = t%60;
+  const ap = hh<12 ? "AM" : "PM";
+  const h12 = hh%12===0 ? 12 : hh%12;
+  return h12+":"+(mm<10?"0":"")+mm+" "+ap;
+}
+
+const ATTENTION = [
+  {text:"Absent teacher, no substitute assigned",context:"Started 8m ago · Ustadha Ammara Javed",tone:"danger",href:"Live sessions.dc.html",dest:"Sessions"},
+  {text:"Absent teacher, substitute pending confirmation",context:"Started 3m ago · Qari Abdullah Yousaf",tone:"danger",href:"Live sessions.dc.html",dest:"Sessions"},
+  {text:"Student absent in class",context:"Started 12m ago · Sana Ejaz, teacher waiting",tone:"danger",href:"Live sessions.dc.html",dest:"Sessions"},
+  {text:"Student absent in class",context:"Started 5m ago · Ibrahim Shah, no response",tone:"danger",href:"Live sessions.dc.html",dest:"Sessions"},
+  {text:"Fee reminder due today",context:"Due today · Hafsa Anwar, 18,000 PKR outstanding",tone:"warn",href:"Fees.dc.html",dest:"Fees"},
+  {text:"Fee reminder due today",context:"Due today · Ali Hamza, 9,500 PKR outstanding",tone:"warn",href:"Fees.dc.html",dest:"Fees"},
+  {text:"Student awaiting teacher assignment",context:"Waiting 2 days · Aiman Zafar",tone:"neutral",href:"Students.dc.html",dest:"Students"},
+  {text:"Student awaiting teacher assignment",context:"Waiting 4 days · Yusuf Karim",tone:"neutral",href:"Students.dc.html",dest:"Students"}
+];
+
+function mmss(t){ const m=Math.floor(t/60), s=t%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+function ago(m){
+  if(m < 60) return m+"m ago";
+  if(m < 1440) return Math.round(m/60)+"h ago";
+  const d = Math.round(m/1440);
+  return d===1 ? "Yesterday" : d+"d ago";
+}
+
+const TRIALS = [
+  {student:"Yusuf Karim",teacher:"Qari Tahir Mahmood",manager:"Hamza Iqbal",state:"live",elapsed:1104,clock:"5:15 PM",mins:1035,repeatLabel:"Trial 2 of 2"},
+  {student:"Fatima Noor",teacher:"Ustadha Khadija",manager:"Sara Ahmed",state:"upcoming",clock:"6:00 PM",mins:1080},
+  {student:"Sana Ejaz",teacher:"Ustadha Ammara",manager:"Nida Sheikh",state:"upcoming",clock:"6:30 PM",mins:1110,repeatLabel:"Trial 1 of 2"},
+  {student:"Anas Kamal",teacher:"Ustadha Ammara",manager:"Nida Sheikh",state:"upcoming",clock:"8:00 PM",mins:1200},
+  {student:"Zaid Hussain",teacher:"Ustadha Ruqayya",manager:"Hamza Iqbal",state:"ended",clock:"3:45 PM",mins:945,repeatLabel:"Trial 2 of 2"}
+];
+
+class Component extends DCLogic {
+  state = { tick:0, selId:null, reviewed:{}, hover:null };
+
+  componentDidMount(){ this.timer = setInterval(()=>this.setState(s=>({tick:s.tick+1})),1000); }
+  componentWillUnmount(){ clearInterval(this.timer); }
+
+  renderVals(){
+    const st = this.state;
+    const reviewedOf = f => st.reviewed[f.id] || f.preReviewed || null;
+
+    const ordered = FLAGGED.slice().sort((a,b)=>{
+      const ra = reviewedOf(a) ? 1 : 0, rb = reviewedOf(b) ? 1 : 0;
+      if(ra !== rb) return ra - rb;
+      return a.mins - b.mins;
+    });
+    const unresolved = ordered.filter(f=>!reviewedOf(f));
+    const shown = ordered.slice(0,5);
+
+    const alerts = shown.map(f=>{
+      const rev = reviewedOf(f);
+      return {
+        names: f.teacher+" · "+f.student,
+        meta: f.flag.cat+" · "+ago(f.mins),
+        needsReview: !rev, isReviewed: !!rev,
+        open:()=>this.setState({selId:f.id})
+      };
+    });
+
+    const base = FLAGGED.find(f=>f.id===st.selId);
+    const rev = base ? reviewedOf(base) : null;
+    const sel = base ? {
+      ...base,
+      flagCat: base.flag.cat, flagAt: base.flag.at, flagExcerpt: base.flag.excerpt,
+      needsReview: !rev, isReviewed: !!rev,
+      reviewedLabel: rev ? "Reviewed by Admin · "+rev : "",
+      markReviewed:e=>{ e.preventDefault(); this.setState(p=>({reviewed:{...p.reviewed,[base.id]:"Aug 12"}})); }
+    } : {timeline:[]};
+
+    return {
+      liveCount: String(LIVE.length+2),
+      alertCount: String(unresolved.length),
+      alerts,
+      hasMoreAlerts: unresolved.length > 5,
+      attentionCount: String(ATTENTION.length),
+      attention: ATTENTION.map(a=>({
+        ...a,
+        danger:a.tone==="danger", warn:a.tone==="warn", neutral:a.tone==="neutral"
+      })),
+      liveCards: LIVE.map(s=>{
+        const mins = Math.round((s.secs+st.tick)/60);
+        const person = (key,micro)=>({
+          micro, tip: st.hover===key,
+          enter:()=>this.setState({hover:key}),
+          leave:()=>this.setState({hover:null})
+        });
+        return {
+          ...s,
+          duration: mmss(s.secs+st.tick),
+          durLabel: "elapsed",
+          joinedLabel: "2 joined",
+          scheduleLabel: fmt12(s.started)+" – "+fmt12(s.started, s.durMin),
+          teacherP: person(s.id+"-t","Joined "+mins+"m ago"),
+          studentP: person(s.id+"-s","Joined "+Math.max(1,mins-2)+"m ago")
+        };
+      }),
+      drawerOpen: !!base, sel,
+      trialCount:String(TRIALS.length),
+      trialsEmpty:TRIALS.length===0,
+      trialsEmpty:TRIALS.filter(t=>t.state!=="live").length===0,
+
+      trialLiveNote:TRIALS.filter(t=>t.state==="live").length>0,
+      trialLiveText:TRIALS.filter(t=>t.state==="live").length+" live now — see Live now →",
+      trialRows:TRIALS.filter(t=>t.state!=="live").slice()
+        .sort((a,b)=>{
+          const rank = x => x.state==="upcoming" ? 0 : 1;
+          return rank(a)-rank(b) || a.mins-b.mins;
+        })
+        .slice(0,4)
+        .map(t=>({
+          student:t.student, teacher:t.teacher, manager:t.manager,
+          repeat:!!t.repeatLabel, repeatLabel:t.repeatLabel||"",
+          meta:t.teacher+" · "+t.manager,
+          href:t.state==="upcoming" ? "Live sessions.dc.html" : "Previous sessions.dc.html",
+          upcoming:t.state==="upcoming", ended:t.state==="ended",
+          timeLabel: t.state==="upcoming" ? "Starts "+t.clock : "Ended "+t.clock
+        })),
+      closeDrawer:()=>this.setState({selId:null})
+    };
+  }
+}
+
+</script>
+</body>
+</html>

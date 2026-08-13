@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+body{background:#F5F3EC;color:#16211C;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0F6B66;text-decoration:none}
+a:hover{color:#0B4F4B;text-decoration:underline}
+input,button,select{font-family:inherit}
+@keyframes roundelPulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
+@keyframes drawerIn{from{transform:translateX(24px);opacity:.4}to{transform:translateX(0);opacity:1}}
+@keyframes modalIn{from{transform:translateY(10px) scale(.99);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+::placeholder{color:#9AA39D}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#F5F3EC">
+
+  <aside style="width:232px;flex:none;background:#16211C;color:#F5F3EC;display:flex;flex-direction:column;padding:22px 0 18px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 20px 24px">
+      <img src="uploads/favicon.ico" alt="Noor-Ul-Quran" style="width:32px;height:32px;flex:none;border-radius:50%;object-fit:contain"/>
+      <div>
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:14px;letter-spacing:.2px;line-height:1.15">Noor-Ul-Quran</div>
+        <div style="font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,243,236,.45);margin-top:2px">Academy portal</div>
+      </div>
+    </div>
+
+    <div style="font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(245,243,236,.35);padding:0 20px 8px">Manage</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;padding:0 10px">
+      <a href="Overview.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Overview
+      </a>
+      <a href="Students.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="6" cy="5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 13.6c.4-2.4 2.2-3.7 4.4-3.7s4 1.3 4.4 3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="4.4" r="1.9" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+        Students
+      </a>
+      <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;background:rgba(15,107,102,.28);color:#F5F3EC;font-size:13px;font-weight:600;cursor:pointer;position:relative">
+        <div style="position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:#C6982F"></div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><circle cx="8" cy="5" r="2.8" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 14c.6-3 2.8-4.6 5.5-4.6S13 11 13.6 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Teachers
+      </div>
+      <a href="Managers.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="2" y="4.4" width="12" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 4.2V3.1c0-.6.5-1.1 1.1-1.1h2.2c.6 0 1.1.5 1.1 1.1v1.1" stroke="currentColor" stroke-width="1.3"/></svg>
+        Managers
+      </a>
+      <a href="Live sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 4.2a5.4 5.4 0 000 7.6M11.8 4.2a5.4 5.4 0 010 7.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Sessions
+      </a>
+      <a href="Previous sessions.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M8 4.2v4l2.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2.2 8a5.8 5.8 0 105.8-5.8c-2 0-3.7 1-4.8 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 2.2v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Previous sessions
+      </a>
+      <a href="Schedule.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="2.6" width="12.8" height="11.8" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 6.4h12.8M5.4 1.6v2.4M10.6 1.6v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Schedule
+      </a>
+      <a href="Authenticator.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="5.4" cy="6.4" r="3.2" stroke="currentColor" stroke-width="1.3"/><path d="M7.9 8.6L13.4 14M11.6 12.2l1.2-1.2M10 10.6l1.2-1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Authenticator
+      </a>
+      <a href="Fees.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 8h4.8M8 5.6v4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Fees
+      </a>
+      <a href="Payroll.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><rect x="1.6" y="3.6" width="12.8" height="9.2" rx="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.2" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+        Payroll
+      </a>
+      <a href="Messages.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2 4.4C2 3.6 2.7 3 3.5 3h9c.8 0 1.5.6 1.5 1.4v5.2c0 .8-.7 1.4-1.5 1.4H6.4L3.2 13.4V11h-.7C2 11 2 10.4 2 9.6V4.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Messages
+      </a>
+      <a href="Insights.dc.html" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:rgba(245,243,236,.62);font-size:13px;font-weight:500;text-decoration:none" style-hover="background:rgba(245,243,236,.06);color:#F5F3EC">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none;opacity:.8"><path d="M2.4 13.6V9.2M6.8 13.6V4M11.2 13.6V6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Insights
+      </a>
+    </nav>
+
+    <div style="margin-top:auto;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid rgba(245,243,236,.1)">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(198,152,47,.18);color:#C6982F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none">ZN</div>
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zakariya N.</div>
+          <div style="font-size:10px;color:rgba(245,243,236,.45)">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:26px 30px 40px">
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px">
+      <div>
+        <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8C9490;margin-bottom:7px">Academy · Faculty</div>
+        <h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.2px;color:#16211C">Teachers</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex;align-items:center;gap:16px;padding:8px 16px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:10px">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:#16211C">{{ countVerified }}</div>
+            <div style="font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:#8C9490;margin-top:2px">Verified</div>
+          </div>
+          <div style="width:1px;height:26px;background:#E4E0D3"></div>
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:#B8791A">{{ countPending }}</div>
+            <div style="font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:#8C9490;margin-top:2px">Pending</div>
+          </div>
+          <div style="width:1px;height:26px;background:#E4E0D3"></div>
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:#B23A34">{{ countFlagged }}</div>
+            <div style="font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:#8C9490;margin-top:2px">Flagged</div>
+          </div>
+        </div>
+        <button onClick="{{ openAdd }}" style="display:flex;align-items:center;gap:8px;padding:11px 17px;background:#0F6B66;color:#FFFFFF;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#0B4F4B">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Add teacher
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasMissing }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:14px;background:#F7EDD6;border-left:3px solid #C6982F;border-radius:0 10px 10px 0;padding:13px 16px;margin-bottom:16px">
+        <span style="width:11px;height:11px;flex:none;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+        <div style="flex:1;min-width:0;font-size:12.5px;color:#7A5C12;line-height:1.5">
+          <strong style="font-weight:700">{{ missingCount }} teachers have missing verification documents.</strong> Payroll release is blocked until each file is uploaded and checked.
+        </div>
+        <button onClick="{{ showMissingOnly }}" style="flex:none;padding:7px 13px;border-radius:8px;border:1px solid #C6982F;background:transparent;color:#7A5C12;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:rgba(198,152,47,.16)">Show only these</button>
+      </div>
+    </sc-if>
+
+    <div style="background:#FFFFFF;border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+
+      <div style="padding:16px 18px;border-bottom:1px solid #E4E0D3;display:flex;flex-direction:column;gap:13px">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:9px;flex:1;min-width:260px;max-width:400px;padding:9px 12px;background:#F5F3EC;border:1px solid #E4E0D3;border-radius:9px">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex:none;color:#8C9490"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search teacher, manager, ID…" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:13px;color:#16211C"/>
+          </div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490">{{ shownCount }} / {{ totalCount }} teachers</div>
+          <button onClick="{{ clearFilters }}" style="margin-left:auto;padding:7px 12px;background:transparent;border:1px solid #E4E0D3;border-radius:8px;font-size:12px;font-weight:500;color:#5C6661;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Reset filters</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Verification</span>
+            <div style="display:flex;gap:6px">
+              <sc-for list="{{ verChips }}" as="chip" hint-placeholder-count="3">
+                <sc-if value="{{ chip.on }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600;cursor:pointer">{{ chip.label }}</button>
+                </sc-if>
+                <sc-if value="{{ chip.off }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ chip.label }}</button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Availability</span>
+            <div style="display:flex;gap:6px">
+              <sc-for list="{{ availChips }}" as="chip" hint-placeholder-count="3">
+                <sc-if value="{{ chip.on }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600;cursor:pointer">{{ chip.label }}</button>
+                </sc-if>
+                <sc-if value="{{ chip.off }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ chip.label }}</button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">Manager</span>
+            <div style="display:flex;gap:6px">
+              <sc-for list="{{ managerChips }}" as="chip" hint-placeholder-count="3">
+                <sc-if value="{{ chip.on }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12px;font-weight:600;cursor:pointer">{{ chip.label }}</button>
+                </sc-if>
+                <sc-if value="{{ chip.off }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ chip.toggle }}" style="padding:6px 12px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ chip.label }}</button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+      <div style="display:grid;grid-template-columns:1.8fr 86px 1.3fr 1.1fr 1.2fr 130px 92px 46px;gap:13px;min-width:1120px;padding:11px 18px;background:#F5F3EC;border-bottom:1px solid #E4E0D3;font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;font-weight:600">
+        <div>Teacher</div>
+        <div>Classes</div>
+        <div>Availability</div>
+        <div>Manager</div>
+        <div>Salary basis</div>
+        <div>Verification</div>
+        <div>Status</div>
+        <div style="text-align:right">Actions</div>
+      </div>
+
+      <sc-for list="{{ rows }}" as="t" hint-placeholder-count="7">
+        <div onClick="{{ t.select }}" style="display:grid;grid-template-columns:1.8fr 86px 1.3fr 1.1fr 1.2fr 130px 92px 46px;gap:13px;min-width:1120px;align-items:center;padding:13px 18px;border-bottom:1px solid #F0EDE2;cursor:pointer;background:#FFFFFF" style-hover="background:#FAF9F4">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div style="width:28px;height:28px;flex:none;border-radius:50%;background:#E4EFEC;color:#0B4F4B;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700">{{ t.initials }}</div>
+            <div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:7px">
+                <span style="font-size:13px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</span>
+                <sc-if value="{{ t.hasMissing }}" hint-placeholder-val="{{ false }}">
+                  <span style="flex:none;padding:2px 6px;border-radius:5px;background:#F7EDD6;color:#7A5C12;font-size:9.5px;font-weight:700;letter-spacing:.4px">DOCS</span>
+                </sc-if>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:1px">{{ t.id }} · {{ t.speciality }}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#16211C">{{ t.classes }}</span>
+          </div>
+          <div>
+            <div style="font-size:12.5px;color:#3D4742">{{ t.availability }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:1px">{{ t.hours }}</div>
+          </div>
+          <div style="font-size:12.5px;color:#3D4742;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.manager }}</div>
+          <div>
+            <div style="font-size:12.5px;color:#3D4742">{{ t.basis }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8C9490;margin-top:1px">{{ t.rate }}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <sc-if value="{{ t.isVerified }}" hint-placeholder-val="{{ true }}">
+              <span style="position:relative;width:11px;height:11px;flex:none;display:inline-flex">
+                <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66;animation:roundelPulse 2.4s ease-out infinite"></span>
+                <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66"></span>
+              </span>
+            </sc-if>
+            <sc-if value="{{ t.isPending }}" hint-placeholder-val="{{ false }}">
+              <span style="width:11px;height:11px;flex:none;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+            </sc-if>
+            <sc-if value="{{ t.isFlagged }}" hint-placeholder-val="{{ false }}">
+              <span style="width:11px;height:11px;flex:none;border-radius:50%;background:#B23A34;box-shadow:0 0 0 2.5px rgba(178,58,52,.16);display:inline-block"></span>
+            </sc-if>
+            <span style="font-size:12px;font-weight:500;color:#3D4742">{{ t.verification }}</span>
+          </div>
+          <div>
+            <sc-if value="{{ t.isOn }}" hint-placeholder-val="{{ true }}">
+              <span style="display:inline-block;padding:3px 9px;border-radius:6px;background:rgba(63,143,92,.1);color:#2F6B45;font-size:11px;font-weight:600">Active</span>
+            </sc-if>
+            <sc-if value="{{ t.isOff }}" hint-placeholder-val="{{ false }}">
+              <span style="display:inline-block;padding:3px 9px;border-radius:6px;background:#F0EDE2;color:#8C9490;font-size:11px;font-weight:600">Inactive</span>
+            </sc-if>
+          </div>
+          <div onClick="{{ stop }}" style="position:relative;display:flex;justify-content:flex-end">
+            <button onClick="{{ t.toggleMenu }}" title="Actions" style="width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;color:#5C6661;cursor:pointer;padding:0" style-hover="border-color:#0F6B66;color:#0F6B66">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3.2" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="12.8" r="1.3" fill="currentColor"/></svg>
+            </button>
+            <sc-if value="{{ t.menuOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;right:0;top:32px;z-index:24;width:212px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:10px;box-shadow:0 14px 30px rgba(22,33,28,.16);overflow:hidden;display:flex;flex-direction:column">
+                <button onClick="{{ t.viewProfile }}" style="padding:11px 13px;border:none;border-bottom:1px solid #F0EDE2;background:#FFFFFF;font-size:12.5px;font-weight:500;color:#3D4742;cursor:pointer;text-align:left" style-hover="background:#FAF9F4">View profile</button>
+                <button onClick="{{ t.editDetails }}" style="padding:11px 13px;border:none;border-bottom:1px solid #F0EDE2;background:#FFFFFF;font-size:12.5px;font-weight:500;color:#3D4742;cursor:pointer;text-align:left" style-hover="background:#FAF9F4">Edit details</button>
+                <button onClick="{{ t.updateAvail }}" style="padding:11px 13px;border:none;border-bottom:1px solid #F0EDE2;background:#FFFFFF;font-size:12.5px;font-weight:500;color:#3D4742;cursor:pointer;text-align:left" style-hover="background:#FAF9F4">Update availability</button>
+                <button onClick="{{ t.askDeact }}" style="padding:11px 13px;border:none;border-bottom:1px solid #F0EDE2;background:#FFFFFF;font-size:12.5px;font-weight:500;color:#3D4742;cursor:pointer;text-align:left" style-hover="background:#FAF9F4">{{ t.deactLabel }}</button>
+                <sc-if value="{{ t.delFree }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ t.askDelete }}" style="padding:11px 13px;border:none;background:#FFFFFF;font-size:12.5px;font-weight:600;color:#B23A34;cursor:pointer;text-align:left" style-hover="background:#FBF1F0">Delete</button>
+                </sc-if>
+                <sc-if value="{{ t.delLocked }}" hint-placeholder-val="{{ true }}">
+                  <div onMouseEnter="{{ t.hoverDelOn }}" onMouseLeave="{{ t.hoverDelOff }}" style="position:relative;padding:11px 13px;font-size:12.5px;font-weight:600;color:#C3C8C4;cursor:not-allowed">
+                    Delete
+                    <sc-if value="{{ t.delTipOn }}" hint-placeholder-val="{{ false }}">
+                      <span style="position:absolute;right:8px;bottom:calc(100% + 6px);z-index:6;width:196px;padding:7px 10px;border-radius:8px;background:#16211C;color:#F5F3EC;font-size:10.5px;font-weight:500;line-height:1.45;box-shadow:0 8px 18px rgba(22,33,28,.22)">Deactivate instead — this teacher has activity on record.</span>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{ t.deactOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;right:0;top:32px;z-index:24;width:272px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:10px;box-shadow:0 14px 30px rgba(22,33,28,.16);padding:14px;display:flex;flex-direction:column;gap:11px">
+                <div style="font-size:12.5px;font-weight:500;color:#16211C;line-height:1.5;text-wrap:pretty">{{ t.deactCopy }}</div>
+                <div style="display:flex;gap:8px">
+                  <button onClick="{{ t.cancelDeact }}" style="flex:1;padding:8px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:8px;font-size:12px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Keep active</button>
+                  <button onClick="{{ t.confirmDeact }}" style="flex:1;padding:8px;background:#0F6B66;border:none;border-radius:8px;font-size:12px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#0B4F4B">{{ t.deactLabel }}</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+
+      </div>
+
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:46px 18px;text-align:center">
+          <div style="font-family:Fraunces,Georgia,serif;font-size:16px;color:#16211C;margin-bottom:6px">No teachers match those filters</div>
+          <div style="font-size:12.5px;color:#8C9490">Try clearing a chip or searching a name.</div>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(22,33,28,.28);z-index:40" onClick="{{ closeDrawer }}"></div>
+  </sc-if>
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;right:0;bottom:0;width:492px;max-width:94vw;background:#FFFFFF;border-left:1px solid #E4E0D3;box-shadow:-18px 0 44px rgba(22,33,28,.13);z-index:41;display:flex;flex-direction:column;animation:drawerIn .18s ease-out">
+
+      <div style="padding:20px 22px 0;flex:none">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px">
+          <div style="display:flex;gap:13px;min-width:0">
+            <div style="width:44px;height:44px;flex:none;border-radius:50%;background:#E4EFEC;color:#0B4F4B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">{{ sel.initials }}</div>
+            <div style="min-width:0">
+              <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;color:#16211C;line-height:1.2">{{ sel.name }}</div>
+              <div style="display:flex;align-items:center;gap:9px;margin-top:5px;flex-wrap:wrap">
+                <sc-if value="{{ sel.isVerified }}" hint-placeholder-val="{{ true }}">
+                  <span style="position:relative;width:10px;height:10px;flex:none;display:inline-flex">
+                    <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66;animation:roundelPulse 2.4s ease-out infinite"></span>
+                    <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66"></span>
+                  </span>
+                </sc-if>
+                <sc-if value="{{ sel.isPending }}" hint-placeholder-val="{{ false }}">
+                  <span style="width:10px;height:10px;flex:none;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+                </sc-if>
+                <sc-if value="{{ sel.isFlagged }}" hint-placeholder-val="{{ false }}">
+                  <span style="width:10px;height:10px;flex:none;border-radius:50%;background:#B23A34;box-shadow:0 0 0 2.5px rgba(178,58,52,.16);display:inline-block"></span>
+                </sc-if>
+                <span style="font-size:12px;font-weight:500;color:#3D4742">{{ sel.verification }}</span>
+                <sc-if value="{{ sel.isOff }}" hint-placeholder-val="{{ false }}">
+                  <span style="padding:3px 9px;border-radius:6px;background:#F0EDE2;color:#8C9490;font-size:11px;font-weight:600">Inactive</span>
+                </sc-if>
+                <span style="width:1px;height:11px;background:#E4E0D3"></span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8C9490">{{ sel.id }}</span>
+                <span style="width:1px;height:11px;background:#E4E0D3"></span>
+                <span style="font-size:11.5px;color:#8C9490">{{ sel.speciality }}</span>
+              </div>
+            </div>
+          </div>
+          <div style="flex:none;display:flex;align-items:center;gap:7px">
+            <div style="position:relative">
+              <button onClick="{{ toggleDMenu }}" title="More" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;color:#5C6661;cursor:pointer;padding:0" style-hover="border-color:#0F6B66;color:#0F6B66">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3.2" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="12.8" r="1.3" fill="currentColor"/></svg>
+              </button>
+              <sc-if value="{{ dMenuOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;right:0;top:34px;z-index:24;width:212px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:10px;box-shadow:0 14px 30px rgba(22,33,28,.16);overflow:hidden;display:flex;flex-direction:column">
+                  <button onClick="{{ startAvailEdit }}" style="padding:11px 13px;border:none;border-bottom:1px solid #F0EDE2;background:#FFFFFF;font-size:12.5px;font-weight:500;color:#3D4742;cursor:pointer;text-align:left" style-hover="background:#FAF9F4">Update availability</button>
+                  <button onClick="{{ askDDeact }}" style="padding:11px 13px;border:none;border-bottom:1px solid #F0EDE2;background:#FFFFFF;font-size:12.5px;font-weight:500;color:#3D4742;cursor:pointer;text-align:left" style-hover="background:#FAF9F4">{{ sel.deactLabel }}</button>
+                  <sc-if value="{{ sel.delFree }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ askDDelete }}" style="padding:11px 13px;border:none;background:#FFFFFF;font-size:12.5px;font-weight:600;color:#B23A34;cursor:pointer;text-align:left" style-hover="background:#FBF1F0">Delete</button>
+                  </sc-if>
+                  <sc-if value="{{ sel.delLocked }}" hint-placeholder-val="{{ true }}">
+                    <div style="padding:11px 13px;font-size:12.5px;font-weight:600;color:#C3C8C4;cursor:not-allowed" title="Deactivate instead — this teacher has activity on record.">Delete</div>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </div>
+            <button onClick="{{ closeDrawer }}" style="flex:none;width:30px;height:30px;border-radius:8px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F3EC">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <sc-if value="{{ dDeactOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;padding:14px 16px;border:1px solid #E4E0D3;border-radius:10px;background:#FAF9F4;display:flex;flex-direction:column;gap:11px">
+            <div style="font-size:12.5px;font-weight:500;color:#16211C;line-height:1.5;text-wrap:pretty">{{ sel.deactCopy }}</div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button onClick="{{ cancelDDeact }}" style="padding:8px 14px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:8px;font-size:12px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Keep active</button>
+              <button onClick="{{ confirmDDeact }}" style="padding:8px 16px;background:#0F6B66;border:none;border-radius:8px;font-size:12px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#0B4F4B">{{ sel.deactLabel }}</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;gap:4px;margin-top:18px;border-bottom:1px solid #E4E0D3">
+          <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4">
+            <sc-if value="{{ tb.on }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ tb.select }}" style="padding:10px 11px;background:transparent;border:none;border-bottom:2px solid #0F6B66;color:#0B4F4B;font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:-1px;white-space:nowrap">{{ tb.label }}</button>
+            </sc-if>
+            <sc-if value="{{ tb.off }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ tb.select }}" style="padding:10px 11px;background:transparent;border:none;border-bottom:2px solid transparent;color:#8C9490;font-size:12.5px;font-weight:500;cursor:pointer;margin-bottom:-1px;white-space:nowrap" style-hover="color:#16211C">{{ tb.label }}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:20px 22px 28px">
+
+        <sc-if value="{{ sel.hasMissing }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:13px;background:#F7EDD6;border-left:3px solid #C6982F;border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:16px">
+            <span style="width:11px;height:11px;flex:none;margin-top:3px;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+            <div style="min-width:0">
+              <div style="font-size:12.5px;font-weight:700;color:#7A5C12;margin-bottom:6px">Verification incomplete — {{ sel.missingLabel }}</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <sc-for list="{{ sel.missing }}" as="m" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;color:#7A5C12;line-height:1.55;text-wrap:pretty">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;opacity:.7">—</span>
+                    <span><strong style="font-weight:600">{{ m.doc }}</strong> · {{ m.note }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <button style="margin-top:11px;padding:7px 13px;border-radius:8px;border:1px solid #C6982F;background:transparent;color:#7A5C12;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:rgba(198,152,47,.16)">Request documents on WhatsApp</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tabProfile }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px">
+                <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">Identity</div>
+                <sc-if value="{{ editingClosed }}" hint-placeholder-val="{{ true }}">
+                  <a href="#" onClick="{{ startEdit }}" style="font-size:12px;font-weight:600">Edit details</a>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{ editingOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Full name</label>
+                      <input value="{{ eName }}" onChange="{{ onEName }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Speciality</label>
+                      <input value="{{ eSpeciality }}" onChange="{{ onESpeciality }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">CNIC number</label>
+                      <input value="{{ eCnic }}" onChange="{{ onECnic }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">WhatsApp</label>
+                      <input value="{{ ePhone }}" onChange="{{ onEPhone }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Languages</label>
+                      <input value="{{ eLanguages }}" onChange="{{ onELanguages }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Ijazah</label>
+                      <input value="{{ eIjazah }}" onChange="{{ onEIjazah }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Manager</label>
+                      <input value="{{ eManager }}" onChange="{{ onEManager }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Gender</label>
+                      <div style="display:flex;gap:6px">
+                        <sc-for list="{{ eGenderOpts }}" as="o" hint-placeholder-count="2">
+                          <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}">
+                            <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12.5px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+                          </sc-if>
+                          <sc-if value="{{ o.off }}" hint-placeholder-val="{{ true }}">
+                            <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12.5px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66">{{ o.label }}</button>
+                          </sc-if>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:9px;justify-content:flex-end">
+                    <button onClick="{{ cancelEdit }}" style="padding:9px 15px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:9px;font-size:12.5px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Cancel</button>
+                    <button onClick="{{ saveEdit }}" style="padding:9px 17px;background:#0F6B66;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#0B4F4B">Save changes</button>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ editingClosed }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 18px">
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:3px">CNIC number</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#16211C">{{ sel.cnic }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:3px">WhatsApp</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#16211C">{{ sel.phone }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:3px">Gender</div>
+                  <div style="font-size:13px;color:#16211C">{{ sel.gender }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:3px">Languages</div>
+                  <div style="font-size:13px;color:#16211C">{{ sel.languages }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:3px">Joined</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#16211C">{{ sel.joined }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:3px">Ijazah</div>
+                  <div style="font-size:13px;color:#16211C">{{ sel.ijazah }}</div>
+                </div>
+              </div>
+
+              </sc-if>
+
+              <div style="height:1px;background:#F0EDE2;margin:16px 0"></div>
+
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px">
+                <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">CNIC scans</div>
+                <a href="#" onClick="{{ startEdit }}" style="font-size:12px;font-weight:600">Edit CNIC</a>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div>
+                  <div style="height:104px;border-radius:9px;border:1px solid #E4E0D3;background-color:#F5F3EC;background-image:repeating-linear-gradient(135deg,rgba(22,33,28,.055) 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;letter-spacing:.4px">CNIC front scan</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:7px;margin-top:7px">
+                    <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#0F6B66;display:inline-block"></span>
+                    <span style="font-size:11.5px;color:#3D4742">Front · {{ sel.cnicFront }}</span>
+                  </div>
+                  <button style="margin-top:8px;width:100%;padding:7px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:8px;font-size:11.5px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Replace front scan</button>
+                </div>
+                <div>
+                  <sc-if value="{{ sel.cnicBackMissing }}" hint-placeholder-val="{{ false }}">
+                    <div style="height:104px;border-radius:9px;border:1px dashed #C6982F;background:#F7EDD6;display:flex;align-items:center;justify-content:center">
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#7A5C12;letter-spacing:.4px">not uploaded</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ sel.cnicBackPresent }}" hint-placeholder-val="{{ true }}">
+                    <div style="height:104px;border-radius:9px;border:1px solid #E4E0D3;background-color:#F5F3EC;background-image:repeating-linear-gradient(135deg,rgba(22,33,28,.055) 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center">
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;letter-spacing:.4px">CNIC back scan</span>
+                    </div>
+                  </sc-if>
+                  <div style="display:flex;align-items:center;gap:7px;margin-top:7px">
+                    <sc-if value="{{ sel.cnicBackPresent }}" hint-placeholder-val="{{ true }}">
+                      <span style="width:9px;height:9px;flex:none;border-radius:50%;background:#0F6B66;display:inline-block"></span>
+                    </sc-if>
+                    <sc-if value="{{ sel.cnicBackMissing }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:9px;height:9px;flex:none;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+                    </sc-if>
+                    <span style="font-size:11.5px;color:#3D4742">Back · {{ sel.cnicBack }}</span>
+                  </div>
+                  <button style="margin-top:8px;width:100%;padding:7px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:8px;font-size:11.5px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Upload new scan</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px">
+                <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">Bank details</div>
+                <sc-if value="{{ bankViewing }}" hint-placeholder-val="{{ true }}">
+                  <a href="#" onClick="{{ startBankEdit }}" style="font-size:12px;font-weight:600">Edit bank details</a>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{ bankEditing }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div>
+                    <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Account title</label>
+                    <input value="{{ eBankTitle }}" onChange="{{ onEBankTitle }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Bank</label>
+                    <input value="{{ eBank }}" onChange="{{ onEBank }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">IBAN</label>
+                    <input value="{{ eIban }}" onChange="{{ onEIban }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Salary basis</label>
+                      <div style="display:flex;gap:6px">
+                        <sc-for list="{{ eBasisOpts }}" as="o" hint-placeholder-count="2">
+                          <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}">
+                            <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12.5px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+                          </sc-if>
+                          <sc-if value="{{ o.off }}" hint-placeholder-val="{{ true }}">
+                            <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12.5px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66">{{ o.label }}</button>
+                          </sc-if>
+                        </sc-for>
+                      </div>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Rate</label>
+                      <input value="{{ eRate }}" onChange="{{ onERate }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:9px;justify-content:flex-end">
+                    <button onClick="{{ cancelEdit }}" style="padding:9px 15px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:9px;font-size:12.5px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Cancel</button>
+                    <button onClick="{{ saveEdit }}" style="padding:9px 17px;background:#0F6B66;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#0B4F4B">Save changes</button>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ bankViewing }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <span style="font-size:12.5px;color:#5C6661">Account title</span>
+                  <span style="font-size:13px;font-weight:600;color:#16211C">{{ sel.bankTitle }}</span>
+                </div>
+                <div style="height:1px;background:#F0EDE2"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <span style="font-size:12.5px;color:#5C6661">Bank</span>
+                  <span style="font-size:13px;font-weight:600;color:#16211C">{{ sel.bank }}</span>
+                </div>
+                <div style="height:1px;background:#F0EDE2"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <span style="font-size:12.5px;color:#5C6661">IBAN</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C">{{ sel.iban }}</span>
+                </div>
+                <div style="height:1px;background:#F0EDE2"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <span style="font-size:12.5px;color:#5C6661">Salary basis</span>
+                  <span style="font-size:13px;font-weight:600;color:#16211C">{{ sel.basis }} · <span style="font-family:'IBM Plex Mono',monospace;font-weight:500">{{ sel.rate }}</span></span>
+                </div>
+              </div>
+              </sc-if>
+            </div>
+
+            <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px">
+                <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">Other documents</div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8C9490">{{ sel.docCount }}</span>
+              </div>
+              <sc-if value="{{ sel.hasDocs }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column">
+                  <sc-for list="{{ sel.docs }}" as="d" hint-placeholder-count="2">
+                    <div style="display:grid;grid-template-columns:32px 1fr auto auto;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid #F0EDE2">
+                      <div style="width:32px;height:32px;border-radius:8px;background:#F5F3EC;border:1px solid #E4E0D3;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5C6661">{{ d.ext }}</div>
+                      <div style="min-width:0">
+                        <div style="font-size:12.5px;font-weight:500;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.name }}</div>
+                        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8C9490;margin-top:2px">{{ d.meta }}</div>
+                      </div>
+                      <a href="#" style="font-size:12px;font-weight:600">View</a>
+                      <a href="#" style="font-size:12px;font-weight:600;color:#5C6661" style-hover="color:#0F6B66">Replace</a>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ sel.noDocs }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:18px 0;text-align:center;font-size:12.5px;color:#8C9490">No other documents on file</div>
+              </sc-if>
+              <div style="border:1px dashed #E4E0D3;border-radius:10px;padding:18px;text-align:center;background:#FAF9F4;margin-top:12px">
+                <div style="font-size:12.5px;font-weight:600;color:#3D4742;margin-bottom:3px">Upload a document</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8C9490">PDF, JPG or PNG · max 10 MB</div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tabStudents }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">Assigned students · <span style="font-family:'IBM Plex Mono',monospace">{{ sel.classes }}</span></div>
+              <button style="padding:7px 12px;border-radius:8px;border:1px solid #E4E0D3;background:#FFFFFF;font-size:12px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Assign student</button>
+            </div>
+            <div style="border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+              <sc-for list="{{ sel.students }}" as="st" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #F0EDE2">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                    <sc-if value="{{ st.active }}" hint-placeholder-val="{{ true }}">
+                      <span style="position:relative;width:10px;height:10px;flex:none;display:inline-flex">
+                        <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66;animation:roundelPulse 2.4s ease-out infinite"></span>
+                        <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66"></span>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ st.trial }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:10px;height:10px;flex:none;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+                    </sc-if>
+                    <sc-if value="{{ st.paused }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:10px;height:10px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+                    </sc-if>
+                    <div style="min-width:0">
+                      <div style="font-size:12.5px;font-weight:600;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ st.name }}</div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:2px">{{ st.id }} · age {{ st.age }}</div>
+                    </div>
+                  </div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8C9490;white-space:nowrap">{{ st.slot }}</div>
+                  <div style="font-size:11.5px;color:#5C6661">{{ st.track }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tabSchedule }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+
+            <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px">
+                <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">General availability</div>
+                <sc-if value="{{ availViewing }}" hint-placeholder-val="{{ true }}">
+                  <a href="#" onClick="{{ startAvailEdit }}" style="font-size:12px;font-weight:600">Update availability</a>
+                </sc-if>
+                <sc-if value="{{ availEditing }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8C9490">{{ sel.timezone }}</span>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{ availViewing }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column">
+                  <sc-for list="{{ availRows }}" as="d" hint-placeholder-count="7">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #F0EDE2">
+                      <span style="font-size:12.5px;font-weight:600;color:#3D4742;width:42px;flex:none">{{ d.label }}</span>
+                      <sc-if value="{{ d.on }}" hint-placeholder-val="{{ true }}">
+                        <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C">{{ d.range }}</span>
+                      </sc-if>
+                      <sc-if value="{{ d.off }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-size:12px;color:#A7ADA9">Not available</span>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ availEditing }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column">
+                  <sc-for list="{{ availDraftRows }}" as="d" hint-placeholder-count="7">
+                    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F0EDE2">
+                      <span style="font-size:12.5px;font-weight:600;color:#3D4742;width:38px;flex:none">{{ d.label }}</span>
+                      <sc-if value="{{ d.on }}" hint-placeholder-val="{{ true }}">
+                        <button onClick="{{ d.toggle }}" style="width:34px;height:20px;flex:none;border-radius:99px;border:none;background:#0F6B66;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:flex-end">
+                          <span style="width:16px;height:16px;border-radius:50%;background:#FFFFFF;margin-right:2px;display:block"></span>
+                        </button>
+                      </sc-if>
+                      <sc-if value="{{ d.off }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ d.toggle }}" style="width:34px;height:20px;flex:none;border-radius:99px;border:none;background:#E4E0D3;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:flex-start">
+                          <span style="width:16px;height:16px;border-radius:50%;background:#FFFFFF;margin-left:2px;display:block"></span>
+                        </button>
+                      </sc-if>
+                      <sc-if value="{{ d.on }}" hint-placeholder-val="{{ true }}">
+                        <span style="display:flex;align-items:center;gap:7px;flex:1;min-width:0">
+                          <input type="time" value="{{ d.start }}" onChange="{{ d.onStart }}" style="width:104px;padding:7px 9px;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                          <span style="font-size:11px;color:#8C9490">to</span>
+                          <input type="time" value="{{ d.end }}" onChange="{{ d.onEnd }}" style="width:104px;padding:7px 9px;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                          <sc-if value="{{ d.isFirst }}" hint-placeholder-val="{{ false }}">
+                            <a href="#" onClick="{{ copyToAll }}" style="font-size:11.5px;font-weight:600;white-space:nowrap">Copy to all days</a>
+                          </sc-if>
+                        </span>
+                      </sc-if>
+                      <sc-if value="{{ d.off }}" hint-placeholder-val="{{ false }}">
+                        <span style="flex:1;font-size:12px;color:#A7ADA9">Not available</span>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex;gap:9px;justify-content:flex-end;margin-top:14px">
+                  <button onClick="{{ discardAvail }}" style="padding:9px 15px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:9px;font-size:12.5px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Discard</button>
+                  <button onClick="{{ saveAvail }}" style="padding:9px 17px;background:#0F6B66;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#0B4F4B">Save</button>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px">
+                <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8C9490">Booked slots</div>
+                <div style="display:inline-flex;gap:2px;padding:3px;background:#F5F3EC;border:1px solid #E4E0D3;border-radius:9px">
+                  <sc-for list="{{ slotViews }}" as="v" hint-placeholder-count="2">
+                    <sc-if value="{{ v.on }}" hint-placeholder-val="{{ true }}">
+                      <button onClick="{{ v.pick }}" style="padding:5px 12px;border-radius:7px;border:none;background:#FFFFFF;color:#0B4F4B;font-size:11.5px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(22,33,28,.08)">{{ v.label }}</button>
+                    </sc-if>
+                    <sc-if value="{{ v.off }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ v.pick }}" style="padding:5px 12px;border-radius:7px;border:none;background:transparent;color:#5C6661;font-size:11.5px;font-weight:500;cursor:pointer" style-hover="color:#0F6B66">{{ v.label }}</button>
+                    </sc-if>
+                  </sc-for>
+                </div>
+              </div>
+
+              <sc-if value="{{ showPastFilter }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #F0EDE2;margin-bottom:4px">
+                  <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">From</span>
+                  <input type="date" value="{{ pastFrom }}" onChange="{{ onPastFrom }}" style="padding:6px 9px;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3D4742;outline:none" style-focus="border-color:#0F6B66"/>
+                  <span style="font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490">To</span>
+                  <input type="date" value="{{ pastTo }}" onChange="{{ onPastTo }}" style="padding:6px 9px;border:1px solid #E4E0D3;border-radius:8px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3D4742;outline:none" style-focus="border-color:#0F6B66"/>
+                </div>
+              </sc-if>
+
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F0EDE2">
+                    <sc-if value="{{ s.isLive }}" hint-placeholder-val="{{ false }}">
+                      <span style="position:relative;width:10px;height:10px;flex:none;display:inline-flex">
+                        <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66;animation:roundelPulse 2.4s ease-out infinite"></span>
+                        <span style="position:absolute;inset:0;border-radius:50%;background:#0F6B66"></span>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ s.isScheduled }}" hint-placeholder-val="{{ true }}">
+                      <span style="width:10px;height:10px;flex:none;border-radius:50%;border:1.5px solid #C6982F;box-sizing:border-box;display:inline-block"></span>
+                    </sc-if>
+                    <sc-if value="{{ s.isEnded }}" hint-placeholder-val="{{ false }}">
+                      <span style="width:10px;height:10px;flex:none;border-radius:50%;background:#B4BAB6;display:inline-block"></span>
+                    </sc-if>
+                    <span style="font-size:12.5px;font-weight:600;color:#16211C;width:104px;flex:none">{{ s.dateLabel }}</span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3D4742;flex:none">{{ s.timeLabel }}</span>
+                    <span style="flex:1;min-width:0;text-align:right;font-size:12.5px;color:#5C6661;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.student }}</span>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ slotsEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:28px 0;text-align:center;font-size:12.5px;color:#8C9490">{{ slotsEmptyText }}</div>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tabPayroll }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="border:1px solid #E4E0D3;border-radius:12px;padding:16px 18px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:4px">Paid this year</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;color:#16211C;letter-spacing:-.5px">{{ sel.paidYtd }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10.5px;color:#8C9490;margin-bottom:4px">Security held</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;color:#16211C;letter-spacing:-.5px">{{ sel.secHeld }}</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8C9490;margin-top:3px">collected to date</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="border:1px solid #E4E0D3;border-radius:12px;overflow:hidden">
+              <div style="display:grid;grid-template-columns:1.1fr 62px 1fr 96px;gap:12px;padding:10px 16px;background:#F5F3EC;border-bottom:1px solid #E4E0D3;font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8C9490;font-weight:600">
+                <div>Period</div>
+                <div style="text-align:right">Lessons</div>
+                <div style="text-align:right">Amount</div>
+                <div style="text-align:right">Status</div>
+              </div>
+              <sc-for list="{{ sel.payroll }}" as="p" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:1.1fr 62px 1fr 96px;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F0EDE2">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:500;color:#16211C">{{ p.period }}</div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8C9490;margin-top:2px">{{ p.ref }}</div>
+                  </div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3D4742;text-align:right">{{ p.lessons }}</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#16211C;text-align:right">{{ p.amount }}</div>
+                  <div style="text-align:right">
+                    <sc-if value="{{ p.paid }}" hint-placeholder-val="{{ true }}">
+                      <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(63,143,92,.1);color:#2F6B45;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:500">paid</span>
+                    </sc-if>
+                    <sc-if value="{{ p.held }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(184,121,26,.1);color:#8F5D12;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600">held</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display:grid;grid-template-columns:1.1fr 62px 1fr 96px;gap:12px;padding:12px 16px;background:#FAF9F4">
+                <div style="font-size:11.5px;font-weight:600;color:#5C6661">Total</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6661;text-align:right">{{ sel.totalLessons }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#16211C;text-align:right">{{ sel.totalAmount }}</div>
+                <div></div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(22,33,28,.34);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:52px 20px;overflow-y:auto" onClick="{{ closeAdd }}">
+      <div onClick="{{ stop }}" style="width:540px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:14px;box-shadow:0 26px 60px rgba(22,33,28,.22);animation:modalIn .18s ease-out">
+        <div style="padding:20px 22px 16px;border-bottom:1px solid #E4E0D3;display:flex;align-items:flex-start;justify-content:space-between;gap:14px">
+          <div style="min-width:0">
+            <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;color:#16211C">Add teacher</div>
+            <div style="font-size:12px;color:#8C9490;margin-top:7px">Name and WhatsApp number are enough to start. Documents can follow — the record opens as Pending until verification is complete.</div>
+          </div>
+          <button onClick="{{ closeAdd }}" style="flex:none;width:30px;height:30px;border-radius:8px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F3EC">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div style="padding:20px 22px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <div style="display:flex;align-items:baseline;gap:7px;margin-bottom:6px">
+                <label style="font-size:11.5px;font-weight:600;color:#3D4742">Full name</label>
+                <span style="font-size:10.5px;color:#B23A34;font-weight:600">required</span>
+              </div>
+              <input value="{{ aName }}" onChange="{{ onAName }}" placeholder="e.g. Ustadha Ruqayya Saleem" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Username</label>
+              <input value="{{ aUsername }}" onChange="{{ onAUsername }}" placeholder="e.g. ruqayya.saleem" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <div style="display:flex;align-items:baseline;gap:7px;margin-bottom:6px">
+                <label style="font-size:11.5px;font-weight:600;color:#3D4742">WhatsApp number</label>
+                <span style="font-size:10.5px;color:#B23A34;font-weight:600">required</span>
+              </div>
+              <input value="{{ aPhone }}" onChange="{{ onAPhone }}" placeholder="+92 300 000 0000" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Speciality</label>
+              <input value="{{ aSpeciality }}" onChange="{{ onASpeciality }}" placeholder="e.g. Hifz · Tajweed" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">CNIC number</label>
+              <input value="{{ aCnic }}" onChange="{{ onACnic }}" placeholder="42101-0000000-0" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Gender</label>
+              <div style="display:flex;gap:6px">
+                <sc-for list="{{ aGenderOpts }}" as="o" hint-placeholder-count="2">
+                  <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12.5px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+                  </sc-if>
+                  <sc-if value="{{ o.off }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12.5px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66">{{ o.label }}</button>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Languages</label>
+              <input value="{{ aLanguages }}" onChange="{{ onALanguages }}" placeholder="Urdu, English" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">
+              <label style="font-size:11.5px;font-weight:600;color:#3D4742">Managers</label>
+              <span style="font-size:10.5px;color:#8C9490">select one or more</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px">
+              <sc-for list="{{ aManagerOpts }}" as="m" hint-placeholder-count="3">
+                <sc-if value="{{ m.on }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ m.toggle }}" style="display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:99px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12.5px;font-weight:600;cursor:pointer">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.4l2.5 2.5L9.8 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {{ m.label }}
+                  </button>
+                </sc-if>
+                <sc-if value="{{ m.off }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ m.toggle }}" style="padding:9px 13px;border-radius:99px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12.5px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">{{ m.label }}</button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Salary basis</label>
+              <div style="display:flex;gap:6px">
+                <sc-for list="{{ aBasisOpts }}" as="o" hint-placeholder-count="2">
+                  <sc-if value="{{ o.on }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #0F6B66;background:#E4EFEC;color:#0B4F4B;font-size:12.5px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+                  </sc-if>
+                  <sc-if value="{{ o.off }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ o.pick }}" style="flex:1;padding:10px 4px;border-radius:9px;border:1px solid #E4E0D3;background:#FFFFFF;color:#5C6661;font-size:12.5px;font-weight:500;cursor:pointer" style-hover="border-color:#0F6B66">{{ o.label }}</button>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Rate</label>
+              <input value="{{ aRate }}" onChange="{{ onARate }}" placeholder="PKR 350" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Working days</label>
+              <select value="{{ aDays }}" onChange="{{ onADays }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none;cursor:pointer">
+                <option>Mon–Thu</option>
+                <option>Mon–Fri</option>
+                <option>Mon–Wed</option>
+                <option>Tue–Sat</option>
+                <option>Sat–Sun</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Daily window</label>
+              <div style="display:flex;align-items:center;gap:7px">
+                <input type="time" value="{{ aStart }}" onChange="{{ onAStart }}" style="flex:1;min-width:0;padding:9px 10px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+                <span style="font-size:11px;color:#8C9490">to</span>
+                <input type="time" value="{{ aEnd }}" onChange="{{ onAEnd }}" style="flex:1;min-width:0;padding:9px 10px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#16211C;outline:none" style-focus="border-color:#0F6B66"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:16px 22px;border-top:1px solid #E4E0D3;background:#FAF9F4;border-radius:0 0 14px 14px;display:flex;align-items:center;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px;margin-right:auto">
+            <span style="width:10px;height:10px;border-radius:50%;border:1.5px solid #C6982F;display:inline-block"></span>
+            <span style="font-size:11.5px;color:#8C9490">Starts as <strong style="color:#3D4742;font-weight:600">Pending</strong></span>
+          </div>
+          <button onClick="{{ closeAdd }}" style="padding:10px 16px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:9px;font-size:12.5px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Cancel</button>
+          <sc-if value="{{ addValid }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ saveAdd }}" style="padding:10px 18px;background:#0F6B66;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#0B4F4B">Add teacher</button>
+          </sc-if>
+          <sc-if value="{{ addInvalid }}" hint-placeholder-val="{{ true }}">
+            <button disabled="true" style="padding:10px 18px;background:#F0EDE2;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#A7ADA9;cursor:not-allowed">Add teacher</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ delOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(22,33,28,.34);z-index:66;display:flex;align-items:flex-start;justify-content:center;padding:64px 20px;overflow-y:auto" onClick="{{ closeDelete }}">
+      <div onClick="{{ stop }}" style="width:440px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:14px;box-shadow:0 26px 60px rgba(22,33,28,.22)">
+        <div style="padding:20px 22px 16px;border-bottom:1px solid #E4E0D3">
+          <div style="font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;color:#16211C">Delete {{ delName }}</div>
+          <div style="font-size:12px;color:#8C9490;margin-top:7px;line-height:1.5">This removes the teacher record permanently. Type their full name to confirm.</div>
+        </div>
+        <div style="padding:20px 22px">
+          <label style="display:block;font-size:11.5px;font-weight:600;color:#3D4742;margin-bottom:6px">Teacher name</label>
+          <input value="{{ delText }}" onChange="{{ onDelText }}" placeholder="{{ delName }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #E4E0D3;border-radius:9px;background:#FFFFFF;font-size:13px;color:#16211C;outline:none" style-focus="border-color:#B23A34"/>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid #E4E0D3;background:#FAF9F4;border-radius:0 0 14px 14px;display:flex;gap:10px;justify-content:flex-end">
+          <button onClick="{{ closeDelete }}" style="padding:10px 16px;background:#FFFFFF;border:1px solid #E4E0D3;border-radius:9px;font-size:12.5px;font-weight:600;color:#3D4742;cursor:pointer" style-hover="border-color:#0F6B66;color:#0F6B66">Cancel</button>
+          <sc-if value="{{ delMatch }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ confirmDelete }}" style="padding:10px 18px;background:#B23A34;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#FFFFFF;cursor:pointer" style-hover="background:#8F2E29">Delete teacher</button>
+          </sc-if>
+          <sc-if value="{{ delMismatch }}" hint-placeholder-val="{{ true }}">
+            <button disabled="true" style="padding:10px 18px;background:#F0EDE2;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#A7ADA9;cursor:not-allowed">Delete teacher</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const G = {
+  A:[["17:00",[1,1,1,1,0,2,2]],["18:00",[1,1,1,1,1,2,2]],["19:00",[0,1,0,1,1,2,2]],["20:00",[0,0,0,0,0,2,2]],["21:00",[2,2,2,2,2,2,2]]],
+  B:[["09:00",[2,2,2,2,2,1,1]],["10:00",[0,0,0,0,0,1,1]],["15:00",[1,1,1,1,0,2,2]],["16:00",[1,0,1,0,1,2,2]],["17:00",[0,0,0,0,0,2,2]]],
+  C:[["14:00",[1,1,1,1,1,2,2]],["15:00",[1,1,0,1,1,2,2]],["16:00",[0,1,0,1,0,2,2]],["19:00",[1,0,1,0,1,0,0]],["20:00",[0,0,0,0,0,2,2]]]
+};
+
+const TEACHERS = [
+  {id:"TR-208",name:"Ustadha Maryam Zubair",speciality:"Hifz · Tajweed",classes:14,cap:18,availability:"Evenings · Mon–Thu",hours:"17:00–20:00 PKT",manager:"Sara Ahmed",basis:"Per lesson",rate:"PKR 350",verification:"Verified",ver:"verified",gender:"Female",languages:"Urdu, English",joined:"04 Sep 2024",ijazah:"Hafs · 2021",cnic:"42101-8847213-6",phone:"+92 300 771 4402",cnicFront:"uploaded 04 Sep 2024",cnicBack:"uploaded 04 Sep 2024",backOk:true,bankTitle:"Maryam Zubair",bank:"Meezan Bank",iban:"PK36 MEZN 0001 2345 6789 01",timezone:"PKT",grid:"A",taught:"22",missed:"0",freeSlots:"6",paidYtd:"PKR 486,500",secHeld:"PKR 12,600",nextAmount:"PKR 61,250",nextDate:"01 Sep 2026",missing:[]},
+  {id:"TR-211",name:"Qari Usman Ghani",speciality:"Nazira · Qira'at",classes:17,cap:18,availability:"Afternoons · Mon–Fri",hours:"15:00–18:00 PKT",manager:"Hamza Iqbal",basis:"Monthly",rate:"PKR 68,000",verification:"Verified",ver:"verified",gender:"Male",languages:"Urdu, Arabic",joined:"12 Jun 2024",ijazah:"Hafs · 2019",cnic:"35202-4471902-1",phone:"+92 321 448 9917",cnicFront:"uploaded 12 Jun 2024",cnicBack:"uploaded 12 Jun 2024",backOk:true,bankTitle:"Usman Ghani",bank:"HBL",iban:"PK24 HABB 0099 8877 6655 44",timezone:"PKT",grid:"B",taught:"26",missed:"1",freeSlots:"3",paidYtd:"PKR 544,000",secHeld:"PKR 13,600",nextAmount:"PKR 68,000",nextDate:"01 Sep 2026",missing:[]},
+  {id:"TR-224",name:"Ustadha Khadija Bashir",speciality:"Tajweed · English medium",classes:9,cap:16,availability:"Weekends · Sat–Sun",hours:"09:00–13:00 PKT",manager:"Sara Ahmed",basis:"Per lesson",rate:"PKR 400",verification:"Pending",ver:"pending",gender:"Female",languages:"English, Urdu",joined:"22 Feb 2026",ijazah:"In progress",cnic:"42201-3390118-8",phone:"+92 333 220 6614",cnicFront:"uploaded 22 Feb 2026",cnicBack:"not uploaded",backOk:false,bankTitle:"Khadija Bashir",bank:"UBL",iban:"PK71 UNIL 0055 3311 2244 66",timezone:"PKT",grid:"B",taught:"11",missed:"0",freeSlots:"9",paidYtd:"PKR 96,800",secHeld:"PKR 4,800",nextAmount:"PKR 24,400",nextDate:"held",missing:[{doc:"CNIC back scan",note:"requested 03 Aug, no reply"},{doc:"Ijazah certificate",note:"stated in progress at interview"}]},
+  {id:"TR-197",name:"Qari Abdullah Yousaf",speciality:"Hifz · Pashto medium",classes:12,cap:16,availability:"Mornings · Mon–Thu",hours:"09:00–12:00 PKT",manager:"Hamza Iqbal",basis:"Monthly",rate:"PKR 62,000",verification:"Verified",ver:"verified",gender:"Male",languages:"Pashto, Urdu",joined:"18 Mar 2024",ijazah:"Hafs · 2017",cnic:"17301-9928471-3",phone:"+92 302 116 8830",cnicFront:"uploaded 18 Mar 2024",cnicBack:"uploaded 18 Mar 2024",backOk:true,bankTitle:"Abdullah Yousaf",bank:"Bank Alfalah",iban:"PK09 ALFH 0044 7788 1122 33",timezone:"PKT",grid:"C",taught:"19",missed:"2",freeSlots:"5",paidYtd:"PKR 496,000",secHeld:"PKR 9,200",nextAmount:"PKR 62,000",nextDate:"01 Sep 2026",missing:[]},
+  {id:"TR-231",name:"Ustadha Ammara Javed",speciality:"Nazira · Beginners",classes:6,cap:14,availability:"Evenings · Tue–Sat",hours:"18:00–21:00 PKT",manager:"Nida Sheikh",basis:"Per lesson",rate:"PKR 320",verification:"Pending",ver:"pending",gender:"Female",languages:"Urdu",joined:"29 Jun 2026",ijazah:"Hafs · 2023",cnic:"37405-1120983-4",phone:"+92 345 660 2218",cnicFront:"uploaded 29 Jun 2026",cnicBack:"uploaded 29 Jun 2026",backOk:true,bankTitle:"Ammara Javed",bank:"Faysal Bank",iban:"PK55 FAYS 0022 6644 8800 12",timezone:"PKT",grid:"A",taught:"8",missed:"0",freeSlots:"11",paidYtd:"PKR 41,600",secHeld:"PKR 5,400",nextAmount:"PKR 20,800",nextDate:"held",missing:[{doc:"Police character certificate",note:"pending, submitted to NADRA 02 Aug"}]},
+  {id:"TR-186",name:"Qari Tahir Mehmood",speciality:"Qira'at · Advanced",classes:3,cap:16,availability:"Limited · Fri only",hours:"19:00–21:00 PKT",manager:"Nida Sheikh",basis:"Per lesson",rate:"PKR 450",verification:"Flagged",ver:"flagged",gender:"Male",languages:"Urdu, Arabic",joined:"07 Jan 2024",ijazah:"Hafs · 2015",cnic:"61101-7743029-9",phone:"+92 311 508 7723",cnicFront:"expired 30 Jun 2026",cnicBack:"expired 30 Jun 2026",backOk:true,bankTitle:"Tahir Mehmood",bank:"MCB",iban:"PK18 MUCB 0077 3322 9900 55",timezone:"PKT",grid:"C",taught:"4",missed:"3",freeSlots:"13",paidYtd:"PKR 188,300",secHeld:"PKR 3,200",nextAmount:"PKR 12,600",nextDate:"held",missing:[{doc:"Renewed CNIC (both sides)",note:"on file expired 30 Jun 2026"},{doc:"Signed conduct policy 2026",note:"never returned"}]},
+  {id:"TR-236",name:"Ustadha Ruqayya Saleem",speciality:"Nazira · Beginners",classes:0,cap:12,availability:"Weekends · Sat–Sun",hours:"10:00–14:00 PKT",manager:"Hamza Iqbal",basis:"Per lesson",rate:"PKR 300",verification:"Pending",ver:"pending",gender:"Female",languages:"Urdu",joined:"09 Aug 2026",ijazah:"Hafs · 2024",cnic:"42101-6620394-7",phone:"+92 316 704 5521",cnicFront:"uploaded 09 Aug 2026",cnicBack:"uploaded 09 Aug 2026",backOk:true,bankTitle:"Ruqayya Saleem",bank:"Meezan Bank",iban:"PK62 MEZN 0088 4411 2277 33",timezone:"PKT",grid:"B",taught:"0",missed:"0",freeSlots:"12",paidYtd:"PKR 0",secHeld:"PKR 0",nextAmount:"PKR 0",nextDate:"—",missing:[]},
+  {id:"TR-229",name:"Ustadha Sumaya Iqbal",speciality:"Tajweed · Kids 5–9",classes:11,cap:14,availability:"Afternoons · Mon–Wed",hours:"14:00–17:00 PKT",manager:"Sara Ahmed",basis:"Monthly",rate:"PKR 54,000",verification:"Verified",ver:"verified",gender:"Female",languages:"Urdu, English",joined:"15 May 2026",ijazah:"Hafs · 2022",cnic:"42000-5561238-2",phone:"+92 300 994 1157",cnicFront:"uploaded 15 May 2026",cnicBack:"uploaded 15 May 2026",backOk:true,bankTitle:"Sumaya Iqbal",bank:"Meezan Bank",iban:"PK47 MEZN 0033 1199 7755 88",timezone:"PKT",grid:"C",taught:"17",missed:"0",freeSlots:"4",paidYtd:"PKR 162,000",secHeld:"PKR 7,800",nextAmount:"PKR 54,000",nextDate:"01 Sep 2026",missing:[]}
+];
+
+const STUDENTS_BY = {
+  "TR-208":[{name:"Ayesha Siddiqui",id:"NQ-1042",age:11,slot:"Mon–Thu 17:00",track:"Nazira",st:"active"},{name:"Zainab Malik",id:"NQ-1027",age:7,slot:"Mon–Wed 18:30",track:"Nazira",st:"active"},{name:"Hafsa Anwar",id:"NQ-1046",age:13,slot:"Tue/Thu/Sat 17:30",track:"Hifz",st:"active"},{name:"Amina Riaz",id:"NQ-1049",age:10,slot:"Mon/Wed 19:00",track:"Nazira",st:"trial"}],
+  "TR-211":[{name:"Bilal Rehman",id:"NQ-1039",age:9,slot:"M/W/F 16:00",track:"Nazira",st:"active"},{name:"Yusuf Karim",id:"NQ-1055",age:12,slot:"Sat 09:00",track:"Trial",st:"trial"},{name:"Omar Farooq",id:"NQ-1011",age:15,slot:"Paused",track:"Qira'at",st:"paused"}],
+  "TR-224":[{name:"Fatima Noor",id:"NQ-1051",age:14,slot:"Sat/Sun 10:00",track:"Trial",st:"trial"},{name:"Maryam Tariq",id:"NQ-0998",age:18,slot:"Paused",track:"Hifz",st:"paused"}],
+  "TR-197":[{name:"Ibrahim Shah",id:"NQ-1033",age:10,slot:"Mon–Thu 15:30",track:"Hifz",st:"active"},{name:"Hassan Raza",id:"NQ-1018",age:16,slot:"Tue–Fri 20:00",track:"Hifz",st:"active"}],
+  "TR-231":[{name:"Sana Ejaz",id:"NQ-1057",age:6,slot:"Tue/Thu 18:00",track:"Nazira",st:"trial"}],
+  "TR-186":[{name:"Talha Nadeem",id:"NQ-1004",age:17,slot:"Fri 19:00",track:"Qira'at",st:"active"}],
+  "TR-229":[{name:"Eman Waqas",id:"NQ-1044",age:8,slot:"Mon–Wed 14:00",track:"Nazira",st:"active"},{name:"Ali Hamza",id:"NQ-1047",age:6,slot:"Mon/Wed 15:00",track:"Nazira",st:"active"}]
+};
+
+const DOCS_BY = {
+  "TR-208":[{ext:"PDF",name:"Ijazah certificate.pdf",meta:"412 KB · 04 Sep 2024"},{ext:"PDF",name:"Police character certificate.pdf",meta:"286 KB · 11 Sep 2024"},{ext:"PDF",name:"Signed conduct policy 2026.pdf",meta:"104 KB · 08 Jan 2026"}],
+  "TR-211":[{ext:"PDF",name:"Ijazah certificate.pdf",meta:"501 KB · 12 Jun 2024"},{ext:"JPG",name:"Degree transcript.jpg",meta:"1.4 MB · 12 Jun 2024"}],
+  "TR-224":[{ext:"PDF",name:"Teaching reference letter.pdf",meta:"188 KB · 22 Feb 2026"}],
+  "TR-197":[{ext:"PDF",name:"Ijazah certificate.pdf",meta:"377 KB · 18 Mar 2024"},{ext:"PDF",name:"Signed conduct policy 2026.pdf",meta:"104 KB · 14 Jan 2026"}],
+  "TR-186":[{ext:"PDF",name:"Ijazah certificate.pdf",meta:"455 KB · 07 Jan 2024"}]
+};
+
+const PAYROLL = {
+  verified:[
+    {period:"July 2026",ref:"PR-2607",lessons:"56",amount:"19,600",paid:true,held:false},
+    {period:"June 2026",ref:"PR-2606",lessons:"52",amount:"18,200",paid:true,held:false},
+    {period:"May 2026",ref:"PR-2605",lessons:"58",amount:"20,300",paid:true,held:false},
+    {period:"April 2026",ref:"PR-2604",lessons:"54",amount:"18,900",paid:true,held:false},
+    {period:"March 2026",ref:"PR-2603",lessons:"49",amount:"17,150",paid:true,held:false}
+  ],
+  held:[
+    {period:"July 2026",ref:"PR-2607",lessons:"32",amount:"12,800",paid:false,held:true},
+    {period:"June 2026",ref:"PR-2606",lessons:"28",amount:"11,200",paid:true,held:false},
+    {period:"May 2026",ref:"PR-2605",lessons:"24",amount:"9,600",paid:true,held:false},
+    {period:"April 2026",ref:"PR-2604",lessons:"21",amount:"8,400",paid:true,held:false}
+  ]
+};
+
+function initials(n){
+  const w = n.replace(/^(Ustadha|Qari|Ustadh)\s+/,"").split(" ");
+  return (w[0][0]+(w[1]?w[1][0]:"")).toUpperCase();
+}
+
+const DAY_NAMES = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MON3 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TODAY = "2026-08-12";
+
+function to12(hhmm){
+  if(!hhmm) return "";
+  const [h,m] = hhmm.split(":").map(Number);
+  const ap = h<12 ? "AM" : "PM";
+  const h12 = h%12===0 ? 12 : h%12;
+  return h12+":"+(m<10?"0":"")+m+" "+ap;
+}
+function addDays(iso,n){
+  const d = new Date(iso+"T00:00:00");
+  d.setDate(d.getDate()+n);
+  return d.toISOString().slice(0,10);
+}
+function dayDateLabel(iso){
+  const d = new Date(iso+"T00:00:00");
+  const dow = (d.getDay()+6)%7;
+  return DAY_NAMES[dow]+", "+MON3[d.getMonth()]+" "+d.getDate();
+}
+function baseAvailability(t){
+  const win = (t.hours||"").match(/(\d{2}:\d{2})[–-](\d{2}:\d{2})/);
+  const start = win ? win[1] : "17:00", end = win ? win[2] : "20:00";
+  const flags = [0,0,0,0,0,0,0];
+  const range = (t.availability||"").match(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s*[–-]\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/);
+  const only = (t.availability||"").match(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+only/);
+  if(range){
+    const a = DAY_NAMES.indexOf(range[1]), b = DAY_NAMES.indexOf(range[2]);
+    for(let i=a;i<=b;i++) flags[i]=1;
+  } else if(only){
+    flags[DAY_NAMES.indexOf(only[1])]=1;
+  } else { flags[0]=flags[1]=flags[2]=flags[3]=1; }
+  return flags.map(f=>({on:f===1, start:f===1?start:"", end:f===1?end:""}));
+}
+function slotState(iso, i){
+  if(iso < TODAY) return "ended";
+  if(iso === TODAY && i===0) return "live";
+  return "scheduled";
+}
+
+class Component extends DCLogic {
+  state = { query:"", ver:[], avail:[], manager:[], selId:"TR-224", drawer:true, tab:"Profile",
+            menuFor:null, hoverDel:null, deactivated:{}, deactFor:null, dMenu:false,
+            delFor:null, delText:"", deleted:[], edits:{}, editOpen:false, editDraft:null,
+            availOverride:{}, availEdit:false, availDraft:null,
+            slotView:"Upcoming", pastFrom:"", pastTo:"",
+            add:false, added:[], addDraft:{gender:"Female", basis:"Per lesson"} };
+
+  allTeachers(){ return TEACHERS.concat(this.state.added); }
+
+  merged(t){ return {...t, ...(this.state.edits[t.id]||{})}; }
+
+  activity(t){
+    const students = (STUDENTS_BY[t.id]||[]).length;
+    const taught = parseInt(t.taught,10) || 0;
+    const payroll = !/(^|\s)0$/.test((t.paidYtd||"").replace(/[^0-9]/g,"")) && (t.paidYtd||"").replace(/[^0-9]/g,"") !== "";
+    return {students, taught, payroll};
+  }
+  hasActivity(t){
+    const a = this.activity(t);
+    return a.students>0 || a.taught>0 || a.payroll;
+  }
+
+  availabilityOf(t){ return this.state.availOverride[t.id] || baseAvailability(t); }
+
+  slotsFor(t){
+    const studs = (STUDENTS_BY[t.id]||[]).filter(s=>s.slot!=="Paused");
+    const timeOf = s => { const m = s.slot.match(/(\d{2}:\d{2})/); return m ? m[1] : "17:00"; };
+    const plus30 = hhmm => { const [h,m]=hhmm.split(":").map(Number); const t2=h*60+m+30; return String(Math.floor(t2/60)).padStart(2,"0")+":"+String(t2%60).padStart(2,"0"); };
+    const upcoming = studs.map((s,i)=>{
+      const date = addDays(TODAY, i);
+      const start = timeOf(s);
+      return {date, dateLabel:dayDateLabel(date), start, end:plus30(start), student:s.name, state:slotState(date,i)};
+    });
+    const past = studs.map((s,i)=>{
+      const date = addDays(TODAY, -(i+1));
+      const start = timeOf(s);
+      return {date, dateLabel:dayDateLabel(date), start, end:plus30(start), student:s.name, state:"ended"};
+    });
+    return {upcoming, past};
+  }
+
+  toggle(key,val){
+    this.setState(s=>({[key]: s[key].includes(val) ? s[key].filter(x=>x!==val) : s[key].concat([val])}));
+  }
+  chip(key,label){
+    const on = this.state[key].includes(label);
+    return {label,on,off:!on,toggle:()=>this.toggle(key,label)};
+  }
+
+  bucket(t){
+    if(t.availability.indexOf("Morning")>-1) return "Mornings";
+    if(t.availability.indexOf("Afternoon")>-1) return "Afternoons";
+    if(t.availability.indexOf("Evening")>-1) return "Evenings";
+    return "Weekends / limited";
+  }
+
+  filtered(){
+    const q = this.state.query.trim().toLowerCase();
+    const {ver,avail,manager} = this.state;
+    return this.allTeachers().map(t=>this.merged(t)).filter(t=>{
+      if(this.state.deleted.includes(t.id)) return false;
+      if(ver.length && !ver.includes(t.verification)) return false;
+      if(avail.length && !avail.includes(this.bucket(t))) return false;
+      if(manager.length && !manager.includes(t.manager)) return false;
+      if(q && (t.name+" "+t.manager+" "+t.id+" "+t.speciality+" "+t.basis).toLowerCase().indexOf(q)===-1) return false;
+      return true;
+    });
+  }
+
+  gridFor(key){
+    return (G[key]||G.A).map(([time,cells])=>({
+      time,
+      cells: cells.map(v=>({booked:v===1,free:v===0,off:v===2,label:v===1?"class":""}))
+    }));
+  }
+
+  renderVals(){
+    const rows = this.filtered().map(t=>{
+      const off = !!this.state.deactivated[t.id];
+      const locked = this.hasActivity(t);
+      return {
+      ...t, initials:initials(t.name),
+      loadPct: Math.round(t.classes/t.cap*100)+"%",
+      isVerified:t.ver==="verified", isPending:t.ver==="pending", isFlagged:t.ver==="flagged",
+      hasMissing:t.missing.length>0,
+      isOff:off, isOn:!off,
+      statusLabel: off ? "Inactive" : "Active",
+      menuOpen: this.state.menuFor===t.id && this.state.deactFor!==t.id && this.state.delFor!==t.id,
+      deactOpen: this.state.deactFor===t.id,
+      deactLabel: off ? "Activate" : "Deactivate",
+      deactCopy: "Deactivate "+t.name+"? They won't appear when assigning new students, but existing assignments and history stay unchanged.",
+      delLocked: locked, delFree: !locked,
+      delTipOn: this.state.hoverDel===t.id,
+      hoverDelOn:()=>this.setState({hoverDel:t.id}),
+      hoverDelOff:()=>this.setState({hoverDel:null}),
+      toggleMenu:()=>this.setState(p=>({menuFor: p.menuFor===t.id ? null : t.id, deactFor:null, delFor:null})),
+      viewProfile:()=>this.setState({selId:t.id,drawer:true,tab:"Profile",menuFor:null,editOpen:false}),
+      editDetails:()=>this.setState({selId:t.id,drawer:true,tab:"Profile",menuFor:null,editOpen:true,editDraft:{...t}}),
+      updateAvail:()=>this.setState({selId:t.id,drawer:true,tab:"Availability",menuFor:null,editOpen:false,availEdit:true,availDraft:this.availabilityOf(t).map(d=>({...d}))}),
+      askDeact:()=>this.setState({deactFor:t.id}),
+      cancelDeact:()=>this.setState({deactFor:null,menuFor:null}),
+      confirmDeact:()=>this.setState(p=>({deactivated:{...p.deactivated,[t.id]:!p.deactivated[t.id]}, deactFor:null, menuFor:null})),
+      askDelete:()=>this.setState({delFor:t.id, delText:"", menuFor:null}),
+      select:()=>this.setState({selId:t.id,drawer:true,tab:"Profile",menuFor:null,editOpen:false})
+      };
+    });
+    const b = this.merged(this.allTeachers().find(t=>t.id===this.state.selId) || TEACHERS[0]);
+    const ledger = b.missing.length ? PAYROLL.held : PAYROLL.verified;
+    const cur = b.rate.split(" ")[0];
+    const sel = {
+      ...b, initials:initials(b.name),
+      isVerified:b.ver==="verified", isPending:b.ver==="pending", isFlagged:b.ver==="flagged",
+      hasMissing:b.missing.length>0,
+      missingLabel: b.missing.length===1 ? "1 document outstanding" : b.missing.length+" documents outstanding",
+      cnicBackPresent:b.backOk, cnicBackMissing:!b.backOk,
+      students: (STUDENTS_BY[b.id]||[]).map(s=>({...s,active:s.st==="active",trial:s.st==="trial",paused:s.st==="paused"})),
+      grid: this.gridFor(b.grid),
+      docs: DOCS_BY[b.id] || [],
+      hasDocs: (DOCS_BY[b.id]||[]).length>0,
+      noDocs: (DOCS_BY[b.id]||[]).length===0,
+      docCount: (DOCS_BY[b.id]||[]).length===1 ? "1 file" : (DOCS_BY[b.id]||[]).length+" files",
+      isOff: !!this.state.deactivated[b.id],
+      isOn: !this.state.deactivated[b.id],
+      statusLabel: this.state.deactivated[b.id] ? "Inactive" : "Active",
+      deactLabel: this.state.deactivated[b.id] ? "Activate" : "Deactivate",
+      deactCopy: "Deactivate "+b.name+"? They won't appear when assigning new students, but existing assignments and history stay unchanged.",
+      delLocked: this.hasActivity(b), delFree: !this.hasActivity(b),
+      payroll: ledger,
+      totalLessons: String(ledger.reduce((a,p)=>a+parseInt(p.lessons,10),0)),
+      totalAmount: cur+" "+ledger.reduce((a,p)=>a+parseInt(p.amount.replace(/,/g,""),10),0).toLocaleString("en-US")
+    };
+    const tab = this.state.tab;
+    const missingTeachers = this.allTeachers().filter(t=>t.missing.length>0);
+    return {
+      query:this.state.query,
+      onQuery:e=>this.setState({query:e.target.value}),
+      clearFilters:()=>this.setState({query:"",ver:[],avail:[],manager:[]}),
+      verChips:["Verified","Pending","Flagged"].map(l=>this.chip("ver",l)),
+      availChips:["Mornings","Afternoons","Evenings","Weekends / limited"].map(l=>this.chip("avail",l)),
+      managerChips:["Sara Ahmed","Hamza Iqbal","Nida Sheikh"].map(l=>this.chip("manager",l)),
+      rows, isEmpty:rows.length===0,
+      shownCount:rows.length, totalCount:this.allTeachers().length,
+      countVerified:this.allTeachers().filter(t=>t.ver==="verified").length,
+      countPending:this.allTeachers().filter(t=>t.ver==="pending").length,
+      countFlagged:this.allTeachers().filter(t=>t.ver==="flagged").length,
+      hasMissing:missingTeachers.length>0, missingCount:missingTeachers.length,
+      showMissingOnly:()=>this.setState({ver:["Pending","Flagged"],avail:[],manager:[],query:""}),
+      drawerOpen:this.state.drawer, closeDrawer:()=>this.setState({drawer:false}), sel,
+      dMenuOpen: this.state.dMenu && !this.state.deactFor,
+      toggleDMenu:()=>this.setState(p=>({dMenu:!p.dMenu, deactFor:null})),
+      dDeactOpen: this.state.deactFor===b.id,
+      askDDeact:()=>this.setState({deactFor:b.id, dMenu:false}),
+      cancelDDeact:()=>this.setState({deactFor:null}),
+      confirmDDeact:()=>this.setState(p=>({deactivated:{...p.deactivated,[b.id]:!p.deactivated[b.id]}, deactFor:null})),
+      askDDelete:()=>this.setState({delFor:b.id, delText:"", dMenu:false}),
+      startEdit:e=>{ if(e && e.preventDefault) e.preventDefault(); this.setState({editOpen:true, editDraft:{...b}, bankEdit:false, dMenu:false, tab:"Profile"}); },
+      editingOpen: this.state.editOpen,
+      editingClosed: !this.state.editOpen,
+      ...(()=>{
+        const d = this.state.editDraft || b;
+        const set = (k)=>e=>this.setState(p=>({editDraft:{...(p.editDraft||b),[k]:e.target.value}}));
+        return {
+          eName:d.name, eSpeciality:d.speciality, ePhone:d.phone, eCnic:d.cnic,
+          eLanguages:d.languages, eIjazah:d.ijazah, eRate:d.rate, eManager:d.manager,
+          eBankTitle:d.bankTitle, eBank:d.bank, eIban:d.iban,
+          onEName:set("name"), onESpeciality:set("speciality"), onEPhone:set("phone"),
+          onECnic:set("cnic"), onELanguages:set("languages"), onEIjazah:set("ijazah"),
+          onERate:set("rate"), onEManager:set("manager"),
+          onEBankTitle:set("bankTitle"), onEBank:set("bank"), onEIban:set("iban"),
+          eGenderOpts:["Female","Male"].map(g=>({label:g, on:d.gender===g, off:d.gender!==g,
+            pick:()=>this.setState(p=>({editDraft:{...(p.editDraft||b),gender:g}}))})),
+          eBasisOpts:["Per lesson","Monthly"].map(x=>({label:x, on:d.basis===x, off:d.basis!==x,
+            pick:()=>this.setState(p=>({editDraft:{...(p.editDraft||b),basis:x}}))}))
+        };
+      })(),
+      startBankEdit:e=>{ if(e && e.preventDefault) e.preventDefault(); this.setState({bankEdit:true, editDraft:{...b}, editOpen:false}); },
+      bankEditing: this.state.bankEdit,
+      bankViewing: !this.state.bankEdit,
+      saveEdit:()=>this.setState(p=>({edits:{...p.edits,[b.id]:{...p.editDraft}}, editOpen:false, bankEdit:false, editDraft:null})),
+      cancelEdit:()=>this.setState({editOpen:false, bankEdit:false, editDraft:null}),
+
+      availViewing: !this.state.availEdit,
+      availEditing: this.state.availEdit,
+      startAvailEdit:e=>{ if(e && e.preventDefault) e.preventDefault(); this.setState({availEdit:true, availDraft:this.availabilityOf(b).map(x=>({...x}))}); },
+      availRows: this.availabilityOf(b).map((d,i)=>({
+        label:DAY_NAMES[i], on:d.on, off:!d.on,
+        range: d.on ? to12(d.start)+" – "+to12(d.end) : ""
+      })),
+      availDraftRows: (this.state.availDraft || this.availabilityOf(b)).map((d,i)=>({
+        label:DAY_NAMES[i], on:d.on, off:!d.on, start:d.start, end:d.end, isFirst:i===0,
+        toggle:()=>this.setState(p=>{
+          const arr = (p.availDraft||this.availabilityOf(b)).map(x=>({...x}));
+          arr[i].on = !arr[i].on;
+          if(arr[i].on && !arr[i].start){ arr[i].start="17:00"; arr[i].end="20:00"; }
+          return {availDraft:arr};
+        }),
+        onStart:e=>this.setState(p=>{ const arr=(p.availDraft||this.availabilityOf(b)).map(x=>({...x})); arr[i].start=e.target.value; return {availDraft:arr}; }),
+        onEnd:e=>this.setState(p=>{ const arr=(p.availDraft||this.availabilityOf(b)).map(x=>({...x})); arr[i].end=e.target.value; return {availDraft:arr}; })
+      })),
+      copyToAll:e=>{ e.preventDefault(); this.setState(p=>{
+        const arr = (p.availDraft||this.availabilityOf(b)).map(x=>({...x}));
+        const src = arr[0];
+        arr.forEach((x,i)=>{ if(i>0 && x.on){ x.start=src.start; x.end=src.end; } });
+        return {availDraft:arr};
+      }); },
+      saveAvail:()=>this.setState(p=>({availOverride:{...p.availOverride,[b.id]:(p.availDraft||this.availabilityOf(b))}, availEdit:false, availDraft:null})),
+      discardAvail:()=>this.setState({availEdit:false, availDraft:null}),
+
+      slotViews:["Upcoming","Past"].map(v=>({label:v, on:this.state.slotView===v, off:this.state.slotView!==v,
+        pick:()=>this.setState({slotView:v})})),
+      showPastFilter: this.state.slotView==="Past",
+      pastFrom:this.state.pastFrom, pastTo:this.state.pastTo,
+      onPastFrom:e=>this.setState({pastFrom:e.target.value}),
+      onPastTo:e=>this.setState({pastTo:e.target.value}),
+      ...(()=>{
+        const all = this.slotsFor(b);
+        let list = this.state.slotView==="Upcoming" ? all.upcoming : all.past;
+        if(this.state.slotView==="Past"){
+          if(this.state.pastFrom) list = list.filter(s=>s.date>=this.state.pastFrom);
+          if(this.state.pastTo) list = list.filter(s=>s.date<=this.state.pastTo);
+        }
+        return {
+          slots: list.map(s=>({...s, timeLabel:to12(s.start)+" – "+to12(s.end),
+            isLive:s.state==="live", isScheduled:s.state==="scheduled", isEnded:s.state==="ended"})),
+          slotsEmpty: list.length===0,
+          slotsEmptyText: this.state.slotView==="Upcoming" ? "No booked slots in the next 7 days" : "No past sessions"
+        };
+      })(),
+
+      addOpen: this.state.add,
+      openAdd:()=>this.setState({add:true}),
+      closeAdd:()=>this.setState({add:false}),
+      ...(()=>{
+        const d = this.state.addDraft;
+        const set = k=>e=>this.setState(p=>({addDraft:{...p.addDraft,[k]:e.target.value}}));
+        const pick = (k,v)=>()=>this.setState(p=>({addDraft:{...p.addDraft,[k]:v}}));
+        return {
+          aName:d.name||"", aPhone:d.phone||"", aSpeciality:d.speciality||"", aCnic:d.cnic||"",
+          aLanguages:d.languages||"", aUsername:d.username||"", aRate:d.rate||"",
+          aDays:d.days||"Mon–Thu",
+          aManagerOpts:["Sara Ahmed","Hamza Iqbal","Nida Sheikh"].map(m=>{
+            const on = (d.managers||[]).includes(m);
+            return {label:m, on, off:!on, toggle:()=>this.setState(p=>{
+              const cur = p.addDraft.managers||[];
+              return {addDraft:{...p.addDraft, managers: cur.includes(m) ? cur.filter(x=>x!==m) : cur.concat(m)}};
+            })};
+          }),
+          aStart:d.start||"17:00", aEnd:d.end||"20:00",
+          onAName:set("name"), onAPhone:set("phone"), onASpeciality:set("speciality"),
+          onACnic:set("cnic"), onALanguages:set("languages"), onAUsername:set("username"),
+          onARate:set("rate"), onADays:set("days"),
+          onAStart:set("start"), onAEnd:set("end"),
+          aGenderOpts:["Female","Male"].map(g=>({label:g, on:(d.gender||"Female")===g, off:(d.gender||"Female")!==g, pick:pick("gender",g)})),
+          aBasisOpts:["Per lesson","Monthly"].map(x=>({label:x, on:(d.basis||"Per lesson")===x, off:(d.basis||"Per lesson")!==x, pick:pick("basis",x)})),
+          addValid: !!(d.name||"").trim() && !!(d.phone||"").trim(),
+          addInvalid: !((d.name||"").trim() && (d.phone||"").trim())
+        };
+      })(),
+      saveAdd:()=>this.setState(p=>{
+        const d = p.addDraft;
+        const nextId = "TR-"+(240+p.added.length);
+        const start = d.start||"17:00", end = d.end||"20:00";
+        const rec = {
+          id:nextId, name:(d.name||"").trim(), speciality:d.speciality||"Nazira · Beginners",
+          classes:0, cap:12,
+          availability:"Custom · "+(d.days||"Mon–Thu"),
+          hours:start+"–"+end+" PKT",
+          manager:(d.managers||[]).length ? (d.managers||[]).join(", ") : "—",
+          username:(d.username||"").trim()||"—",
+          basis:d.basis||"Per lesson", rate:d.rate||"PKR 300",
+          verification:"Pending", ver:"pending",
+          gender:d.gender||"Female", languages:d.languages||"Urdu",
+          joined:"12 Aug 2026", ijazah:"—",
+          cnic:d.cnic||"—", phone:(d.phone||"").trim(),
+          cnicFront:"pending upload", cnicBack:"pending upload", backOk:true,
+          bankTitle:(d.name||"").replace(/^(Ustadha|Qari|Ustadh)\s+/,""), bank:"—", iban:"—",
+          timezone:"PKT", grid:"A", taught:"0", missed:"0", freeSlots:"12",
+          paidYtd:"PKR 0", secHeld:"PKR 0", nextAmount:"PKR 0", nextDate:"—", missing:[]
+        };
+        return {added:p.added.concat(rec), add:false, addDraft:{gender:"Female", basis:"Per lesson", managers:[]},
+                selId:nextId, drawer:true, tab:"Profile", editOpen:false};
+      }),
+      delOpen: !!this.state.delFor,
+      delName: this.state.delFor ? (this.allTeachers().find(t=>t.id===this.state.delFor)||{}).name : "",
+      delText: this.state.delText,
+      onDelText:e=>this.setState({delText:e.target.value}),
+      delMatch: !!this.state.delFor && this.state.delText.trim() === ((this.allTeachers().find(t=>t.id===this.state.delFor)||{}).name||""),
+      delMismatch: !(!!this.state.delFor && this.state.delText.trim() === ((this.allTeachers().find(t=>t.id===this.state.delFor)||{}).name||"")),
+      closeDelete:()=>this.setState({delFor:null, delText:""}),
+      confirmDelete:()=>this.setState(p=>({deleted:p.deleted.concat(p.delFor), delFor:null, delText:"",
+        drawer: p.selId===p.delFor ? false : p.drawer})),
+      stop:e=>e.stopPropagation(),
+      days:[{label:"Mon"},{label:"Tue"},{label:"Wed"},{label:"Thu"},{label:"Fri"},{label:"Sat"},{label:"Sun"}],
+      tabs:["Profile","Assigned students","Availability","Payroll"].map(l=>({label:l,on:tab===l,off:tab!==l,select:()=>this.setState({tab:l})})),
+      tabProfile:tab==="Profile", tabStudents:tab==="Assigned students",
+      tabSchedule:tab==="Availability", tabPayroll:tab==="Payroll"
+    };
+  }
+}
+</script>
+</body>
+</html>

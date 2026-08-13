@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portal — Design Preview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --ink: #14211f;
+    --ink-soft: #1c2f2c;
+    --paper: #f4efe4;
+    --teal: #2f6f68;
+    --teal-bright: #4fa79c;
+    --gold: #c69a3e;
+    --line: rgba(244, 239, 228, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    color: rgba(244, 239, 228, 0.6);
+    font-size: 15px;
+    margin: 0 0 40px;
+    line-height: 1.5;
+  }
+
+  .list {
+    border-top: 1px solid var(--line);
+  }
+
+  a.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 4px;
+    text-decoration: none;
+    color: var(--paper);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.15s ease, padding-left 0.15s ease;
+  }
+
+  a.row:hover {
+    background: var(--ink-soft);
+    padding-left: 12px;
+  }
+
+  .name {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    margin-right: 14px;
+  }
+
+  a.row:hover .num { color: var(--teal-bright); }
+
+  .arrow {
+    font-size: 14px;
+    color: rgba(244, 239, 228, 0.35);
+  }
+
+  a.row:hover .arrow { color: var(--teal-bright); }
+
+  footer {
+    margin-top: 40px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(244, 239, 228, 0.35);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">Design Preview</p>
+    <h1>Admin Portal — Tabs</h1>
+    <p class="sub">Click any tab below to open that screen. Each page is a standalone export, so use this menu to jump between them.</p>
+
+    <nav class="list">
+      <a class="row" href="Overview.dc.html"><span><span class="num">01</span><span class="name">Overview</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Students.dc.html"><span><span class="num">02</span><span class="name">Students</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Teachers.dc.html"><span><span class="num">03</span><span class="name">Teachers</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Teacher%20payroll.dc.html"><span><span class="num">04</span><span class="name">Teacher payroll</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Payroll.dc.html"><span><span class="num">05</span><span class="name">Payroll</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Fees.dc.html"><span><span class="num">06</span><span class="name">Fees</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Schedule.dc.html"><span><span class="num">07</span><span class="name">Schedule</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Live%20sessions.dc.html"><span><span class="num">08</span><span class="name">Live sessions</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Previous%20sessions.dc.html"><span><span class="num">09</span><span class="name">Previous sessions</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Managers.dc.html"><span><span class="num">10</span><span class="name">Managers</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Messages.dc.html"><span><span class="num">11</span><span class="name">Messages</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Insights.dc.html"><span><span class="num">12</span><span class="name">Insights</span></span><span class="arrow">→</span></a>
+      <a class="row" href="Authenticator.dc.html"><span><span class="num">13</span><span class="name">Authenticator</span></span><span class="arrow">→</span></a>
+    </nav>
+
+    <footer>Standalone review build — links open each exported page directly.</footer>
+  </div>
+</body>
+</html>
